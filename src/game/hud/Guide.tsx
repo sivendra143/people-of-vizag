@@ -45,7 +45,7 @@ function BeachWalk({ stops }: { stops: NonNullable<ReturnType<typeof getDistrict
       ro.disconnect()
       root.style.setProperty('--walk-card-h', '0px')
     }
-  }, [stop, tracking, busy])
+  }, [stop, tracking, busy, hidden])
 
   useEffect(() => {
     if (!stop || tracking || busy) return
@@ -103,8 +103,10 @@ function BeachWalk({ stops }: { stops: NonNullable<ReturnType<typeof getDistrict
   }
   return (
     <aside className="beach-walk" ref={card} aria-label="RK Beach Walk mission">
-      <button className="beach-walk-close" onClick={() => setHidden(true)} aria-label="Hide the walk card">
-        <span className="keycap">×</span>
+      <button type="button" className="beach-walk-close" onClick={() => setHidden(true)} aria-label="Hide the walk card">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
       </button>
       <span className="beach-walk-arrow" ref={arrow} aria-hidden="true">▲</span>
       <div className="beach-walk-body">

@@ -7851,17 +7851,46 @@ body:has(.places-panel) .rotate-hint { display: none; }
 }
 .beach-walk-arrow { flex: 0 0 auto; color: var(--saffron); font-size: 22px; }
 /* Put the card away without abandoning the walk. */
-.beach-walk-close { pointer-events: auto; position: absolute; top: 3px; right: 3px; background: none; border: 0; color: inherit; opacity: .7; cursor: pointer; padding: 0; line-height: 1; }
-.beach-walk-close .keycap { font-size: 10px; min-width: 0; padding: 1px 4px; }
-.beach-walk-close:hover { opacity: 1; }
+.beach-walk-close {
+  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+}
+.beach-walk-close svg {
+  box-sizing: content-box;
+  padding: 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+.beach-walk-close:hover { color: var(--saffron); }
+.beach-walk-close:focus-visible { outline: 2px solid var(--saffron); outline-offset: -3px; }
 .beach-walk-chip { pointer-events: auto; position: absolute; left: 50%; transform: translateX(-50%); bottom: 92px; background: #16181F; color: #F0E6CF; border: 1px solid var(--saffron); border-radius: 3px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 9px; cursor: pointer; }
 .beach-walk-chip span { color: var(--saffron); margin-left: 4px; }
 .beach-walk-kicker { color: var(--saffron); font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
 .beach-walk-kicker span { margin-left: 5px; }
-.beach-walk-body { padding-right: 26px; }
+.beach-walk-body { padding-right: 30px; }
 .beach-walk-body strong { display: block; font-size: 17px; margin-block: 2px; }
 .beach-walk-hint { display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; opacity: .85; }
 .beach-walk-look { margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+/* Put the wide desktop card above Places, clear of the player at the centre. */
+@media (min-width: 821px) and (min-height: 521px) {
+  body:not(.touch) .beach-walk,
+  body:not(.touch) .beach-walk-chip {
+    left: max(20px, env(safe-area-inset-left, 0px));
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 152px);
+    transform: none;
+  }
+}
 .touch .beach-walk {
   top: calc(env(safe-area-inset-top, 0px) + 118px);
   bottom: auto;
