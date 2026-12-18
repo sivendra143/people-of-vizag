@@ -160,14 +160,43 @@ function RenderProbe() {
   useEffect(() => {
     if (typeof window === 'undefined') return
     if (!new URLSearchParams(window.location.search).has('perf')) return
+    // A frame is two halves: everything the app does before the draw, and the draw itself. Timing
+    // renders in a loop only measures the second half. This records every real frame instead: when
+    // the draw started and how long it took, so the gap between frames minus the draw is the rest.
+    const frames: { t: number; draw: number }[] = []
+    const orig = gl.render.bind(gl)
+    gl.render = (s2: THREE.Scene, c2: THREE.Camera) => {
+      const t0 = performance.now()
+      orig(s2, c2)
+      frames.push({ t: t0, draw: performance.now() - t0 })
+      if (frames.length > 600) frames.shift()
+    }
+    const median = (v: number[]) => (v.length ? v.slice().sort((a, b) => a - b)[Math.floor(v.length / 2)] : 0)
     ;(window as unknown as { __render?: unknown }).__render = {
       time: (n = 20) => {
         const t0 = performance.now()
-        for (let i = 0; i < n; i++) gl.render(scene, camera)
+        for (let i = 0; i < n; i++) orig(scene, camera)
         const ms = performance.now() - t0
         return { renders: n, ms: +ms.toFixed(1), msPerRender: +(ms / n).toFixed(2), calls: gl.info.render.calls, tris: gl.info.render.triangles }
       },
       info: () => ({ calls: gl.info.render.calls, tris: gl.info.render.triangles, programs: gl.info.programs?.length ?? -1 }),
+      frames: (n = 60) => {
+        const f = frames.slice(-n)
+        const gaps = f.slice(1).map((x, i) => x.t - f[i].t)
+        const draws = f.map((x) => x.draw)
+        const mGap = median(gaps)
+        const mDraw = median(draws)
+        return {
+          frames: f.length,
+          medianGapMs: +mGap.toFixed(1),
+          medianDrawMs: +mDraw.toFixed(1),
+          medianRestMs: +(mGap - mDraw).toFixed(1),
+          p90GapMs: +(gaps.length ? gaps.slice().sort((a, b) => a - b)[Math.floor(gaps.length * 0.9)] : 0).toFixed(1),
+          calls: gl.info.render.calls,
+          tris: gl.info.render.triangles,
+        }
+      },
+      reset: () => { frames.length = 0; return true },
     }
     return () => { delete (window as unknown as { __render?: unknown }).__render }
   }, [gl, scene, camera])
