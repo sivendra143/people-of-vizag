@@ -157,27 +157,23 @@ function RenderProbe() {
   const gl = useThree((s) => s.gl)
   const scene = useThree((s) => s.scene)
   const camera = useThree((s) => s.camera)
-  // PERF-QA: the frame is split in four, not two. useFrame at -1000 runs before every other
-  // subscriber, at 1000 after them, and gl.render then happens outside both, so the app's own
-  // update work, R3F's own work, the draw and the wait for the browser/GPU can be told apart.
-  const frameStart = useRef(0)
-  const updateEnd = useRef(0)
-  useFrame(() => { frameStart.current = performance.now() }, -1000)
-  useFrame(() => { updateEnd.current = performance.now() }, 1000)
+  // PERF-QA: do NOT subscribe with a non-zero useFrame priority here. In react-three-fiber a
+  // subscriber with any non-zero priority turns the automatic render off and expects the subscriber
+  // to call gl.render itself - which is how a frame-splitting probe shipped a black canvas to the
+  // live page on 19 Dec. The split stays two-way (gap, draw, rest) and any finer split has to come
+  // from spans inside the app's own update, not from a priority trick.
   useEffect(() => {
     if (typeof window === 'undefined') return
     if (!new URLSearchParams(window.location.search).has('perf')) return
     // A frame is two halves: everything the app does before the draw, and the draw itself. Timing
     // renders in a loop only measures the second half. This records every real frame instead: when
     // the draw started and how long it took, so the gap between frames minus the draw is the rest.
-    const frames: { t: number; draw: number; start: number; up: number }[] = []
+    const frames: { t: number; draw: number }[] = []
     const orig = gl.render.bind(gl)
     gl.render = (s2: THREE.Scene, c2: THREE.Camera) => {
       const t0 = performance.now()
-      const start = frameStart.current
-      const up = updateEnd.current
       orig(s2, c2)
-      frames.push({ t: t0, draw: performance.now() - t0, start, up })
+      frames.push({ t: t0, draw: performance.now() - t0 })
       if (frames.length > 600) frames.shift()
     }
     const median = (v: number[]) => (v.length ? v.slice().sort((a, b) => a - b)[Math.floor(v.length / 2)] : 0)
@@ -195,16 +191,11 @@ function RenderProbe() {
         const draws = f.map((x) => x.draw)
         const mGap = median(gaps)
         const mDraw = median(draws)
-        const mUpdate = median(f.map((x) => (x.up && x.start ? x.up - x.start : 0)))
-        const mPre = median(f.map((x) => (x.up && x.t ? x.t - x.up : 0)))
         return {
           frames: f.length,
           medianGapMs: +mGap.toFixed(1),
           medianDrawMs: +mDraw.toFixed(1),
           medianRestMs: +(mGap - mDraw).toFixed(1),
-          medianUpdateMs: +mUpdate.toFixed(1),
-          medianPreRenderMs: +mPre.toFixed(1),
-          medianWaitMs: +(mGap - mDraw - mUpdate - mPre).toFixed(1),
           p90GapMs: +(gaps.length ? gaps.slice().sort((a, b) => a - b)[Math.floor(gaps.length * 0.9)] : 0).toFixed(1),
           calls: gl.info.render.calls,
           tris: gl.info.render.triangles,
