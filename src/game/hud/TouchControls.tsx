@@ -150,7 +150,7 @@ export function TouchControls() {
     if (plateHit.current) {
       const hit = plateHit.current
       plateHit.current = null
-      if (Math.hypot(e.clientX - hit.x, e.clientY - hit.y) < 12) useGame.getState().openProfile(hit.id)
+      if (Math.hypot(e.clientX - hit.x, e.clientY - hit.y) < 24) useGame.getState().openProfile(hit.id)
       return
     }
     if (e.pointerId === joyId.current) {
@@ -161,7 +161,9 @@ export function TouchControls() {
     } else if (lookTouch.current && e.pointerId === lookTouch.current.id) {
       const lt = lookTouch.current
       // a quick tap (not a drag) on someone = talk to them
-      if (Math.hypot(e.clientX - lt.sx, e.clientY - lt.sy) < 12 && performance.now() - lt.t < 300) tapPerson(e.clientX, e.clientY)
+      // A real fingertip drifts: 12 px and 300 ms counted an ordinary tap as a look-drag and the
+      // tap was dropped without any answer, which reads as a dead button.
+      if (Math.hypot(e.clientX - lt.sx, e.clientY - lt.sy) < 24 && performance.now() - lt.t < 500) tapPerson(e.clientX, e.clientY)
       lookTouch.current = null
     }
   }
