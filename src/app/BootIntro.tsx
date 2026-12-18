@@ -1,6 +1,7 @@
 'use client'
 
-import { INTRO_TAGLINE } from '@/game/hud/introCopy'
+import { IntroBackdrop } from '@/game/hud/IntroBackdrop'
+import { INTRO_NOTE, INTRO_TAGLINE } from '@/game/hud/introCopy'
 import { bootState, requestEnter } from '@/game/boot'
 import { useEffect, useState } from 'react'
 import { LoaderLine } from '@/game/hud/LoaderLine'
@@ -65,7 +66,8 @@ export default function BootIntro() {
   if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('hud') === 'off') return null
   return (
     <div className="intro intro--boot">
-      <div className="intro-shade" />
+      <IntroBackdrop />
+      <div className="intro-tag slant"><span className="unslant">CITY PREVIEW</span></div>
       {/* The same flow column the world's intro uses. Without it this screen's title and button
           were laid out by nothing at all: at 390 the title sat at the top left with its right edge
           under the credit strip and the temperature pill, and the button landed on the mission
@@ -76,6 +78,7 @@ export default function BootIntro() {
         <div className="intro-kicker">PEOPLE OF</div>
         <h1>VIZAG</h1>
         <p>{INTRO_TAGLINE}</p>
+          <p className="intro-note">{INTRO_NOTE}</p>
       </div>
       <div className="intro-cta">
         {enterRequested ? (

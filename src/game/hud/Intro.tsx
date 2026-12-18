@@ -1,8 +1,9 @@
 'use client'
 
+import { IntroBackdrop } from './IntroBackdrop'
 import { ENTRY_DISTRICT, QA_DISTRICT } from '../districts'
 import { useEffect, useState } from 'react'
-import { INTRO_TAGLINE } from './introCopy'
+import { INTRO_NOTE, INTRO_TAGLINE } from './introCopy'
 import { entryTitle } from '../districts/entry'
 import { requestLook } from '../player/input'
 import { useProgress } from '@react-three/drei'
@@ -85,7 +86,7 @@ export function Intro() {
   if (phase !== 'intro') return null
   return (
     <div className={`intro${ready ? ' intro--ready' : ''}`}>
-      <div className="intro-shade" />
+      <IntroBackdrop />
       <div className="intro-tag slant">
         <span className="unslant">CITY PREVIEW</span>
       </div>
@@ -104,6 +105,7 @@ export function Intro() {
           <div className="intro-kicker">PEOPLE OF</div>
           <h1>VIZAG</h1>
           <p>{INTRO_TAGLINE}</p>
+          <p className="intro-note">{INTRO_NOTE}</p>
         </div>
       )}
       <div className="intro-cta">

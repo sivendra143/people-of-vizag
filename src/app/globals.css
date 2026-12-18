@@ -8016,20 +8016,6 @@ body:has(.places-panel) .rotate-hint { display: none; }
   align-items: flex-start;
 }
 
-/* While the entry screen is up, the entry column stands above the places label instead of on top of
-   it. The label is where it always is and stays whole; the newcomer moves. The offset is the dock's
-   own placement plus the label's height, so the two cannot cross at either width. */
-body:has(.intro) .intro-bottom {
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 150px);
-}
-@media (max-width: 760px) {
-  body:has(.intro) .intro-bottom {
-    /* the dock's own band on a phone runs from 150 to 186 px off the bottom, so the column stands
-       above 194: measured from the dock's rect, not guessed */
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 200px);
-  }
-}
-
 /* The list's own box. Desktop keeps the small popover above the label; the phone gets a sheet that
    is anchored above the dock label with a gap, so its last row can never sit under the label, and a
    height that leaves the street visible behind it. */
@@ -8437,4 +8423,37 @@ html[data-places-open='1'] .beach-walk-chip {
   .touch .pp--landmark .pp-close { min-width: 44px; min-height: 44px; }
   .touch:has(.pp--landmark) .places-dock,
   .touch:has(.pp--landmark) .osm-credit { visibility: hidden; }
+}
+
+/* The first paint and the in-world intro use one still, one scrim, and the same flow. */
+.intro { z-index: 20; overflow: auto; }
+.intro-backdrop, .intro-backdrop picture, .intro-backdrop img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.intro-backdrop { position: fixed; background: #395e7c; }
+.intro-backdrop img { object-fit: cover; }
+.intro-shade {
+  background: linear-gradient(90deg, rgba(23, 30, 44, .84), rgba(23, 30, 44, .48) 34%, transparent 69%);
+}
+.intro .intro-bottom {
+  position: relative;
+  inset: auto;
+  margin: calc(env(safe-area-inset-top, 0px) + 64px) 44px 55px;
+  gap: 20px;
+}
+.intro .intro-title p.intro-note {
+  max-width: 36ch;
+  margin-top: 12px;
+  line-height: 1.45;
+  color: var(--cream);
+}
+.intro .loader-line { width: min(180px, 100%); min-width: 0; }
+@media (max-width: 760px) {
+  .intro .intro-bottom { margin: calc(env(safe-area-inset-top, 0px) + 45px) 20px 48px; gap: 14px; }
+  .intro .intro-cta { max-width: min(100%, 300px); }
+  .intro .intro-shade { background: linear-gradient(150deg, rgba(23, 30, 44, .82), rgba(23, 30, 44, .45) 28%, transparent 62%); }
 }
