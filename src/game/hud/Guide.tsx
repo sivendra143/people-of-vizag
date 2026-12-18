@@ -91,9 +91,10 @@ function BeachWalk({ stops }: { stops: NonNullable<ReturnType<typeof getDistrict
     }
     raf = requestAnimationFrame(loop)
     return () => cancelAnimationFrame(raf)
-  }, [busy, step, stop, stops.length, tracking])
+  }, [busy, hidden, step, stop, stops.length, tracking])
 
   if (!stop || tracking || busy) return null
+  const initialMetres = player.pos ? Math.round(Math.hypot(stop.x - player.pos.x, stop.z - player.pos.z)) : null
   if (hidden) {
     return (
       <button className="beach-walk-chip" onClick={() => setHidden(false)} aria-label="Show the RK Beach Walk card">
@@ -112,7 +113,7 @@ function BeachWalk({ stops }: { stops: NonNullable<ReturnType<typeof getDistrict
       <div className="beach-walk-body">
         <div className="beach-walk-kicker">RK Beach Walk <span>{step + 1}/{stops.length}</span></div>
         <strong aria-live="polite">{stop.title}</strong>
-        <div className="beach-walk-hint"><span>{stop.hint}</span><span aria-hidden="true">|</span><span ref={dist} /></div>
+        <div className="beach-walk-hint"><span>{stop.hint}</span><span aria-hidden="true">|</span><span ref={dist}>{initialMetres === null ? '' : `${initialMetres} m`}</span></div>
         {/* The gesture a phone actually has, not the one a mouse has: the card was telling a thumb
             to click. */}
         {!locked && <div className="beach-walk-look">{isTouch ? 'Drag to look around' : 'Click to look around'}</div>}

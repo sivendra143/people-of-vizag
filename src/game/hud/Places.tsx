@@ -953,7 +953,14 @@ export function Places() {
             </div>
           )}
           <div className="places-head">
-            <strong>PLACES IN VIZAG</strong>
+            <div className="places-title-row">
+              <strong>PLACES IN VIZAG</strong>
+              <button type="button" className="places-close" onClick={() => setOpen(false)} aria-label="Close Places">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="m4 4 8 8m0-8-8 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </button>
+            </div>
             <input
               className="places-search"
               value={q}

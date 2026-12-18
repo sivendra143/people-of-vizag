@@ -8324,6 +8324,10 @@ body:has(.places-panel) .rotate-hint { display: none; }
   color: var(--cream);
   opacity: 0.85;
 }
+.places-title-row { display: flex; align-items: center; justify-content: space-between; min-height: 30px; }
+.places-close { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -4px -8px 0; padding: 0; background: transparent; color: var(--cream); border: 0; cursor: pointer; }
+.places-close svg { box-sizing: content-box; padding: 5px; border: 1px solid currentColor; border-radius: 4px; }
+.places-close:focus-visible { outline: 2px solid var(--saffron); outline-offset: -3px; }
 .places-search {
   box-sizing: border-box;
   width: 100%;

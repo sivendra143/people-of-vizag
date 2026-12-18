@@ -1,5 +1,6 @@
 'use client'
 
+import { isTouch } from '../device'
 import { useEffect, useRef, useState } from 'react'
 import { getCharacter } from '../characters/roster'
 import type { Profile } from '../people/profiles'
@@ -152,7 +153,7 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
           {p.sample && <BotTag />}
           <Presence p={p} />
           <button className="pp-close" onClick={onClose} aria-label="Close profile">
-            <span className="keycap">ESC</span>
+            <span className="keycap" aria-hidden="true">{isTouch ? '×' : 'ESC'}</span>
           </button>
         </div>
 

@@ -23,6 +23,7 @@ import { MyStatusBubble } from '../hud/MyStatusBubble'
 import { footstep } from '../audio/footsteps'
 import { ride } from '../ride'
 import { renderStats } from '../stats'
+import { isTouch } from '../device'
 import { onMap, requestFix, fixToWorld } from './locate'
 
 const RADIUS = 0.38
@@ -376,7 +377,8 @@ export function Player() {
       // sweep, walking spawn, district transfers, or an explicit QA pose.
       if (game.phase === 'play' && (s.phase === 'intro' || s.phase === '') && game.district === 'rkbeach' && !qaLook && !qaPose) {
         look.yaw = -1.42
-        look.pitch = -11 * Math.PI / 180
+        // Keep the close third-person phone camera above the promenade paving.
+        look.pitch = isTouch ? 0.16 : -11 * Math.PI / 180
       }
       // character creation always happens on the home street, facing the camera
       if (select) {
