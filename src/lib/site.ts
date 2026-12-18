@@ -2,7 +2,7 @@
 // Server-side only where it matters (VERCEL_ENV isn't sent to the browser).
 
 /** The one address search engines should know. Every other host (dev, previews, *.vercel.app) is noindex. */
-export const SITE_URL = 'https://itprior-innovations.github.io/people-of-vizag'
+export const SITE_URL = 'https://sivendra143.github.io/people-of-vizag'
 
 /** The review queue lives on its own subdomain (src/proxy.ts): production, dev (staging data), and local (admin.localhost). */
 export const ADMIN_HOSTS = ['admin.localhost']
@@ -15,7 +15,7 @@ export function gameOrigin() {
 }
 
 /** The public sites' hosts, where /admin doesn't exist. */
-export const PUBLIC_HOSTS = ['itprior-innovations.github.io']
+export const PUBLIC_HOSTS = ['sivendra143.github.io', 'itprior-innovations.github.io']
 
 export const SITE_NAME = 'People of Vizag'
 
