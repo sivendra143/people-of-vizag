@@ -146,7 +146,7 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
       </aside>
     )
   return (
-    <aside className="pp" style={{ ['--accent' as string]: style.accent }}>
+    <aside className="pp pp--resident" style={{ ['--accent' as string]: style.accent }}>
       <div className="pp-inner">
         <div className="pp-top">
           <span className="pp-tag">PROFILE</span>
@@ -219,11 +219,11 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
           )}
         </div>
 
-        {/* The fixed map credit sits behind this panel, so the panel repeats it. */}
-        <a className="pp-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-          Map data © OpenStreetMap contributors · textures Poly Haven CC0 · landmarks Wikipedia CC BY-SA · weather Open-Meteo CC-BY-4.0 · building heights estimated
-        </a>
       </div>
+      <footer className="resident-credit">
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a>
+        <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/DATA-NOTICE.md`} target="_blank" rel="noreferrer">Map data credits</a>
+      </footer>
     </aside>
   )
 }

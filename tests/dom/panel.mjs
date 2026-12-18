@@ -151,14 +151,15 @@ if (!ramyunRows) {
 const ramyunClick = await ev(`(()=>{const t=[...document.querySelectorAll('.places-row')].find(x=>x.innerText.toLowerCase().startsWith('ramyun'));if(!t)return 'missing';t.click();return 'clicked'})()`)
 stage(`ramyun rows=${ramyunRows} click=${ramyunClick}`)
 await sleep(4000)
-// the row opens the shop prompt; the card with the links is behind OPEN SHOP
-const opened = await ev(`(()=>{const b=[...document.querySelectorAll('button')].find(x=>/open shop/i.test(x.innerText||''));if(!b)return 'no open-shop button';b.click();return 'opened'})()`)
-stage('ramyun open shop: ' + opened)
-await sleep(4500)
-const ramyun = await ev(`(()=>{const as=[...document.querySelectorAll('aside')].map(x=>({cls:x.className,text:(x.innerText||''),links:[...x.querySelectorAll('a')].map(y=>y.getAttribute('href'))}));const c=as.find(x=>/menu/i.test(x.text)||x.links.length);return c?{text:c.text,links:c.links}:{asides:as.map(x=>x.cls),tail:(document.body.innerText||'').slice(-240)}})()`)
-stage('ramyun card ' + JSON.stringify(ramyun).slice(0, 260))
-check('a shop with no menu says so rather than offering a dead link', !!ramyun && /No menu or ordering page is published/i.test(ramyun.text), `card said "${(ramyun?.text ?? 'no card').replace(/\n/g, ' | ').slice(0, 160)}"`)
-check('the card offers no menu link when none is published', !!ramyun && !ramyun.links.some((h) => /menu/i.test(h ?? '')), String(ramyun?.links))
+// A branded signage row can expose its own ABOUT action instead of a generic shop action.
+const opened = await ev(`(()=>{const b=[...document.querySelectorAll('button')].find(x=>/^Read about Ramyun/i.test(x.getAttribute('aria-label')||''));if(!b)return 'missing named Ramyun action';b.click();return 'opened'})()`)
+stage('ramyun action: ' + opened)
+await sleep(1300)
+const ramyun = await ev(`(()=>{const cards=[...document.querySelectorAll('aside.pp')]; const c=cards.find(x=>/^ramyun/i.test(x.querySelector('.pp-name')?.textContent?.trim()||'')); return c?{name:c.querySelector('.pp-name').textContent.trim(),text:c.innerText,links:[...c.querySelectorAll('a')].map(a=>a.getAttribute('href'))}:null})()`)
+stage('ramyun card ' + JSON.stringify(ramyun).slice(0, 420))
+check('the named Ramyun card opens', !!ramyun, opened)
+check('Ramyun says its menu is not published', /No menu or ordering page is published/i.test(ramyun?.text ?? ''), ramyun?.name ?? 'no card')
+check('Ramyun offers no menu link', Array.isArray(ramyun?.links) && !ramyun.links.some((href) => /menu/i.test(href ?? '')), String(ramyun?.links))
 
 ws.close()
 chrome.kill()
