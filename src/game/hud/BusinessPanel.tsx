@@ -1,5 +1,6 @@
 'use client'
 
+import * as THREE from 'three'
 import { useEffect, useRef, useState } from 'react'
 import { useGame } from '../store'
 import { isTouch } from '../device'
@@ -296,7 +297,7 @@ export function BusinessPanel() {
   const portalOpen = useGame((s) => s.portalOpen)
   const travel = useGame((s) => s.travel)
   const district = useGame((s) => s.district)
-  const [near, setNear] = useState<{ name: string; category: string; id?: string; sign?: string } | null>(null)
+  const [near, setNear] = useState<{ name: string; category: string; id?: string; sign?: string; at?: { x: number; z: number }; reach?: boolean } | null>(null)
   const [, setLoaded] = useState(0)
   // A shop card is an approach prompt, not an entry banner. It waits until the visitor has
   // actually moved: on the first frame it sat over the movement control and the BECOME VISIBLE
@@ -356,11 +357,14 @@ export function BusinessPanel() {
       // resolved the building in front of them: two answers to "which shop is this".
       const p = nearestPlot(x, z, 26)
       const row = p ? businessNearPlot(p) : null
+      // The label is for the shop you are standing at: inside about 6 m of it, not the 26 m the
+      // resolver looks over. Beyond that it stays resolved (the tap and E still work) but not drawn.
+      const reach = !!nearestPlot(x, z, 6) || !!nearestBusiness(x, z, 6)
       if (p) {
-        setNear(row ? { name: row.name, category: row.category, id: row.id } : { name: p.name, category: p.category, sign: p.name })
+        setNear(row ? { name: row.name, category: row.category, id: row.id, at: { x: p.x, z: p.z }, reach } : { name: p.name, category: p.category, sign: p.name, at: { x: p.x, z: p.z }, reach })
       } else {
         const b = nearestBusiness(x, z, SHOP_IN_FRONT_MAX)
-        if (b) setNear({ name: b.name, category: b.category, id: b.id })
+        if (b) setNear({ name: b.name, category: b.category, id: b.id, at: { x: b.x, z: b.z }, reach })
         else setNear(null)
       }
     }, 500)
@@ -510,12 +514,49 @@ export function BusinessPanel() {
   if (phase !== 'play') return null
 
   const busy = !!openId || searchOpen || statusOpen || nearPortal || portalOpen || !!travel || paused
-  const showPrompt = near && !business && !busy && !landmarkCardOpen
+  const showPrompt = near && near.reach && !business && !busy && !landmarkCardOpen
+  const promptRef = useRef<HTMLButtonElement>(null)
+  // The label lives at the shop, not across the screen: it follows the doorway's projected point,
+  // is drawn only while the visitor faces the shop, never lower than 40% down the screen (the avatar
+  // stands below that) and never wider than 60% of it.
+  const at = near?.at
+  useEffect(() => {
+    if (!showPrompt || !at) return
+    let raf = 0
+    const v = new THREE.Vector3()
+    const loop = () => {
+      const el = promptRef.current
+      const cam = camRef.current
+      const me = player.pos
+      if (el && cam && me) {
+        const rel = Math.atan2(at.x - me.x, at.z - me.z) - (look.yaw + Math.PI)
+        const deg = Math.abs((((rel * 180) / Math.PI + 540) % 360) - 180)
+        v.set(at.x, 3.2, at.z).project(cam)
+        if (deg > 60 || v.z > 1) {
+          el.style.visibility = 'hidden'
+        } else {
+          const W = window.innerWidth
+          const H = window.innerHeight
+          const half = Math.min(el.offsetWidth, W * 0.6) / 2
+          const x = Math.min(Math.max(((v.x + 1) / 2) * W, half + 8), W - half - 8)
+          const y = Math.min(Math.max(((1 - v.y) / 2) * H, 96), H * 0.4)
+          el.style.left = x + 'px'
+          el.style.top = y + 'px'
+          el.style.visibility = 'visible'
+        }
+      }
+      raf = requestAnimationFrame(loop)
+    }
+    loop()
+    return () => cancelAnimationFrame(raf)
+  }, [showPrompt, at?.x, at?.z])
 
   return (
     <>
       {showPrompt && (
         <button
+          ref={promptRef}
+          style={{ bottom: 'auto', maxWidth: '60vw', visibility: 'hidden' }}
           className="prompt prompt--biz slant biz-prompt"
           onClick={() => {
             // QA: what the prompt itself resolved, so a card that disagrees with its own label can

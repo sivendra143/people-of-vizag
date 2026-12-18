@@ -21,7 +21,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
  * object's name and world bounding box. A tap can raycast those boxes and still say which building it
  * hit, which is what the business layer needs.
  */
-export const MERGE_STATIC = true
+export const MERGE_STATIC = false
 
 const KEEP_CHAIN = /player|avatar|person|people|portal|trail|cloud|sky|hud|marker|blob/i
 const SKIP_MATERIAL = /ShaderMaterial/
