@@ -7915,8 +7915,10 @@ body:has(.places-panel) .rotate-hint { display: none; }
 .build-stamp {
   position: fixed;
   right: 10px;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
-  z-index: 6;
+  /* Above the credits chip, not under it: the chip is fixed at safe+12 and about 24 px tall, and
+     the stamp used to sit at safe+22 with a lower z-index, so at 390 wide the credits covered it. */
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 44px);
+  z-index: 50;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 9px;
   line-height: 1;
