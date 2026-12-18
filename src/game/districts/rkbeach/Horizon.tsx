@@ -43,7 +43,7 @@ export function Horizon() {
       new THREE.MeshBasicMaterial({
         vertexColors: true,
         fog: false,
-        side: THREE.DoubleSide,
+        side: THREE.FrontSide,
         depthWrite: true,
         toneMapped: false,
       }),
@@ -85,8 +85,10 @@ export function Horizon() {
         const p10 = [X(i + 1), H(i + 1, j), Z(j)]
         const p11 = [X(i + 1), H(i + 1, j + 1), Z(j + 1)]
         const p01 = [X(i), H(i, j + 1), Z(j + 1)]
-        tri(p00, p10, p11)
-        tri(p00, p11, p01)
+        // x increases east and z increases south. This order gives the surface an upward normal.
+        // Only the top is terrain: a walker below the cut edge must not see its underside.
+        tri(p00, p11, p10)
+        tri(p00, p01, p11)
       }
     }
     const g = new THREE.BufferGeometry()
