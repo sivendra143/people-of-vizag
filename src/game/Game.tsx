@@ -541,6 +541,7 @@ import { TouchControls } from './hud/TouchControls'
 import { qualityDrop } from './frameBudget'
 import { setWorldReady, useBootFlag } from './boot'
 import { ENTRY_DISTRICT } from './districts'
+import { StaticMerge } from './scene/StaticMerge'
 
 function FrameBudgetGuard() {
   const start = useRef(0)
@@ -1090,6 +1091,7 @@ export default function Game() {
             position and the point it is looking at, which is what a pinned &cam= needs. */}
         <CamProbe />
         <RenderProbe />
+        <StaticMerge />
         <IntroDrawDistance />
         <FrameBudgetGuard />
         {!emergency && <ShadowThrottle />}
