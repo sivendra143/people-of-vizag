@@ -12,6 +12,20 @@ export function Visible() {
   const view = useGame((s) => s.view)
   const me = useDirectory((s) => s.me)
   const [open, setOpen] = useState(false)
+  const [showAdd, setShowAdd] = useState(false)
+  useEffect(() => {
+    if (showAdd || me) return
+    const reveal = (event: Event) => {
+      if (event instanceof KeyboardEvent && !/^(Key[WASD]|Arrow(Up|Down|Left|Right))$/.test(event.code)) return
+      setShowAdd(true)
+    }
+    window.addEventListener('pointerdown', reveal, true)
+    window.addEventListener('keydown', reveal, true)
+    return () => {
+      window.removeEventListener('pointerdown', reveal, true)
+      window.removeEventListener('keydown', reveal, true)
+    }
+  }, [showAdd, me])
   // ESC closes the notice, like every other panel: a dialog with no keyboard exit traps the player
   useEffect(() => {
     if (!open) return
@@ -28,7 +42,7 @@ export function Visible() {
   // V does the same thing as the button: under pointer lock a click never reaches the HUD.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.code !== 'KeyV' || e.repeat) return
+      if (me || e.code !== 'KeyV' || e.repeat) return
       const g = useGame.getState()
       if (g.paused || g.searchOpen || g.openId || g.profileOpen) return
       const t = e.target as HTMLElement | null
@@ -41,7 +55,7 @@ export function Visible() {
     }
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
-  }, [])
+  }, [me])
   /**
    * The prompts above this pill are placed from the pill's own top edge, measured, not from a
    * number someone guessed: a label that wraps to two lines on a narrow phone is taller than the
@@ -67,7 +81,6 @@ export function Visible() {
       window.removeEventListener('resize', sync)
     }
   }, [me])
-  if (me) return null
   const click = () => {
     if (supabase) {
       useAccess.setState({ signinNext: true })
@@ -77,18 +90,19 @@ export function Visible() {
   return (
     <>
       <div className="vz-bar">
-        <span className="vz-view-status">VIEW: {view === 'first' ? 'FIRST PERSON' : 'THIRD PERSON'}</span>
         <button
+          type="button"
+          ref={pillRef}
           className="vz-pill vz-pill--view"
           onClick={() => useGame.getState().toggleView()}
           aria-label={view === 'first' ? 'Switch to third person' : 'Switch to first person'}
         >
-          {view === 'first' ? 'THIRD PERSON' : 'FIRST PERSON'}
+          VIEW: {view === 'first' ? 'THIRD' : 'FIRST'} PERSON
         </button>
         {/* The keycap stays on this one: the pause menu shows V in a keycap for the same action, so a
             chip without it is the odd one out. The view chip carries no keycap because it is a state,
             not a key. */}
-        <button ref={pillRef} className="vz-pill" onClick={click}>{!isTouch && <span className="keycap">V</span>} SIGN IN TO BE SEEN</button>
+        {showAdd && !me && <button type="button" className="vz-pill" onClick={click}>{!isTouch && <span className="keycap">V</span>} ADD YOURSELF</button>}
       </div>
       {open && <div role="dialog" aria-label="Account availability" className="vz-notice">
         <div className="vz-head"><h2>GUEST PREVIEW</h2><button className="vz-x" onClick={() => setOpen(false)} aria-label="Close">×</button></div>
