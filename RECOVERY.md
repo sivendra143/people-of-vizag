@@ -2,6 +2,8 @@
 
 Source baseline: `c84e7dc`. Published reference: `efc2d40`. This is not a deployment branch.
 
+Seven deployment revisions reached GitHub Pages without their matching source commits on a remote source branch. The local checkout is no longer available, but the published build and poster assets survive. To prevent a repeat, push source commits to a non-deployment branch before exporting; keep each build stamp tied to a retrievable source commit.
+
 - [ ] Restore the preview poster in both aspects, preview note, top entry layout and single scrim. Keep invite and error paths.
 - [ ] Align the opening camera and named resident to the published reference; keep a playable start at stop one and verify distance against the resident position.
 - [ ] Restore a single camera-view button and the staged Add Yourself entry. Keep touch hints and avoid overlap with Places.
