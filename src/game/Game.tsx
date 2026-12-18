@@ -398,7 +398,7 @@ const QA_SKINS = QA.has('skins')
 // 6,000 m so the horizon pass reaches the GLO-30 ridge at 4.73 km. The district is inside 1 km, so
 // nothing else new draws; fog still closes at 1,100 m and the hills are fog exempt.
 const WALK_FAR = 6000
-const INTRO_FAR = 260
+const INTRO_FAR = 2_000
 const FULL_INTRO_DISTANCE = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('fullintrofar')
 
 // Keep the existing sweep. Bound only its draw distance until the street is ready and the
@@ -407,7 +407,7 @@ function IntroDrawDistance() {
   const { camera, scene } = useThree()
   useFrame(() => {
     if (!(camera instanceof THREE.PerspectiveCamera)) return
-    const far = camera.aspect < 1 && !FULL_INTRO_DISTANCE && (useGame.getState().phase === 'intro' || document.documentElement.dataset.sceneReady !== '1')
+    const far = !FULL_INTRO_DISTANCE && useGame.getState().phase === 'intro'
       ? INTRO_FAR : WALK_FAR
     if (camera.far === far) return
     camera.far = far
@@ -418,8 +418,8 @@ function IntroDrawDistance() {
       // kilometres across the bay as hazy but legible, with buildings still readable, so the walk
       // fog now starts at 500 m and closes at 4,000 m. The intro keeps its tight fog because it is a
       // framed shot, not a view of the bay.
-      scene.fog.near = far === INTRO_FAR ? 145 : 500
-      scene.fog.far = far === INTRO_FAR ? 248 : 4000
+      scene.fog.near = far === INTRO_FAR ? 300 : 500
+      scene.fog.far = far === INTRO_FAR ? 1600 : 4000
     }
   }, -2)
   return null
