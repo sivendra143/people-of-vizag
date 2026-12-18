@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { rayHitsPlot } from './businesses'
+import { namedTenant, rayHitsPlot } from './businesses'
 
 /**
  * The tap has to land on the building, not near a projected dot.
@@ -36,4 +36,16 @@ it('reports the near face, so the nearest building wins', () => {
   const a = rayHitsPlot(0, 2, 20, 0, 0, -1, near)!
   const b = rayHitsPlot(0, 2, 20, 0, 0, -1, far)!
   expect(a).toBeLessThan(b)
+})
+
+const board = { name: 'Union Bank of India', x: 0, z: 0 }
+it('does not resolve a nearby hotel to a bank board', () => {
+  expect(namedTenant([{ name: 'Nirala Saikate Hotel', x: 1, z: 0 }], board)).toBeNull()
+})
+it('selects the named tenant, even when an unrelated tenant is closer', () => {
+  const bank = { name: ' UNION  BANK OF INDIA ', x: 7, z: 0 }
+  expect(namedTenant([{ name: 'Hotel', x: 1, z: 0 }, bank], board)).toBe(bank)
+})
+it('does not attach a same-name business across the road when outside the limit', () => {
+  expect(namedTenant([{ ...board, x: 20 }], board)).toBeNull()
 })

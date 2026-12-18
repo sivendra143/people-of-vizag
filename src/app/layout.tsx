@@ -92,6 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="osm-credit-panel">
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Map data © OpenStreetMap contributors</a>
             <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noreferrer">Far-shore buildings: Overture Maps Foundation, ODbL 1.0 (OSM-derived)</a>
+            <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/DATA-NOTICE.md`}>Data files: ODbL 1.0 notice</a>
             <span>Textures: Poly Haven (CC0)</span>
             <span>Landmark text: Wikipedia (CC BY-SA, summaries may change)</span>
             <span>Weather: Open-Meteo (CC BY 4.0)</span>

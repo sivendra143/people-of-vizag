@@ -640,9 +640,33 @@ export function plotFacingFrom(x: number, z: number, r = 0, maxPerp = 45): Plot 
   return pickFacing(plots, x + perp.x * step * sign, z + perp.z * step * sign, maxPerp)
 }
 
-/** A row that stands for a plot: same place, within one building's width. */
+/** A board can only point to a matching named tenant, not the nearest unrelated business. */
+export function namedTenant<T extends { name: string; x: number; z: number }>(
+  candidates: T[], board: { name: string; x: number; z: number }, maxD = 16,
+  hit?: { x: number; z: number },
+): T | null {
+  const key = (name: string) => name.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ')
+  const expected = key(board.name)
+  if (expected.length < 3) return null
+  let best: T | null = null
+  let bestScore = Infinity
+  for (const candidate of candidates) {
+    if (key(candidate.name) !== expected) continue
+    const toCentre = Math.hypot(candidate.x - board.x, candidate.z - board.z)
+    if (toCentre > maxD) continue
+    const toHit = hit ? Math.hypot(candidate.x - hit.x, candidate.z - hit.z) : 0
+    if (toHit > 20) continue
+    const score = toHit + toCentre * 0.5
+    if (score < bestScore) {
+      best = candidate
+      bestScore = score
+    }
+  }
+  return best
+}
+
 export function businessNearPlot(p: Plot, maxD = 16): Business | null {
-  return nearestBusiness(p.x, p.z, maxD)
+  return namedTenant(rows, p, maxD)
 }
 
 export type TapHit = { kind: 'business'; business: Business } | { kind: 'sign'; name: string; category: string }
@@ -767,21 +791,7 @@ export function tapAt(cx: number, cy: number): TapHit | null {
       dir: [Math.round(dir.x * 100) / 100, Math.round(dir.y * 100) / 100, Math.round(dir.z * 100) / 100],
     }
   }
-  const board = hitPlot.name.trim().toLowerCase()
-  let best: Business | null = null
-  let bestScore = Infinity
-  for (const b of rows) {
-    const toCentre = Math.hypot(b.x - hitPlot.x, b.z - hitPlot.z)
-    if (toCentre > 16) continue
-    const toHit = Math.hypot(b.x - hitX, b.z - hitZ)
-    if (toHit > 20) continue
-    const named = board.length > 2 && b.name.trim().toLowerCase() === board ? 0 : 1
-    const score = named * 1000 + toHit + toCentre * 0.5
-    if (score < bestScore) {
-      bestScore = score
-      best = b
-    }
-  }
+  const best = namedTenant(rows, hitPlot, 16, { x: hitX, z: hitZ })
   if (best) return { kind: 'business', business: best }
   return { kind: 'sign', name: hitPlot.name, category: hitPlot.category }
 }
