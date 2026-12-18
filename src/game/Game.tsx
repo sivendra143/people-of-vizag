@@ -145,6 +145,35 @@ function DrawIdPass() {
   return null
 }
 
+/**
+ * QA: &perf=1 hands out the renderer, so a fixed number of renders can be timed.
+ *
+ * A frame rate read off requestAnimationFrame is the browser's frame rate, not the scene's cost: a
+ * background tab, an occluded window or a vsync-capped virtual display all change it without the
+ * district changing at all. Timing N explicit renders measures the work itself, and it is the only
+ * number worth comparing between districts.
+ */
+function RenderProbe() {
+  const gl = useThree((s) => s.gl)
+  const scene = useThree((s) => s.scene)
+  const camera = useThree((s) => s.camera)
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    if (!new URLSearchParams(window.location.search).has('perf')) return
+    ;(window as unknown as { __render?: unknown }).__render = {
+      time: (n = 20) => {
+        const t0 = performance.now()
+        for (let i = 0; i < n; i++) gl.render(scene, camera)
+        const ms = performance.now() - t0
+        return { renders: n, ms: +ms.toFixed(1), msPerRender: +(ms / n).toFixed(2), calls: gl.info.render.calls, tris: gl.info.render.triangles }
+      },
+      info: () => ({ calls: gl.info.render.calls, tris: gl.info.render.triangles, programs: gl.info.programs?.length ?? -1 }),
+    }
+    return () => { delete (window as unknown as { __render?: unknown }).__render }
+  }, [gl, scene, camera])
+  return null
+}
+
 function SceneAudit() {
   const scene = useThree((s) => s.scene)
   const camera = useThree((s) => s.camera)
@@ -1031,6 +1060,7 @@ export default function Game() {
             play has started, so the orbit could not be frozen and reproduced: __camNow returns the
             position and the point it is looking at, which is what a pinned &cam= needs. */}
         <CamProbe />
+        <RenderProbe />
         <IntroDrawDistance />
         <FrameBudgetGuard />
         {!emergency && <ShadowThrottle />}
