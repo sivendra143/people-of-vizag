@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { isTouch } from '../device'
 import { useGame } from '../store'
+import { visitorReason } from './visitorCopy'
 import places from '../districts/osmkit/places.json'
 import landmarks from '../districts/osmkit/landmarks.json'
 import { businesses, nearestBusiness, nearestPlot, businessNearPlot, plotDistance, plotAt, SHOP_IN_FRONT_MAX } from '../businesses'
@@ -216,7 +217,7 @@ function arrive(o: { row: string; stand: Stand | null; look: Stand; onMoved?: ()
   const c = checkArrival(o.row, o.stand, o.look, o.own, o.lookY)
   if (!c.ok) {
     refuse(o.row, c.reason)
-    toast(`Cannot stand at ${o.row}: ${c.reason}`)
+    toast(`${o.row}: ${visitorReason(c.reason)}`)
     return { ok: false, reason: c.reason }
   }
   const px = c.x
@@ -902,9 +903,10 @@ export function Places() {
       <div className="places-dock">
         <button className="slant hud-find" onClick={() => setOpen(!open)}>
           <span className="unslant">
-            {!isTouch && <span className="keycap">P</span>} PLACES (NO ROWS FOR THIS DISTRICT)
+            {!isTouch && <span className="keycap">P</span>} PLACES (0)
           </span>
         </button>
+        <p className="places-empty">No places are listed for this district yet.</p>
       </div>
     )
   }
@@ -946,7 +948,7 @@ export function Places() {
           {refusal && (
             <div className="places-refusal" role="status">
               <strong>{refusal.row}</strong>
-              <span>{refusal.why}</span>
+              <span>{visitorReason(refusal.why)}</span>
               <button className="places-refusal-x" onClick={() => setRefusal(null)} aria-label="Dismiss">
                 ×
               </button>
@@ -1088,7 +1090,7 @@ export function Places() {
                         ? 'listed only: no published coordinate for this place, so there is nowhere to stand'
                         : 'no coordinate for this place yet')
                     refuse(row.n, why)
-                    useGame.getState().showToast(`${row.n}: ${why}`, 'info')
+                    useGame.getState().showToast(`${row.n}: ${visitorReason(why)}`, 'info')
                     setRefusal({ row: row.n, why })
                     useGame.getState().openBusiness({ sign: row.n, category: row.c ?? 'Place', unplaced: true })
                   }}
