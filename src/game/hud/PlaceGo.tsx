@@ -5,7 +5,7 @@ import { useGame } from '../store'
 import { ARRIVE_M, metresAndCompass } from './waypoint'
 
 /** Distance, direction and Go for one Places row. Ticks twice a second while the list is open. */
-export function PlaceGo({ name, x, z }: { name: string; x: number; z: number }) {
+export function PlaceGo({ name, x, z, onGo }: { name: string; x: number; z: number; onGo?: () => void }) {
   const [, tick] = useState(0)
   const mine = useGame((s) => s.waypoint?.name === name)
   useEffect(() => {
@@ -21,7 +21,10 @@ export function PlaceGo({ name, x, z }: { name: string; x: number; z: number }) 
         <button
           type="button"
           className={`place-go-btn${mine ? ' is-on' : ''}`}
-          onClick={() => useGame.getState().setWaypoint({ name, x, z })}
+          onClick={() => {
+            useGame.getState().setWaypoint({ name, x, z })
+            onGo?.()
+          }}
           aria-label={`Go to ${name}`}
         >
           Go

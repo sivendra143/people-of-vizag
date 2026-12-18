@@ -1116,9 +1116,21 @@ export function Places() {
                       : null
               if (!tgt) return inner
               return (
-                <div className="places-item" key={row.n}>
+                <div
+                  className="places-item"
+                  key={row.n}
+                  // One behaviour per row: a tap anywhere on it does what Go does. The row's own
+                  // walk-there handler is intercepted here, so Places never moves the visitor.
+                  onClickCapture={(e) => {
+                    if ((e.target as HTMLElement).closest('.place-go')) return
+                    e.stopPropagation()
+                    useGame.getState().setWaypoint({ name: row.n, x: tgt.x, z: tgt.z })
+                    setRefusal(null)
+                    setOpen(false)
+                  }}
+                >
                   {inner}
-                  <PlaceGo name={row.n} x={tgt.x} z={tgt.z} />
+                  <PlaceGo name={row.n} x={tgt.x} z={tgt.z} onGo={() => { setRefusal(null); setOpen(false) }} />
                 </div>
               )
             })}
