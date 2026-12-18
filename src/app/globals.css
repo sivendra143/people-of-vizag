@@ -7884,8 +7884,8 @@ body:has(.places-panel) .rotate-hint { display: none; }
 .beach-walk-look { margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
 /* Put the wide desktop card above Places, clear of the player at the centre. */
 @media (min-width: 821px) and (min-height: 521px) {
-  body:not(.touch) .beach-walk,
-  body:not(.touch) .beach-walk-chip {
+  html:not(.touch) .beach-walk,
+  html:not(.touch) .beach-walk-chip {
     left: max(20px, env(safe-area-inset-left, 0px));
     bottom: calc(env(safe-area-inset-bottom, 0px) + 152px);
     transform: none;
