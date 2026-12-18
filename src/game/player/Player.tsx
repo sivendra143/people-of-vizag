@@ -376,7 +376,7 @@ export function Player() {
       // sweep, walking spawn, district transfers, or an explicit QA pose.
       if (game.phase === 'play' && (s.phase === 'intro' || s.phase === '') && game.district === 'rkbeach' && !qaLook && !qaPose) {
         look.yaw = -1.42
-        look.pitch = 0.16
+        look.pitch = -11 * Math.PI / 180
       }
       // character creation always happens on the home street, facing the camera
       if (select) {

@@ -1,5 +1,5 @@
 import { registerDistrict } from '../active'
-import { coastZ, ARRIVAL, PALMS, PORTAL, SPAWN, SUB, OSM_ZONE, osmColliders, POIS, ROADS } from './osm'
+import { coastZ, ARRIVAL, PALMS, PORTAL, RK_BEACH_WELCOME, SPAWN, SUB, OSM_ZONE, osmColliders, POIS, ROADS } from './osm'
 import { FRONTAGE, ROAD_LINE } from './frontage'
 import { FRONTAGE_COLLIDERS } from './frontage'
 
@@ -311,7 +311,7 @@ registerDistrict({
   // temple and the submarine is a straight-line distance and nothing more: no walking route or
   // walking distance between them is published, so no caption may call it one.
   guide: [
-    { x: SPAWN.x + 6, z: SPAWN.z + 12.5, r: 7, title: 'Say hello on the promenade', hint: 'A resident is waiting' },
+    { ...RK_BEACH_WELCOME, r: 2, title: 'Say hello on the promenade', hint: 'A resident is waiting' },
     { x: SUB.x, z: SUB.z - 12, r: 22, title: 'Walk along to the submarine', hint: 'INS Kursura, on the beach' },
   ],
   area: 'BEACH ROAD',
@@ -323,7 +323,7 @@ registerDistrict({
     // On the SEA-side footpath, not on the carriageway: these slots used to sit at SPAWN.z + 2..10,
     // which is the road centreline and the inland lane, so the promenade residents were standing in
     // traffic. The sea-side footpath is about 12 m off the centreline here.
-    'rk-promenade': { label: 'BEACH ROAD', blurb: 'Facing the Bay of Bengal', slots: [[SPAWN.x + 6, SPAWN.z + 12.5, 0], [SPAWN.x + 12, SPAWN.z + 11, 0], [SPAWN.x - 6, SPAWN.z + 13.5, 0]] },
+    'rk-promenade': { label: 'BEACH ROAD', blurb: 'Facing the Bay of Bengal', slots: [[RK_BEACH_WELCOME.x, RK_BEACH_WELCOME.z, 0], [SPAWN.x + 9, SPAWN.z + 2, 0], [SPAWN.x - 2, SPAWN.z + 2, 0]] },
     'rk-portal': { label: 'PORTAL PLAZA', blurb: 'Where travellers arrive', slots: [[PORTAL.x - 4, PORTAL.z + 3, Math.PI], [PORTAL.x + 4, PORTAL.z + 3, Math.PI], [PORTAL.x, PORTAL.z + 6, Math.PI]] },
     'rk-sand': { label: 'ON THE SAND', blurb: 'Barefoot by the water', slots: [[SPAWN.x - 20, SPAWN.z + 50, 0.4], [SPAWN.x + 20, SPAWN.z + 40, -0.4], [SPAWN.x, SPAWN.z + 60, 0]] },
   },
