@@ -36,8 +36,25 @@ export function StaticMerge({ enabled = MERGE_STATIC }: { enabled?: boolean }) {
     if (!enabled) return
     if (typeof window === 'undefined') return
     if (new URLSearchParams(window.location.search).get('merge') === '0') return
-    const groups = new Map<string, { mat: THREE.Material; geos: THREE.BufferGeometry[]; members: Member[] }>()
+    // The district mounts after this component, inside Suspense: merging on the first effect would
+    // walk an empty scene. Wait until the world has posted its mesh count, then merge exactly once.
+    let done = false
+    const timer = window.setInterval(() => {
+      const counts = (window as unknown as { __sceneCounts?: { meshes?: number } }).__sceneCounts
+      if (done || !counts || (counts.meshes ?? 0) < 500) return
+      done = true
+      window.clearInterval(timer)
+      run()
+    }, 500)
+    const stop = window.setTimeout(() => window.clearInterval(timer), 25000)
+    return () => { window.clearInterval(timer); window.clearTimeout(stop) }
+  }, [scene, enabled])
+
+  const run = () => {
+    if (typeof window === 'undefined') return
+    const groups = new Map<string, { mat: THREE.Material; geos: THREE.BufferGeometry[]; members: Member[]; sources: THREE.Mesh[] }>()
     const victims: THREE.Mesh[] = []
+    const mergedSources: THREE.Mesh[] = []
     const box = new THREE.Box3()
     scene.traverse((o) => {
       const m = o as THREE.Mesh & { isSkinnedMesh?: boolean; isInstancedMesh?: boolean }
@@ -58,8 +75,9 @@ export function StaticMerge({ enabled = MERGE_STATIC }: { enabled?: boolean }) {
       const key = `${mat.uuid}|${signature(m.geometry)}`
       const g = m.geometry.clone().applyMatrix4(m.matrixWorld)
       box.setFromObject(m)
-      const entry = groups.get(key) ?? { mat, geos: [], members: [] }
+      const entry = groups.get(key) ?? { mat, geos: [], members: [], sources: [] }
       entry.geos.push(g)
+      entry.sources.push(m)
       entry.members.push({
         name: m.name || (m.parent?.name ?? '') || 'unnamed',
         box: [box.min.x, box.min.y, box.min.z, box.max.x, box.max.y, box.max.z].map((n) => +n.toFixed(2)) as Member['box'],
@@ -69,7 +87,7 @@ export function StaticMerge({ enabled = MERGE_STATIC }: { enabled?: boolean }) {
     })
     let merged = 0
     let calls = 0
-    for (const { mat, geos, members } of groups.values()) {
+    for (const { mat, geos, members, sources } of groups.values()) {
       if (geos.length < 4) {
         for (const g of geos) g.dispose()
         continue
@@ -83,20 +101,21 @@ export function StaticMerge({ enabled = MERGE_STATIC }: { enabled?: boolean }) {
       mesh.userData = { merged: true, members }
       mesh.frustumCulled = true
       scene.add(mesh)
+      mergedSources.push(...sources)
       merged++
       calls++
     }
     // Only hide the sources that actually went into a merged mesh: a group of three or fewer is left
     // alone, and hiding those would have deleted geometry nobody replaced.
-    for (const m of victims) if (m.userData) m.visible = false
+    for (const m of mergedSources) m.visible = false
     if (typeof window !== 'undefined') {
       ;(window as unknown as { __merge?: unknown }).__merge = {
         mergedMeshes: merged,
-        sourcesHidden: victims.length,
+        sourcesHidden: mergedSources.length,
         materials: groups.size,
         members: [...groups.values()].reduce((n, g) => n + g.members.length, 0),
       }
     }
-  }, [scene, enabled])
+  }
   return null
 }
