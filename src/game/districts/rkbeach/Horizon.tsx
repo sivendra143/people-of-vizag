@@ -28,13 +28,13 @@ import raw from './horizon.json'
  * foot of the ridge comes out of the hazed horizon instead of sitting on it as a cutout. Height
  * darkens and cools the vertex colour, which is the tonal step that separates the ridge from the sky.
  *
- * The skirt drops every boundary edge to -20 m so no gap opens between the fogged sea edge and the
- * foot of the hills.
+ * This is a heightfield, not a closed solid. Do not extrude vertical faces along the mask
+ * boundaries: the near-field cut passes close to the promenade, and those artificial faces can
+ * cover the sky when viewed at street level. The water and ground meshes supply the foreground.
  */
 type Grid = { x0: number; z0: number; step: number; nx: number; nz: number; h: number[] }
 const MIN_H = 8
 const NEAR = 700
-const SKIRT = -20
 
 export function Horizon() {
   const grid = raw as Grid
@@ -87,15 +87,6 @@ export function Horizon() {
         const p01 = [X(i), H(i, j + 1), Z(j + 1)]
         tri(p00, p10, p11)
         tri(p00, p11, p01)
-        // skirt on any edge that faces ground we did not draw
-        const wall = (a: number[], b: number[]) => {
-          tri([a[0], a[1], a[2]], [b[0], b[1], b[2]], [b[0], SKIRT, b[2]])
-          tri([a[0], a[1], a[2]], [b[0], SKIRT, b[2]], [a[0], SKIRT, a[2]])
-        }
-        if (!keep(i - 1, j)) wall(p00, p01)
-        if (!keep(i + 1, j)) wall(p10, p11)
-        if (!keep(i, j - 1)) wall(p00, p10)
-        if (!keep(i, j + 1)) wall(p01, p11)
       }
     }
     const g = new THREE.BufferGeometry()
@@ -113,5 +104,5 @@ export function Horizon() {
   // bearing and the faint band in earlier frames was the dome's own horizon gradient, not this mesh.
   // Drawn after the dome and with depthTest on, the ridge paints over the sky and buildings still
   // occlude it because they wrote depth before it.
-  return <mesh ref={ref} geometry={geom} material={mat} frustumCulled={false} renderOrder={1} />
+  return <mesh name="rk-beach-distant-terrain" ref={ref} geometry={geom} material={mat} frustumCulled={false} renderOrder={1} />
 }
