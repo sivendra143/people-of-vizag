@@ -1,5 +1,6 @@
 import { registerDistrict } from '../active'
-import { coastZ, ARRIVAL, PALMS, PORTAL, RK_BEACH_WELCOME, SPAWN, SUB, OSM_ZONE, osmColliders, POIS, ROADS } from './osm'
+import { coastZ, ARRIVAL, PALMS, PORTAL, SPAWN, SUB, OSM_ZONE, osmColliders, POIS, ROADS } from './osm'
+import { RK_BEACH_WELCOME } from './opening'
 import { FRONTAGE, ROAD_LINE } from './frontage'
 import { FRONTAGE_COLLIDERS } from './frontage'
 

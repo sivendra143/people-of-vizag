@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { RK_BEACH_WELCOME } from '../districts/rkbeach/osm'
+import { RK_BEACH_WELCOME } from '../districts/rkbeach/opening'
 import { supabase, type ProfileRow } from '@/lib/supabase'
 import { PEOPLE as SAMPLES, type Profile } from './profiles'
 import type { Status } from '../status'
