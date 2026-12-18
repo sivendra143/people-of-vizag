@@ -542,6 +542,8 @@ import { LandmarkInfo } from './hud/LandmarkInfo'
 import { BusinessPanel } from './hud/BusinessPanel'
 import { Search } from './hud/Search'
 import { Tracker } from './hud/Tracker'
+import { WaypointHud } from './hud/WaypointHud'
+import { WaypointMarker } from './world/WaypointMarker'
 import { Trail } from './world/Trail'
 import { AudioDirector } from './audio/AudioDirector'
 import { useGame } from './store'
@@ -1137,6 +1139,7 @@ export default function Game() {
           <Player />
           <People />
           <Trail />
+          <WaypointMarker />
           <AudioDirector />
           {!emergency && <Effects />}
           <Ready />
@@ -1149,6 +1152,7 @@ export default function Game() {
       <LandmarkInfo />
       <BusinessPanel />
       <Tracker />
+      <WaypointHud />
       <Search />
       <PortalPicker />
       <Travel />

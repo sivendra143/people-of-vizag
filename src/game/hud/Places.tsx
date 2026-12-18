@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { isTouch } from '../device'
 import { useGame } from '../store'
 import { visitorReason } from './visitorCopy'
+import { PlaceGo } from './PlaceGo'
 import places from '../districts/osmkit/places.json'
 import landmarks from '../districts/osmkit/landmarks.json'
 import { businesses, nearestBusiness, nearestPlot, businessNearPlot, plotDistance, plotAt, SHOP_IN_FRONT_MAX } from '../businesses'
@@ -975,6 +976,7 @@ export function Places() {
           <div className="places-body">
             {q && shown.length === 0 && <div className="places-none">NO NAME MATCHES “{q}”</div>}
             {shown.map((row) => {
+              const inner = (() => {
               // Every row answers. A shop on the built street walks you to it and opens its card; a
               // landmark the district already places walks you to it; a researched name with no
               // coordinates opens a card that says so. Rows you can reach come first, and the dock's
@@ -1100,6 +1102,24 @@ export function Places() {
                     <span className="places-tag">{row.rec && !row.rec.has_coords ? 'listed only' : 'not on the map'}</span>
                   )}
                 </button>
+              )
+              })()
+              const st = standFor(district, row.n)
+              const tgt = row.bd
+                ? { x: row.bd.x, z: row.bd.z }
+                : row.biz
+                  ? { x: row.biz.x, z: row.biz.z }
+                  : row.lm
+                    ? { x: row.lm.x, z: row.lm.z }
+                    : st && Number.isFinite(st.px) && Number.isFinite(st.pz)
+                      ? { x: st.px as number, z: st.pz as number }
+                      : null
+              if (!tgt) return inner
+              return (
+                <div className="places-item" key={row.n}>
+                  {inner}
+                  <PlaceGo name={row.n} x={tgt.x} z={tgt.z} />
+                </div>
               )
             })}
           </div>

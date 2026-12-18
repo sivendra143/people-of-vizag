@@ -58,7 +58,7 @@ function Nameplate({ p, plate }: { p: Profile; plate: React.RefObject<HTMLDivEle
       data-id={p.id}
       role="button"
       tabIndex={0}
-      aria-label={`Open ${p.name}`}
+      aria-label={`${p.name}, ${p.role}${p.company && p.company !== 'Freelance' && p.company !== 'Solo' ? ` at ${p.company}` : ''}, open profile`}
       onKeyDown={(e) => {
         if (e.key !== 'Enter' && e.key !== ' ') return
         e.preventDefault()
@@ -86,7 +86,6 @@ function Nameplate({ p, plate }: { p: Profile; plate: React.RefObject<HTMLDivEle
         {p.company && p.company !== 'Freelance' && p.company !== 'Solo' ? ` · ${p.company}` : ''}
       </div>
       {status && <StatusBubble s={status} />}
-      <div className="np-caret" />
     </div>
   )
 }

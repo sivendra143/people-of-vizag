@@ -44,6 +44,9 @@ type GameState = {
   pausedAt: number
   /** Person being located / walked to. */
   trackId: string | null
+  /** A place the visitor chose to walk to from Places. One at a time; a second replaces the first. */
+  waypoint: { name: string; x: number; z: number } | null
+  setWaypoint: (w: { name: string; x: number; z: number } | null) => void
   trackStage: TrackStage
   trackT0: number
   toast: Toast
@@ -129,6 +132,8 @@ export const useGame = create<GameState>((set, get) => ({
   paused: false,
   pausedAt: 0,
   trackId: null,
+  waypoint: null,
+  setWaypoint: (waypoint) => set({ waypoint }),
   trackStage: null,
   trackT0: 0,
   toast: null,
