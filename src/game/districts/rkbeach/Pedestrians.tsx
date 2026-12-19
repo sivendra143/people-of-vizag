@@ -38,8 +38,12 @@ type Walker = {
   state: { current: AvatarState }
 }
 
-/** The same plate the app draws over a person: name in white, role in the app's amber, one sprite. */
-function plate(name: string, role: string) {
+/** The same plate the app draws over a person: name in white, role in the app's amber, one sprite.
+ *  Returns the TEXTURE. It used to return a hand-made THREE.Sprite handed to the scene with
+ *  <primitive object={...}>, and re-parenting that sprite as each loading boundary resolved threw
+ *  "Cannot read properties of null (reading 'matrixWorld')" every frame and froze the walkers. The
+ *  sprite is JSX now, so React owns its lifetime and there is nothing to re-parent. */
+function plateTex(name: string, role: string) {
   const c = document.createElement('canvas')
   c.width = 256
   c.height = 96
@@ -59,10 +63,7 @@ function plate(name: string, role: string) {
   g.fillText(role, 128, 71)
   const tex = new THREE.CanvasTexture(c)
   tex.anisotropy = 2
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }))
-  s.scale.set(1.9, 0.71, 1)
-  s.position.y = 2.15
-  return s
+  return tex
 }
 
 export function Pedestrians({ count = 14 }: { count?: number }) {
@@ -91,7 +92,7 @@ export function Pedestrians({ count = 14 }: { count?: number }) {
       }
     })
   }, [count])
-  const tags = useMemo(() => walkers.map((w) => plate(w.name, w.role)), [walkers])
+  const tags = useMemo(() => walkers.map((w) => plateTex(w.name, w.role)), [walkers])
 
   useFrame((_, dt) => {
     const step = Math.min(dt, 0.1)
@@ -134,7 +135,9 @@ export function Pedestrians({ count = 14 }: { count?: number }) {
             }}
           >
             <Avatar id={w.char} state={w.state} />
-            <primitive object={tags[i]} />
+            <sprite scale={[1.9, 0.71, 1]} position={[0, 2.15, 0]}>
+              <spriteMaterial map={tags[i]} transparent depthWrite={false} />
+            </sprite>
           </group>
         </Suspense>
       ))}

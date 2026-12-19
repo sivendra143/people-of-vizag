@@ -32,6 +32,10 @@ import { AREAS, BUILDINGS, COAST, PALMS, POIS, PORTAL, ROADS, SUB, roadZ, type V
 import { FRONTAGE_OSM, HEIGHT_AUDIT, LANE, MEDIAN, FOOTPATH, ROAD_LINE } from './frontage'
 import { FrontageRow } from './Frontage'
 
+// QA/rollout: the promenade walkers are off until a capture on the live build shows them walking
+// with a clean console. ?walkers=1 turns them on for that check.
+const WALKERS_ON = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('walkers')
+
 const EXT = 120
 const SEA = '#2E7EA6'
 const SEA_FAR = '#256B93'
@@ -2217,13 +2221,12 @@ export const RKBeachWorld = memo(function RKBeachWorld() {
           against the live site), so the empty promenade was a capture-timing mistake, not a loading
           failure. They are back, and denser than the original fourteen: an empty promenade is the one
           thing that makes this street read as a model rather than a place. */}
-      {/* Walkers OFF again: with them mounted the scene throws `Cannot read properties of null
-          (reading 'matrixWorld')` every frame, the walker update loop stops dead, and the bodies
-          stand still. The per-walker Suspense fixed the mounting (26 of 26 with bodies, measured),
-          but the plate is attached with <primitive object={sprite}>, and re-parenting that sprite as
-          the boundary resolves is what throws. Reverted to keep the live page clean; the fix is to
-          let R3F own the sprite as JSX instead of re-parenting a hand-made one. */}
-      {/* <Pedestrians count={26} /> */}
+      {/* Walkers are behind ?walkers=1 while the fix is proved. They threw
+          "Cannot read properties of null (reading 'matrixWorld')" every frame while mounted, which
+          stopped their own update loop and left them standing still; the cause was re-parenting a
+          hand-made sprite through <primitive>, and the plate is JSX now. Off by default until a
+          capture on the live build shows them walking with no console error. */}
+      {WALKERS_ON && <Pedestrians count={26} />}
       <Portal pose={PORTAL} />
     </>
   )
