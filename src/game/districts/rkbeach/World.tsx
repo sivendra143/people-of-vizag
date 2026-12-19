@@ -10,6 +10,7 @@ const seaTime = { value: 0 }
 const seaHaze = { value: new THREE.Color('#c9c8ce') }
 import { C, UI } from '@/lib/palette'
 import { BASE } from '../../layout'
+import { useGame } from '../../store'
 import { lights, mat, texMat } from '../../materials'
 import massingRaw from './massing.json'
 import { LoveVizag } from './LoveVizag'
@@ -2196,10 +2197,16 @@ export const RKBeachWorld = memo(function RKBeachWorld() {
     w.__heights = HEIGHT_AUDIT
   }, [scene, camera])
   // first render of the district: the gap between this mark and scene:ready is geometry, materials
-  // and the first drawn frames
-  try {
-    performance.mark('district:first-render')
-  } catch {}
+  // and the first drawn frames. Marked once, after the first commit - a mark during render fired on
+  // every render, so the boot timeline carried three of them.
+  const setStreetReady = useGame((s) => s.setStreetReady)
+  useEffect(() => {
+    try {
+      performance.mark('district:first-render')
+    } catch {}
+    ;(window as unknown as { __streetReady?: boolean }).__streetReady = true
+    setStreetReady()
+  }, [setStreetReady])
   return (
     <>
       <Horizon />

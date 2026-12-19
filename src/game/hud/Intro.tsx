@@ -20,7 +20,14 @@ import { LoaderLine } from './LoaderLine'
 /** Title screen over a slow cinematic orbit of the block. */
 export function Intro() {
   const phase = useGame((s) => s.phase)
-  const ready = useGame((s) => s.ready)
+  // `ready` is the strict signal - the loading manager is idle, every texture is in - and it is what
+  // a capture must wait for. The button does not need it: the district has already drawn its first
+  // frame by the time the title card is up, so waiting for the last texture kept the visitor on a
+  // disabled ENTER for up to eighteen seconds on a cold load. `streetReady` lets them in as soon as
+  // there is a street to stand on; anything still arriving pops in behind them.
+  const fullReady = useGame((s) => s.ready)
+  const streetReady = useGame((s) => s.streetReady)
+  const ready = fullReady || streetReady
   const enter = useGame((s) => s.enter)
   const me = useDirectory((s) => s.me)
   const { active, loaded, total, progress } = useProgress()

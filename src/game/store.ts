@@ -18,6 +18,9 @@ type Toast = { msg: string; tone: 'good' | 'info' | 'bad'; id: number } | null
 type GameState = {
   phase: Phase
   ready: boolean
+  /** The district has drawn its first frame. Enough to let the visitor walk in; textures may still
+      be arriving. `ready` stays the strict signal (loading manager idle) that a capture waits for. */
+  streetReady: boolean
   enteredAt: number
   landmark: string
   pointerLocked: boolean
@@ -79,6 +82,7 @@ type GameState = {
   closeBusiness: () => void
   businessMinH: number
   setReady: () => void
+  setStreetReady: () => void
   enter: () => void
   /** Open "become visible" (character creation + profile). */
   startCreate: () => void
@@ -120,6 +124,7 @@ let heldView: HeldView | null = null
 export const useGame = create<GameState>((set, get) => ({
   phase: 'intro',
   ready: false,
+  streetReady: false,
   enteredAt: 0,
   landmark: '5TH BLOCK',
   pointerLocked: false,
@@ -185,6 +190,7 @@ export const useGame = create<GameState>((set, get) => ({
     }
   },
   setReady: () => set({ ready: true }),
+  setStreetReady: () => set({ streetReady: true }),
   enter: () => set({ phase: 'play', enteredAt: performance.now() }),
   startCreate: () => {
     releaseMouse()
