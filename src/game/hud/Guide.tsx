@@ -25,11 +25,22 @@ function BeachWalk({ stops }: { stops: NonNullable<ReturnType<typeof getDistrict
   // hostage: someone who only wants to look around had no way out. Hiding it does not touch the step:
   // the tracking loop keeps running and the chip shows the step it has reached, so nothing is dropped.
   const [hidden, setHidden] = useState(false)
+  // The card says its piece and then gets out of the way: six seconds after it appears (or after the
+  // step changes) it collapses to one line above the dock. Tapping it brings the whole card back; it
+  // re-collapses on the next step, so a long walk is not a stack of cards over the street.
+  const [collapsed, setCollapsed] = useState(false)
   const progress = useRef<WalkProgress>({ next: 0, needsExit: false })
   const arrow = useRef<HTMLSpanElement>(null)
   const card = useRef<HTMLElement>(null)
   const dist = useRef<HTMLSpanElement>(null)
   const stop = stops[step]
+
+  useEffect(() => {
+    if (hidden || tracking || busy || !stop) return
+    setCollapsed(false)
+    const t = setTimeout(() => setCollapsed(true), 6000)
+    return () => clearTimeout(t)
+  }, [hidden, tracking, busy, step, stop])
 
   // The interact prompt sits above this card, so publish the card's real height: a hard-coded
   // offset is wrong the moment the title wraps or the window narrows, and the prompt lands on it.
@@ -99,6 +110,27 @@ function BeachWalk({ stops }: { stops: NonNullable<ReturnType<typeof getDistrict
     return (
       <button className="beach-walk-chip" onClick={() => setHidden(false)} aria-label="Show the RK Beach Walk card">
         RK BEACH WALK <span>{step + 1}/{stops.length}</span>
+      </button>
+    )
+  }
+  if (collapsed) {
+    return (
+      <button
+        type="button"
+        className="beach-walk beach-walk--collapsed"
+        ref={(el) => {
+          card.current = el as unknown as HTMLElement
+        }}
+        onClick={() => setCollapsed(false)}
+        aria-label={`RK Beach Walk, step ${step + 1} of ${stops.length}. Show the full card`}
+      >
+        <span className="beach-walk-one">
+          <span className="beach-walk-kicker">
+            RK BEACH WALK <span>{step + 1}/{stops.length}</span>
+          </span>
+          <strong>{stop.title}</strong>
+          <span ref={dist}>{initialMetres === null ? '' : `${initialMetres} m`}</span>
+        </span>
       </button>
     )
   }

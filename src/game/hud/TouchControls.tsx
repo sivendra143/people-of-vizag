@@ -193,7 +193,6 @@ export function TouchControls() {
       {!blocked && showTips && !stickUsed && (
         <>
           {/* first-time hints; they fade on their own */}
-          <span className="touch-tip touch-tip--l">DRAG THE STICK · WALK</span>
           <span className="touch-tip touch-tip--r">
             DRAG THE SCENE · LOOK
             <br />

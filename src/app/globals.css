@@ -7893,10 +7893,34 @@ body:has(.places-panel) .rotate-hint { display: none; }
     transform: none;
   }
 }
+/* The walk card belongs to the dock, not to the top of the screen: on a phone it sits directly above
+   the dock band, where the thumb already is, instead of over the district plate and the weather. */
 .touch .beach-walk {
-  top: calc(env(safe-area-inset-top, 0px) + 118px);
-  bottom: auto;
+  top: auto;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 130px + var(--band-base));
 }
+/* Collapsed: one line, the step and what it wants, so the card stops covering the street once the
+   visitor has read it. Tapping it brings the full card back. */
+.beach-walk--collapsed {
+  gap: 8px;
+  padding: 6px 11px;
+  cursor: var(--cur-link);
+  pointer-events: auto;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: var(--cream);
+}
+.beach-walk--collapsed .beach-walk-one {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.beach-walk--collapsed .beach-walk-kicker { font-size: 10px; }
 @media (max-height: 480px) {
   .touch .beach-walk {
     top: auto;
