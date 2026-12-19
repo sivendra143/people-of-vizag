@@ -16,17 +16,24 @@ const Game = dynamic(() => import('@/game/Game'), {
 })
 
 /**
- * ?defer3d=1 keeps three.js off the first screen.
+ * Three.js stays off the first screen: the title, tagline and button paint from this chunk, and the
+ * world is fetched when the visitor presses (the press is kept by `requestEnter`) or after WATCH_S
+ * seconds of watching.
  *
- * The title, the tagline and the button already live in this chunk; what still downloads at mount is
- * the world itself, 429 KB of renderer on the wire. With the flag on, that download waits for the
- * visitor's press - the press is kept by `requestEnter`, so the world goes straight in - or for a
- * short delay, so someone who only watches still gets the city behind the title.
- *
- * Off by default. It changes what the intro is for the first seconds, and that is the owner's call.
+ * What would otherwise download at mount is the world itself: 429 KB of renderer on the wire, in
+ * front of a title screen that needs none of it. The still behind the title is a render of the same
+ * place at the same in-world hour, so the handover is invisible.
  */
-const DEFER =
-  typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('defer3d') === '1'
+const DEFER = (() => {
+  if (typeof window === 'undefined') return false
+  const q = new URLSearchParams(window.location.search)
+  // `?defer3d=0` is the way back to the old behaviour: the world is fetched at mount.
+  if (q.get('defer3d') === '0') return false
+  // QA and screenshot paths ask for the city itself and must never be left on the title card:
+  // ?enter walks in, ?hud=off drops the title for a plate, ?walkers and ?comp probe the world.
+  if (q.has('enter') || q.get('hud') === 'off' || q.has('walkers') || q.has('comp')) return false
+  return true
+})()
 /** How long a visitor who only watches waits before the world is fetched anyway. `&watch=<seconds>`
  *  exists so the still first screen can be photographed without racing the fallback. */
 const WATCH_S = (() => {
