@@ -319,7 +319,7 @@ export function BusinessPanel() {
     return () => {
       if (!ric) window.clearTimeout(id as number)
     }
-  }, [phase]))
+  }, [phase])
 
   // what shop is in front of you, if any
   useEffect(() => {

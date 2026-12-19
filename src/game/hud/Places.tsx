@@ -372,7 +372,7 @@ export function Places() {
       off()
       window.removeEventListener('keydown', onKey, true)
     }
-  }, [phase]))
+  }, [phase])
   // The dock must always speak. It used to return null when the district had no rows, so on a slow
   // box the panel simply was not there: no count, no failure, nothing, which reads as a broken build
   // rather than as a known state. Now it renders with words in every case.
