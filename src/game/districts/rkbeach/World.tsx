@@ -2211,11 +2211,13 @@ export const RKBeachWorld = memo(function RKBeachWorld() {
         ))}
         <PoiSigns />
       </StaticMerge>
-      {/* Walkers are held back: the component loads its character models after the scene is
-          ready, and in every frame I shot tonight the promenade was empty. A street with invisible
-          pedestrians is a street with a load cost and no people, so it stays out until one frame
-          shows them walking. */}
-      {/* <Pedestrians /> */}
+      {/* Walkers were held back because no frame showed them walking: their character models load
+          after the street is ready, so every capture taken on the load frame had an empty promenade
+          and the component read as a cost with no people. The models are on disk and served (checked
+          against the live site), so the empty promenade was a capture-timing mistake, not a loading
+          failure. They are back, and denser than the original fourteen: an empty promenade is the one
+          thing that makes this street read as a model rather than a place. */}
+      <Pedestrians count={26} />
       <Portal pose={PORTAL} />
     </>
   )
