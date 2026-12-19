@@ -1,7 +1,9 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { useEffect, useState } from 'react'
 import { BootGuard } from '@/game/BootGuard'
+import { bootState } from '@/game/boot'
 import BootIntro from './BootIntro'
 
 // WebGL world is client-only. Until it loads, the boot screen shows the intro's title in the same spot,
@@ -13,7 +15,38 @@ const Game = dynamic(() => import('@/game/Game'), {
   loading: () => null,
 })
 
+/**
+ * ?defer3d=1 keeps three.js off the first screen.
+ *
+ * The title, the tagline and the button already live in this chunk; what still downloads at mount is
+ * the world itself, 429 KB of renderer on the wire. With the flag on, that download waits for the
+ * visitor's press - the press is kept by `requestEnter`, so the world goes straight in - or for a
+ * short delay, so someone who only watches still gets the city behind the title.
+ *
+ * Off by default. It changes what the intro is for the first seconds, and that is the owner's call.
+ */
+const DEFER =
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('defer3d') === '1'
+
 export default function GameClient() {
+  // Mounted from an effect, not from the initial state: the server renders this shell too, and a
+  // flag read at module scope differs between the two, which is a hydration mismatch waiting to
+  // happen. One effect tick costs nothing and cannot disagree with the server.
+  const [mountGame, setMountGame] = useState(false)
+  useEffect(() => {
+    if (!DEFER) {
+      setMountGame(true)
+      return
+    }
+    const press = setInterval(() => {
+      if (bootState.enterRequested) setMountGame(true)
+    }, 150)
+    const watch = setTimeout(() => setMountGame(true), 6000)
+    return () => {
+      clearInterval(press)
+      clearTimeout(watch)
+    }
+  }, [])
   // BootGuard sits beside the dynamic import, not inside it: when the game's chunk is the thing that
   // 404s after a deploy, the guard is what is still running to recover the page.
   return (
@@ -21,7 +54,7 @@ export default function GameClient() {
       <BootGuard />
       {/* first chunk: the title screen, usable before the world has downloaded */}
       <BootIntro />
-      <Game />
+      {mountGame && <Game />}
     </>
   )
 }
