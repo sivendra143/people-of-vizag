@@ -7897,7 +7897,10 @@ body:has(.places-panel) .rotate-hint { display: none; }
    the dock band, where the thumb already is, instead of over the district plate and the weather. */
 .touch .beach-walk {
   top: auto;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 130px + var(--band-base));
+  /* 196px clears the dock: measured at 390, PLACES runs 658-694 and its top edge is 186px off the
+     bottom, so the card (28px collapsed, 79px expanded) sits above it instead of cornering it. The
+     earlier 130px + var(--band-base) resolved to 130px and overlapped PLACES by 8px. */
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 196px);
 }
 /* Collapsed: one line, the step and what it wants, so the card stops covering the street once the
    visitor has read it. Tapping it brings the full card back. */
