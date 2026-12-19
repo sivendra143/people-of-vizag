@@ -107,7 +107,16 @@ export function Lighting() {
     // because under cloud there is no single direction left to cast them. Day or night is decided by
     // our own sun, never by the feed's is_day flag.
     const wx = getWeather()
-    const cloud = wx ? Math.min(1, Math.max(0, wx.cloud / 100)) : 0
+    // Cloud is capped: the look this street is judged on is a Vizag afternoon, not a grey one. At full
+    // cover the sun collapsed to a fifth and the shadows switched off, which is physically right and
+    // reads as flat and low-poly - there is no direction left in the light and nothing to ground the
+    // figures. Capped, the weather still greys the sky and softens the key, and the sun keeps enough
+    // to cast. ?cloud=<0..1> forces a value for a comparison frame.
+    const forced = Number(new URLSearchParams(window.location.search).get('cloud'))
+    const cloudRaw = Number.isFinite(forced) && new URLSearchParams(window.location.search).has('cloud')
+      ? Math.min(1, Math.max(0, forced))
+      : wx ? Math.min(1, Math.max(0, wx.cloud / 100)) : 0
+    const cloud = Math.min(cloudRaw, 0.45)
     const rain = isRaining(wx)
     const lk = lastLook.current
     s.intensity = lk.sunI * Math.max(0.08, 1 - 0.78 * cloud - (rain ? 0.55 : 0))
