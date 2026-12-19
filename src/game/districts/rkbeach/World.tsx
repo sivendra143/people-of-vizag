@@ -1535,7 +1535,7 @@ function OsmGround() {
       footSWMat: texWorldMat(brickTex('#9C9A94', '#A8532F'), '#FFFFFF', 6, 0.8, ROAD_ROT),
       // plain paving at the kerb: no alternating pattern, which at this scale reads as a racing kerb
       edgeMat: texFlat('concrete_pavement_02', '#E6E2D8', 7, 2), // the white edging band
-      kerbMat: texFlat('concrete_pavement_02', '#3A3A3A', 8, 2),
+      kerbMat: texFlat('concrete_pavement_02', '#26262A', 8, 2),
       medianCurbMat: texFlat('concrete_pavement_02', '#CFC7B6', 5, 3),
       // muted and dusted toward the soil: a saturated green here reads as a toy lawn
       medianMat: flat('#6B6A54', 6, 0.95),
@@ -1669,9 +1669,9 @@ function OsmGround() {
       promConcTopMat: texFlat('concrete_pavement_02', '#CAC3B2', 6, 3),
       promApronMat: slabPaving('#C4BDAD', 12),
       promRockMat: flat('#4B4741', 4),
-      promPaveMat: slabPaving('#9A6A4E', 15),
-      promSlabMat: slabPaving('#C6BFB0', 14),
-      promKerbMat: texFlat('concrete_pavement_02', '#B3AC9C', 5, 2),
+      promPaveMat: slabPaving('#A2603F', 15),
+      promSlabMat: slabPaving('#D3CFC4', 14),
+      promKerbMat: texFlat('concrete_pavement_02', '#8E897C', 5, 2),
       // Textured, not a flat fill. A 2.5 m band of one colour running 1.6 km reads as a hole in the
       // ground at walking distance however correct its position is; the hedge's own earth band was
       // already treated this way.
