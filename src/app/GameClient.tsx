@@ -61,6 +61,30 @@ export default function GameClient() {
       clearTimeout(watch)
     }
   }, [])
+  // Warm the world chunk while the title is on screen. The press is the moment that matters: if
+  // the 429 KB is still coming down then, the visitor stands in front of a button that looks dead.
+  // Idle, after the first screen has painted, it competes with nothing; a visitor who never presses
+  // still gets it, and the WATCH_S fallback would have fetched it anyway. The import is the same
+  // specifier as the dynamic() above, so the press joins the fetch already in flight.
+  useEffect(() => {
+    if (!DEFER) return
+    let warmed = false
+    const warm = () => {
+      if (warmed) return
+      warmed = true
+      void import('@/game/Game')
+    }
+    const w = window as unknown as {
+      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number
+      cancelIdleCallback?: (id: number) => void
+    }
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(warm, { timeout: 2500 })
+      return () => w.cancelIdleCallback?.(id)
+    }
+    const t = setTimeout(warm, 1500)
+    return () => clearTimeout(t)
+  }, [])
   // BootGuard sits beside the dynamic import, not inside it: when the game's chunk is the thing that
   // 404s after a deploy, the guard is what is still running to recover the page.
   return (
