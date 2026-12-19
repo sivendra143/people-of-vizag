@@ -1514,7 +1514,11 @@ function OsmGround() {
     return {
       sand: [...sandG, new THREE.ShapeGeometry(poly([...COAST.filter((q) => q[0] > -700 && q[0] < 700), ...[700, 400, 0, -400, -700].map((x) => [x, roadZ(x) + 9] as V2)]))].map((g) => rot(g, 0.011)),
       sandMat,
-      baseMat: texFlat('concrete_pavement_02', '#B8B2A3', 0, 7),
+      // 45 by 30 cm slabs, not a 7 m texture tile. This plane is 9000 m across and it is the surface
+      // the visitor actually stands on: texFlat tiled concrete_pavement_02 once every 7 m, so from eye
+      // height the whole promenade read as one beige sheet with a seam every seven metres. Proved on
+      // the live build by painting this mesh green, which turned the entire foreground green.
+      baseMat: slabPaving('#B8B2A3', 0),
       // The ground the visitor walks on, given the same night treatment as the kerb paint: at 21:14 the
       // promenade paving and the brick footpath were the darkest large surfaces in the frame, which is
       // what 'night is dark on the ground' looks like when the buildings and windows are already lit.
