@@ -1,1 +1,1 @@
-vizag-0.1.0 dev
+vizag-0.1.0 f1e042d
