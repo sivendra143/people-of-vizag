@@ -511,8 +511,9 @@ export function BusinessPanel() {
     }
   }, [near, district])
 
-  if (phase !== 'play') return null
-
+  // Hooks stay above the early return: a useRef/useEffect added after `if (phase !== 'play') return null`
+  // changes the hook count the moment the phase flips to play, and React throws (React #310), which is
+  // what crashed the tab on ENTER in build 70db0db.
   const busy = !!openId || searchOpen || statusOpen || nearPortal || portalOpen || !!travel || paused
   const showPrompt = near && near.reach && !business && !busy && !landmarkCardOpen
   const promptRef = useRef<HTMLButtonElement>(null)
@@ -550,6 +551,8 @@ export function BusinessPanel() {
     loop()
     return () => cancelAnimationFrame(raf)
   }, [showPrompt, at?.x, at?.z])
+
+  if (phase !== 'play') return null
 
   return (
     <>
