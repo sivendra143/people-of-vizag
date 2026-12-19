@@ -14,6 +14,17 @@ export function RenderStats() {
     // defined at mount, not at the first frame: a QA read taken before the world's first render used
     // to come back empty and read as "the hooks are gone".
     ;(window as unknown as { __perf?: typeof renderStats }).__perf = renderStats
+    // QA: the shadow state of the live renderer, because "the shadows are on" has to be a fact read
+    // from the renderer, not an assumption from the props. shadowsOn is what WebGLRenderer will do.
+    ;(window as unknown as { __shadow?: unknown }).__shadow = () => ({
+      enabled: gl.shadowMap.enabled,
+      type: gl.shadowMap.type,
+      autoUpdate: gl.shadowMap.autoUpdate,
+      needsUpdate: gl.shadowMap.needsUpdate,
+      toneMapping: gl.toneMapping,
+      exposure: gl.toneMappingExposure,
+      caps: { maxTex: gl.capabilities.maxTextureSize },
+    })
   }, [gl])
   // runs before this frame renders, so it reads (then clears) the previous frame's totals
   useFrame(() => {
