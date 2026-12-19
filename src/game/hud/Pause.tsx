@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useDirectory } from '../people/directory'
 import { signOut, useOnboarding } from '../onboarding'
 import { openYou } from './YouPanel'
+import { showAddYourself } from './Visible'
 import { requestLook } from '../player/input'
 import { useGame } from '../store'
 import { useAudio } from '../audio/engine'
@@ -206,6 +207,20 @@ export function Pause() {
             <span className="pause-label">{me ? 'YOUR PROFILE' : 'BECOME VISIBLE'}</span>
             <span className="keycap">V</span>
           </button>
+
+          {/* The account entry lives here now, not in the dock: the dock carries one primary control
+              (PLACES) and nothing that competes with it. Same flow as V, one place to keep it. */}
+          {!me && (
+            <button
+              className="pause-row"
+              onClick={() => {
+                setPaused(false)
+                showAddYourself()
+              }}
+            >
+              <span className="pause-label">ADD YOURSELF</span>
+            </button>
+          )}
 
           {/* The licence credits are a legal obligation, not a footnote: they get a home a
               visitor can actually read, not a line of 10px text behind the key strip. */}

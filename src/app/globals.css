@@ -7782,7 +7782,10 @@ body:has(.places-panel) .rotate-hint { display: none; }
 
 /* Become Visible (Vizag), layout after the owner's reference screens, own colours */
 .vz-bar{position:fixed;left:0;right:0;bottom:var(--vz-bottom);z-index:60;display:flex;justify-content:flex-end;align-items:center;gap:var(--band-gap,8px);padding:0 16px 0 0;pointer-events:none}
-.vz-pill--view{min-height:44px;background:#0c1b27;color:#ffc23a;box-shadow:4px 4px 0 rgba(8,32,44,.55)}
+/* VIEW is the secondary control now: PLACES is the one primary in the dock. It keeps its 44px
+   tap height and loses the weight - smaller type, tighter padding, a shallower shadow - so the
+   eye lands on PLACES first and this reads as a setting rather than an action. */
+.vz-pill--view{min-height:44px;font-size:11px;letter-spacing:.08em;padding:6px 12px;background:#0c1b27;color:#ffc23a;box-shadow:2px 2px 0 rgba(8,32,44,.5)}
 .vz-pill{box-sizing:border-box;height:var(--vz-h);display:inline-flex;align-items:center;pointer-events:auto;font-family:var(--font-display),sans-serif;font-weight:800;font-size:14px;letter-spacing:.1em;color:#08202c;background:#ffc23a;border:0;padding:12px 22px;transform:skewX(-8deg);box-shadow:4px 4px 0 #08202c;cursor:pointer}
 .vz-wait{pointer-events:auto;width:100%;background:#0c1b27;border-top:2px solid #243746;color:#cfe0e8;display:flex;gap:12px;align-items:center;padding:12px 14px;font-size:13px}
 .vz-wait b{font-family:var(--font-display),sans-serif;font-style:italic;font-size:17px;color:#fff;white-space:nowrap}
@@ -8168,9 +8171,10 @@ body:has(.places-panel) .rotate-hint { display: none; }
     bottom: auto;
     top: calc(env(safe-area-inset-top, 0px) + 214px);
   }
+  /* PLACES is the dock's one primary control: it carries the weight the VIEW pill gave up. */
   .places-dock .hud-find {
-    font-size: 13px;
-    padding: 6px 10px;
+    font-size: 15px;
+    padding: 9px 14px;
   }
 
 @media (max-width: 380px) {

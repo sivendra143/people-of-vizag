@@ -1,31 +1,23 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { isTouch } from '../device'
 import { supabase } from '@/lib/supabase'
 import { useDirectory } from '../people/directory'
 import { useGame } from '../store'
 import { useAccess } from '../access'
+
+/** Pause menu's ADD YOURSELF row calls this; the notice itself stays mounted here, next to the flow it
+ * explains. Nothing else in the dock owns the account entry any more: the dock has one primary control. */
+let openAddYourself: (() => void) | null = null
+export function showAddYourself() {
+  openAddYourself?.()
+}
 
 /** One visible entry to the real account flow, or an honest guest preview notice. */
 export function Visible() {
   const view = useGame((s) => s.view)
   const me = useDirectory((s) => s.me)
   const [open, setOpen] = useState(false)
-  const [showAdd, setShowAdd] = useState(false)
-  useEffect(() => {
-    if (showAdd || me) return
-    const reveal = (event: Event) => {
-      if (event instanceof KeyboardEvent && !/^(Key[WASD]|Arrow(Up|Down|Left|Right))$/.test(event.code)) return
-      setShowAdd(true)
-    }
-    window.addEventListener('pointerdown', reveal, true)
-    window.addEventListener('keydown', reveal, true)
-    return () => {
-      window.removeEventListener('pointerdown', reveal, true)
-      window.removeEventListener('keydown', reveal, true)
-    }
-  }, [showAdd, me])
   // ESC closes the notice, like every other panel: a dialog with no keyboard exit traps the player
   useEffect(() => {
     if (!open) return
@@ -39,6 +31,19 @@ export function Visible() {
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
   }, [open])
+  // One account entry, in the pause menu. This registers the opener the pause row calls, so the
+  // sign-in branch and the guest notice live in one place instead of two.
+  useEffect(() => {
+    openAddYourself = () => {
+      if (supabase) {
+        useAccess.setState({ signinNext: true })
+        useGame.getState().startCreate()
+      } else setOpen(true)
+    }
+    return () => {
+      openAddYourself = null
+    }
+  }, [])
   // V does the same thing as the button: under pointer lock a click never reaches the HUD.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -81,12 +86,6 @@ export function Visible() {
       window.removeEventListener('resize', sync)
     }
   }, [me])
-  const click = () => {
-    if (supabase) {
-      useAccess.setState({ signinNext: true })
-      useGame.getState().startCreate()
-    } else setOpen(true)
-  }
   return (
     <>
       <div className="vz-bar">
@@ -99,10 +98,6 @@ export function Visible() {
         >
           VIEW: {view === 'first' ? 'THIRD' : 'FIRST'} PERSON
         </button>
-        {/* The keycap stays on this one: the pause menu shows V in a keycap for the same action, so a
-            chip without it is the odd one out. The view chip carries no keycap because it is a state,
-            not a key. */}
-        {showAdd && !me && <button type="button" className="vz-pill" onClick={click}>{!isTouch && <span className="keycap">V</span>} ADD YOURSELF</button>}
       </div>
       {open && <div role="dialog" aria-label="Account availability" className="vz-notice">
         <div className="vz-head"><h2>GUEST PREVIEW</h2><button className="vz-x" onClick={() => setOpen(false)} aria-label="Close">×</button></div>
