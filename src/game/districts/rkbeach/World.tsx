@@ -1627,13 +1627,17 @@ function OsmGround() {
       // the two bands tile from EDGE+0.10 out to EDGE+3.30 rather than overlapping: the slab used to be
       // declared 3.2 m wide with half of it lying under the pavers, so its drawn width was a fiction.
       // The 2019 photo of this stretch shows the pale slab wider than the paver band, about 1.4 to 1.
-      promPave: merged([ribbon(promRun(600, 2200, -(EDGE + 0.775)), 1.35, 0.12)]),
-      promSlab: merged([ribbon(promRun(600, 2200, -(EDGE + 2.375)), 1.85, 0.13)]),
-      promKerb: merged(wall(promRun(600, 2200, -(EDGE + 3.42)), 0.2, 0.3)),
+      // From s=0, not s=600. The paving used to start six hundred metres up the road, and the visitor
+      // spawns at s=0: the whole foreground of every frame taken from the landing was the 9000x9000
+      // base plane showing through, which is why six separate strips read as one grey slab. Proved by
+      // painting the base plane green on the live build and watching the entire foreground turn green.
+      promPave: merged([ribbon(promRun(0, 2200, -(EDGE + 0.775)), 1.35, 0.12)]),
+      promSlab: merged([ribbon(promRun(0, 2200, -(EDGE + 2.375)), 1.85, 0.13)]),
+      promKerb: merged(wall(promRun(0, 2200, -(EDGE + 3.42)), 0.2, 0.3)),
       // 0.02, not 0.10. At 0.10 this band floated 5 cm above the road surface and 9 cm above the sand,
       // and where the pave ribbon did not cover it a flat brown strip showed over the carriageway from
       // eye height. A bare-earth verge is ground, not a slab: it sits just above the sand.
-      promEarth: merged([ribbon(promRun(600, 2200, -(EDGE + 4.85)), 2.5, 0.02)]),
+      promEarth: merged([ribbon(promRun(0, 2200, -(EDGE + 4.85)), 2.5, 0.02)]),
       // measured off the 2019 photo (vizag_02): cream renders (106,92,71) hue 36 sat 33 against the
       // reference's hue 35 sat 32, green renders (70,107,41) hue 93 sat 62 against (72,107,41) hue 92
       // sat 62. Flat fills, because a texture repeat on a 0.3 m thick wall showed a stretched slice.
