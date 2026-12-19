@@ -737,6 +737,8 @@ body:has(.touch-pause) .hud-status {
   flex-direction: column;
   align-items: center;
   transform: translateY(-50%);
+  /* the ::after tap pad is positioned against this */
+  position: relative;
   font-family: var(--font-display), sans-serif;
   color: var(--cream);
   text-align: center;
@@ -749,6 +751,20 @@ body:has(.touch-pause) .hud-status {
 }
 
 
+
+/* The whole label is one target, and a finger needs 44 px of it. A name-only plate is 28 px of type,
+   so the plate grows a transparent pad to 44 px around the type instead of growing the type: the name
+   does not move and the declutter boxes stay honest. Measured before this: a name-only plate read 28 px
+   tall, and the bottom third of it was the only part that opened the card. */
+.np::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
 
 /* A keyboard user has to see where they are: the plate draws its own ring when focused, in the
    same saffron the rest of the interface uses for the thing you are on. */

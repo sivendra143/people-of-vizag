@@ -24,15 +24,29 @@ const SIZE: Record<Exclude<Lod, 'off'>, [number, number]> = {
 const STATUS_H: Record<Exclude<Lod, 'off'>, number> = { near: 18, mid: 0, far: 0 }
 const DEMOTE: Record<Lod, Lod> = { near: 'far', mid: 'far', far: 'off', off: 'off' }
 
+/** The one person close enough to be worth naming in full. Inside this radius the visitor is meeting
+ *  someone, and the label can afford role, company and status; everyone else is a name, however near
+ *  the camera happens to be. The radius is the parent's rule, not a tuning knob. */
+const FULL_M = 6
+
 /**
- * Closest person keeps the richest plate; anyone further whose plate would
- * collide is demoted (to name-only, then hidden). Keeps crowds readable.
+ * One label carries the detail: the nearest person inside FULL_M gets the full plate (role, company,
+ * status, open-to-work), and every other person on screen is a name only, at any distance. Anyone
+ * whose plate would collide is demoted to a name, then hidden. Keeps crowds readable and makes the
+ * near person the one thing the eye lands on.
+ *
+ * Collision boxes are the plate's TYPE box, not its tap box: the tap box is padded to 44 px in CSS
+ * (.np::after), and counting that padding here would hide names that do not actually touch.
  */
 export function declutter(width: number, height: number, preview = false, reserved: DOMRect[] = [], entry = false) {
   const list = [...plates.values()].sort((a, b) => a.d - b.d)
+  // Whoever is closest and inside the radius: that one plate is the full one.
+  // The landing preview keeps its quiet four names: nobody is inside the radius from the intro camera,
+  // and entry mode should not be the one place the full plate appears.
+  const nearest = entry ? undefined : list.find((p) => p.want !== 'off' && !p.behind && p.d <= FULL_M)
   const placed: [number, number, number, number][] = []
   for (const p of list) {
-    let lod: Lod = p.behind || !Number.isFinite(p.x + p.y) || p.want === 'off' ? 'off' : entry ? 'far' : p.want
+    let lod: Lod = p.behind || !Number.isFinite(p.x + p.y) || p.want === 'off' ? 'off' : p === nearest ? 'near' : 'far'
     const cx = ((p.x + 1) / 2) * width
     const cy = ((1 - p.y) / 2) * height
     while (lod !== 'off') {
