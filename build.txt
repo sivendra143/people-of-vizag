@@ -1,1 +1,1 @@
-vizag-0.1.0 34bd2d6
+vizag-0.1.0 a2ea301
