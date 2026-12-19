@@ -33,9 +33,12 @@ import { AREAS, BUILDINGS, COAST, PALMS, POIS, PORTAL, ROADS, SUB, roadZ, type V
 import { FRONTAGE_OSM, HEIGHT_AUDIT, LANE, MEDIAN, FOOTPATH, ROAD_LINE } from './frontage'
 import { FrontageRow } from './Frontage'
 
-// QA/rollout: the promenade walkers are off until a capture on the live build shows them walking
-// with a clean console. ?walkers=1 turns them on for that check.
-const WALKERS_ON = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('walkers')
+// The promenade walkers are on for everyone. They were held back for two reasons, both now fixed: a
+// plate Sprite that threw from the collision raycast 25 times a second, and no proof that they moved
+// (six of six sampled walkers covered 1.9 to 2.3 m in four seconds on the live build). `?walkers=0`
+// turns them off, which is the switch to reach for if a capture ever needs an empty street.
+const WALKERS_ON =
+  typeof window === 'undefined' || new URLSearchParams(window.location.search).get('walkers') !== '0'
 
 const EXT = 120
 const SEA = '#2E7EA6'
