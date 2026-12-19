@@ -1624,7 +1624,12 @@ function OsmGround() {
       promConcTop: merged(wall(promRun(300, 600, -(EDGE + 3.3)), 0.08, 0.52, PROM_H)),
       // the paving the wall stands on, for the two runs that had none: without it the wall would stand
       // 3.3 m out on bare sand, because the paver and slab bands only start at s 600
-      promApron: merged([ribbon(promRun(150, 600, -(EDGE + 1.7)), 3.2, 0.12)]),
+      // 0.06, not 0.12, and layer 4, not 12. The apron is the underlay beneath the pave and slab
+      // bands, and it sat one centimetre under the slab with a deeper polygon bias than it: at
+      // distance the bias beat the geometry and the light slab band came out as a dashed line of
+      // fighting triangles along the beach edge. Painted the slab magenta on the live build to
+      // confirm it was the slab breaking up, not the sand.
+      promApron: merged([ribbon(promRun(150, 600, -(EDGE + 1.7)), 3.2, 0.06)]),
       promRock: merged(rubble(promRun(300, 600, -(EDGE + 3.95)), 2.6)),
       // the hedge the 2019 photo shows at the foot of the panel run, on the sand side of the wall:
       // bare earth first, then the hedge band, then rock and sand. It is not flush against the wall,
@@ -1678,7 +1683,7 @@ function OsmGround() {
       // the green the kerbs are actually painted: a municipal green, not a grass green
       kerbPaintGMat: flat('#2F6B4A', 9),
       promConcTopMat: texFlat('concrete_pavement_02', '#CAC3B2', 6, 3),
-      promApronMat: slabPaving('#C4BDAD', 12),
+      promApronMat: slabPaving('#C4BDAD', 4),
       promRockMat: flat('#4B4741', 4),
       promPaveMat: slabPaving('#A2603F', 15),
       promSlabMat: slabPaving('#D3CFC4', 14),
