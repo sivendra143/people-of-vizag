@@ -27,6 +27,13 @@ const Game = dynamic(() => import('@/game/Game'), {
  */
 const DEFER =
   typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('defer3d') === '1'
+/** How long a visitor who only watches waits before the world is fetched anyway. `&watch=<seconds>`
+ *  exists so the still first screen can be photographed without racing the fallback. */
+const WATCH_S = (() => {
+  if (typeof window === 'undefined') return 6
+  const n = Number(new URLSearchParams(window.location.search).get('watch'))
+  return Number.isFinite(n) && n >= 0 ? n : 6
+})()
 
 export default function GameClient() {
   // Mounted from an effect, not from the initial state: the server renders this shell too, and a
@@ -41,7 +48,7 @@ export default function GameClient() {
     const press = setInterval(() => {
       if (bootState.enterRequested) setMountGame(true)
     }, 150)
-    const watch = setTimeout(() => setMountGame(true), 6000)
+    const watch = setTimeout(() => setMountGame(true), WATCH_S * 1000)
     return () => {
       clearInterval(press)
       clearTimeout(watch)
