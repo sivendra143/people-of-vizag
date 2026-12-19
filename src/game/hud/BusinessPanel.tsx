@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { useEffect, useRef, useState } from 'react'
 import { useGame } from '../store'
+import { handleWorldTap, isTap, registerPlacePick } from './tapWorld'
 import { isTouch } from '../device'
 import { camRef, isTyping, look } from '../player/input'
 import { player } from '../people/bodies'
@@ -390,20 +391,16 @@ export function BusinessPanel() {
       downX = e.clientX
       downY = e.clientY
     }
+    // Register the shop resolver with the shared tap path, and let that path own the gesture test: a
+    // shop tap used to allow 12px/320ms while a person tap allowed 24px/500ms.
+    registerPlacePick((x, y) => {
+      const hit = tapAt(x, y)
+      return hit ? { open: () => open(hit) } : null
+    })
     const up = (e: PointerEvent) => {
       if (e.pointerType !== 'touch') return
-      if (!downAt || performance.now() - downAt > 320) return
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) > 12) return
-      const g = useGame.getState()
-      const el = e.target as HTMLElement | null
-      if (el && el.closest('.pp, .hud, .biz-prompt, .np')) return
-      // A tap on the world closes an open card instead of being swallowed by it.
-      if (g.business) {
-        g.closeBusiness()
-        return
-      }
-      if (g.phase !== 'play' || g.paused || g.searchOpen || g.statusOpen || g.portalOpen || g.travel) return
-      open(tapAt(e.clientX, e.clientY))
+      if (!downAt || !isTap(e.clientX - downX, e.clientY - downY, performance.now() - downAt)) return
+      handleWorldTap(e.clientX, e.clientY)
     }
     const click = (e: MouseEvent) => {
       if (isTouch) return
@@ -428,6 +425,7 @@ export function BusinessPanel() {
       window.removeEventListener('pointerdown', down)
       window.removeEventListener('pointerup', up)
       window.removeEventListener('click', click)
+      registerPlacePick(null)
     }
   }, [phase])
 

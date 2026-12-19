@@ -7,6 +7,7 @@ import * as THREE from 'three'
 import { useEffect, useRef, useState } from 'react'
 import { isTouch } from '../device'
 import { PITCH_MAX, PITCH_MIN, camRef, look, stick } from '../player/input'
+import { handleWorldTap, isTap } from './tapWorld'
 import { bodies } from '../people/bodies'
 import { useGame } from '../store'
 
@@ -69,27 +70,6 @@ export function TouchControls() {
   if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('hidestick')) return null
   if (!isTouch || phase !== 'play') return null
 
-  const tapPerson = (cx: number, cy: number) => {
-    const cam = camRef.current
-    if (!cam) return
-    const v = new THREE.Vector3()
-    let best: string | null = null
-    let bestD = 80
-    for (const [id, b] of bodies) {
-      if (id === 'portal') continue
-      if (cam.position.distanceTo(b) > 26) continue
-      v.set(b.x, b.y + 1.2, b.z).project(cam)
-      if (v.z > 1) continue
-      const sx = ((v.x + 1) / 2) * window.innerWidth
-      const sy = ((1 - v.y) / 2) * window.innerHeight
-      const d = Math.hypot(sx - cx, sy - cy)
-      if (d < bestD) {
-        bestD = d
-        best = id
-      }
-    }
-    if (best) useGame.getState().openProfile(best)
-  }
 
   const down = (e: React.PointerEvent) => {
     if (!active) return
@@ -163,7 +143,8 @@ export function TouchControls() {
       // a quick tap (not a drag) on someone = talk to them
       // A real fingertip drifts: 12 px and 300 ms counted an ordinary tap as a look-drag and the
       // tap was dropped without any answer, which reads as a dead button.
-      if (Math.hypot(e.clientX - lt.sx, e.clientY - lt.sy) < 24 && performance.now() - lt.t < 500) tapPerson(e.clientX, e.clientY)
+      // One gesture threshold and one pick path for people and places: see hud/tapWorld.ts.
+      if (isTap(e.clientX - lt.sx, e.clientY - lt.sy, performance.now() - lt.t)) handleWorldTap(e.clientX, e.clientY)
       lookTouch.current = null
     }
   }

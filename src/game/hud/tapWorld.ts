@@ -1,0 +1,88 @@
+import * as THREE from 'three'
+import { bodies } from '../people/bodies'
+import { camRef } from '../player/input'
+import { useGame } from '../store'
+
+/**
+ * One tap path for the world.
+ *
+ * There used to be three: a shop tap that allowed 12px of drift in 320ms, a person tap that allowed
+ * 24px in 500ms, and a nameplate whose own onClick opened the profile with no threshold at all. The
+ * same finger could therefore open a shop where it meant a person, or nothing at all. Everything now
+ * comes through handleWorldTap with one gesture threshold and one pick radius.
+ */
+
+/** A finger may travel this far, and take this long, and still be a tap. */
+export const TAP_MOVE_PX = 24
+export const TAP_MAX_MS = 500
+
+/** How far from a body's projected point a tap still counts as that person: a thumb, not a pixel. */
+export const TAP_PICK_PX = 44
+
+/** How far away a person can be and still be tapped, in metres. */
+const TAP_PERSON_M = 26
+
+export function isTap(dx: number, dy: number, ms: number): boolean {
+  return Math.hypot(dx, dy) <= TAP_MOVE_PX && ms <= TAP_MAX_MS
+}
+
+type PlacePick = (x: number, y: number) => { open: () => void } | null
+
+// The shop resolver lives in BusinessPanel, which owns the scene and the plot table. It registers
+// itself here so a tap that finds no person can fall through to a place in the same call.
+let placePick: PlacePick | null = null
+export function registerPlacePick(fn: PlacePick | null): void {
+  placePick = fn
+}
+
+/** The nearest person whose body projects within TAP_PICK_PX of the point. */
+export function pickPerson(cx: number, cy: number): string | null {
+  const cam = camRef.current
+  if (!cam) return null
+  const v = new THREE.Vector3()
+  let best: string | null = null
+  let bestD = TAP_PICK_PX
+  for (const [id, b] of bodies) {
+    if (id === 'portal') continue
+    if (cam.position.distanceTo(b) > TAP_PERSON_M) continue
+    v.set(b.x, b.y + 1.2, b.z).project(cam)
+    if (v.z > 1) continue
+    const sx = ((v.x + 1) / 2) * window.innerWidth
+    const sy = ((1 - v.y) / 2) * window.innerHeight
+    const d = Math.hypot(sx - cx, sy - cy)
+    if (d < bestD) {
+      bestD = d
+      best = id
+    }
+  }
+  return best
+}
+
+/**
+ * What a tap at this point means: a nameplate under the finger first (it is the biggest target and
+ * the one the visitor aimed at), then a person's body, then a place. A tap on the open street while
+ * a card is up closes the card.
+ */
+export function handleWorldTap(cx: number, cy: number): void {
+  const g = useGame.getState()
+  if (g.phase !== 'play' || g.paused || g.searchOpen || g.statusOpen || g.portalOpen || g.travel) return
+  const el = document.elementFromPoint(cx, cy) as HTMLElement | null
+  const plate = el?.closest('.np[data-id]') as HTMLElement | null
+  if (plate?.dataset.id) {
+    g.openProfile(plate.dataset.id)
+    return
+  }
+  if (el?.closest('.pp, .hud, .biz-prompt')) return
+  // A person beats an open card: a tap that lands on somebody opens them rather than dismissing what
+  // is already up. Only a tap on empty street closes the card.
+  const person = pickPerson(cx, cy)
+  if (person) {
+    g.openProfile(person)
+    return
+  }
+  if (g.business) {
+    g.closeBusiness()
+    return
+  }
+  placePick?.(cx, cy)?.open()
+}

@@ -8,6 +8,7 @@ import { platePortal } from '../hud/platePortal'
 import { Avatar, type AvatarState } from '../characters/Avatar'
 import { active } from '../districts/active'
 import { useGame } from '../store'
+import { handleWorldTap } from '../hud/tapWorld'
 import { bodies, player } from './bodies'
 import { plates, type Lod, uiState } from './plates'
 import { footstep } from '../audio/footsteps'
@@ -67,9 +68,9 @@ function Nameplate({ p, plate }: { p: Profile; plate: React.RefObject<HTMLDivEle
       }}
       // A tap that lands on the label is a tap on the person, so it opens their card the same way a
       // tap on their body does. The label is the bigger target, especially on a phone.
-      onClick={() => {
-        const g = useGame.getState()
-        if (g.phase === 'play' && !g.business && !g.paused) g.openProfile(p.id)
+      onClick={(e) => {
+        // Same handler as a tap on the body: the label is the bigger target, not a second path.
+        handleWorldTap(e.clientX, e.clientY)
       }}
     >
       {p.openToWork && (
