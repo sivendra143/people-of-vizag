@@ -502,6 +502,7 @@ function SceneReady() {
   const { active } = useProgress()
   const armed = useRef(false)
   const frames = useRef(0)
+  const done = useRef(false)
   useEffect(() => {
     const mgr = THREE.DefaultLoadingManager
     const prev = mgr.onLoad
@@ -514,8 +515,11 @@ function SceneReady() {
     }
   }, [])
   useFrame(() => {
-    if (!armed.current || active) return
+    if (!armed.current || active || done.current) return
     if (++frames.current < 3) return
+    // once, not every frame: this used to fire on every frame after the first, so the boot
+    // timeline showed dozens of scene:ready marks and could not be read
+    done.current = true
     ;(window as unknown as { __sceneReady?: boolean }).__sceneReady = true
     document.documentElement.dataset.sceneReady = '1'
     // the boot's own timeline, so "slow" can be split into parse, build and first frame
