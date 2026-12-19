@@ -181,6 +181,9 @@ function Panel({ p, onClose }: { p: Profile; onClose: () => void }) {
           </div>
         )}
 
+        {/* Finding 2: one button on the card, and it says what happened rather than what it will do.
+            The copy is the parent's: "ASK TO MEET" then "ADDED TO YOUR WALK". */}
+        <AskToMeet id={p.id} />
         {p.openToWork && (
           <div className="pp-status slant pp-status--open">
             <span className="unslant">
@@ -265,5 +268,21 @@ export function Interaction() {
           rather than a frame later */}
       <ViewHold />
     </>
+  )
+}
+
+/** One primary action on a resident's card: ask to meet them on this walk. */
+function AskToMeet({ id }: { id: string }) {
+  const added = useGame((s) => s.walkWith.includes(id))
+  const add = useGame((s) => s.addToWalk)
+  return (
+    <button
+      type="button"
+      className={`pp-meet${added ? ' pp-meet--added' : ''}`}
+      aria-pressed={added}
+      onClick={() => add(id)}
+    >
+      {added ? 'ADDED TO YOUR WALK' : 'ASK TO MEET'}
+    </button>
   )
 }

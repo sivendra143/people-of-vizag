@@ -47,6 +47,9 @@ type GameState = {
   /** A place the visitor chose to walk to from Places. One at a time; a second replaces the first. */
   waypoint: { name: string; x: number; z: number } | null
   setWaypoint: (w: { name: string; x: number; z: number } | null) => void
+  /** People the visitor has asked to meet on this walk, by profile id. */
+  walkWith: string[]
+  addToWalk: (id: string) => void
   trackStage: TrackStage
   trackT0: number
   toast: Toast
@@ -134,6 +137,8 @@ export const useGame = create<GameState>((set, get) => ({
   trackId: null,
   waypoint: null,
   setWaypoint: (waypoint) => set({ waypoint }),
+  walkWith: [],
+  addToWalk: (id) => set((s) => (s.walkWith.includes(id) ? s : { walkWith: [...s.walkWith, id] })),
   trackStage: null,
   trackT0: 0,
   toast: null,

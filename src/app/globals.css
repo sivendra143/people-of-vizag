@@ -1267,6 +1267,30 @@ body:has(.minimap-wrap) .osm-credit {
   box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.2);
 }
 
+/* The card's one primary action: ask to meet this person on the walk. */
+.pp-meet {
+  display: block;
+  width: 100%;
+  margin: 10px 0 4px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  background: var(--saffron);
+  color: var(--ink);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transform: skewX(-8deg);
+  box-shadow: 4px 4px 0 rgba(8, 32, 44, .55);
+  cursor: var(--cur-link);
+}
+.pp-meet--added {
+  background: #0c1b27;
+  color: var(--saffron);
+  box-shadow: 2px 2px 0 rgba(8, 32, 44, .5);
+}
 .pp-links {
   margin-top: auto;
   padding-top: 28px;
