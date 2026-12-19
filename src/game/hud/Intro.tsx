@@ -1,5 +1,7 @@
 'use client'
 
+import { isTouch } from '../device'
+
 import { IntroBackdrop } from './IntroBackdrop'
 import { ENTRY_DISTRICT, QA_DISTRICT } from '../districts'
 import { useEffect, useState } from 'react'
@@ -136,6 +138,11 @@ export function Intro() {
               <button className="btn-primary slant" onClick={start} autoFocus>
                 <span className="unslant">ENTER ▸</span>
               </button>
+              {/* A phone visitor has no pointer lock and no keys: the three gestures are the whole
+                  instruction they need, and they belong under the door, not in a menu. */}
+              {isTouch && (
+                <p className="intro-touch-line">Tap ENTER, drag to look around, and tap a person to say hello.</p>
+              )}
             </>
           )
         ) : (

@@ -466,6 +466,14 @@ body:has(.touch-pause) .hud-status {
   color: rgba(255, 246, 229, 0.86);
 }
 
+.intro-touch-line {
+  max-width: 30ch;
+  margin: 10px auto 0;
+  font-size: 12px;
+  line-height: 1.35;
+  opacity: .8;
+  text-align: center;
+}
 .intro-cta {
   max-width: calc(100vw - 100px);
   /* Bounded on both sides, so a long district name wraps inside the button instead of pushing
