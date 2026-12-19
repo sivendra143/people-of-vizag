@@ -9,8 +9,13 @@ import { plates } from '../people/plates'
  *
  * The selectors are the painted elements, not their wrappers: a drei <Html> wrapper has no box of
  * its own, so measuring one reserves nothing and the failure is silent.
+ *
+ * The waypoint chip (.tracker) belongs on this list. It was missing, so a plate painted straight
+ * through it: the chip read "READING TO" because a nameplate had eaten the "HEAD" of HEADING TO, and
+ * the person it was guiding you to had their label printed on top of the control that pointed at them.
  */
-export const FURNITURE = '.hud-location, .hud-status, .touch-pause, .beach-walk, .prompt, .touch-tip, .joy-hint'
+export const FURNITURE =
+  '.hud-location, .hud-status, .touch-pause, .beach-walk, .prompt, .touch-tip, .joy-hint, .tracker'
 
 /** Visible, boxed rectangles for the given selectors. Invisible furniture reserves nothing: an
  *  element at opacity 0 is not drawn, so taking space for it costs a name for no reason. */
