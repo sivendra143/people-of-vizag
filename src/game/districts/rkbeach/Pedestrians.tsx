@@ -107,6 +107,17 @@ export function Pedestrians({ count = 14 }: { count?: number }) {
       g.rotation.y = Math.atan2(p.tx * w.dir, p.tz * w.dir)
       w.state.current.speed = w.sp
     })
+    // QA: the walkers were switched off for a night because no capture ever caught them, and there was
+    // no way to tell "not drawn" from "not in front of the lens". This says both: how many are mounted,
+    // how many actually carry a body and a plate, and where the first few are standing.
+    ;(window as unknown as { __walkers?: unknown }).__walkers = {
+      count: walkers.length,
+      ready: groups.current.filter((g) => !!g && g.children.length > 1).length,
+      at: walkers.map((_, i) => {
+        const g = groups.current[i]
+        return g ? [+g.position.x.toFixed(1), +g.position.z.toFixed(1)] : null
+      }),
+    }
   })
 
   return (
