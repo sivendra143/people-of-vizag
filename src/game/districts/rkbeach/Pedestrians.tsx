@@ -122,19 +122,22 @@ export function Pedestrians({ count = 14 }: { count?: number }) {
 
   return (
     <group>
-      <Suspense fallback={null}>
       {walkers.map((w, i) => (
-        <group
-          key={i}
-          ref={(g) => {
-            groups.current[i] = g
-          }}
-        >
-          <Avatar id={w.char} state={w.state} />
-          <primitive object={tags[i]} />
-        </group>
+        // One Suspense boundary PER WALKER. A single boundary around the whole cast is why the
+        // promenade stayed empty: the first character model that had not finished loading held the
+        // fallback (null) for all twenty-six, so not one of them mounted and the street had no people
+        // on it however long the capture waited. Per walker, each body appears as its model arrives.
+        <Suspense key={i} fallback={null}>
+          <group
+            ref={(g) => {
+              groups.current[i] = g
+            }}
+          >
+            <Avatar id={w.char} state={w.state} />
+            <primitive object={tags[i]} />
+          </group>
+        </Suspense>
       ))}
-      </Suspense>
     </group>
   )
 }
