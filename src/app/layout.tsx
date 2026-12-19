@@ -1,22 +1,37 @@
 import type { Metadata, Viewport } from 'next'
-import { Barlow, Barlow_Condensed } from 'next/font/google'
 import localFont from 'next/font/local'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { ANALYTICS_ON, GA_ID, IS_PRODUCTION, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site'
 import './globals.css'
 import { InAppBrowser } from './InAppBrowser'
 
-const display = Barlow_Condensed({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  style: ['normal', 'italic'],
+// Self-hosted and subset, for the same reason as the Telugu face below: next/font/google ships the
+// whole latin subset of every weight and style, and this site uses 633 distinct characters. Measured:
+// 140,836 bytes across the nine preloaded faces down to 93,352, with every weight and style kept
+// exactly as it was. The glyphs the site uses are the union of every string in src, the data files and
+// the CSS, plus a margin for punctuation; if a character is ever added that is not in that set it will
+// fall back to the next family in the stack, so the subset has to be regenerated when new copy lands.
+const display = localFont({
+  src: [
+    { path: '../../public/fonts/barlow-cond-600.woff2', weight: '600', style: 'normal' },
+    { path: '../../public/fonts/barlow-cond-600-italic.woff2', weight: '600', style: 'italic' },
+    { path: '../../public/fonts/barlow-cond-700.woff2', weight: '700', style: 'normal' },
+    { path: '../../public/fonts/barlow-cond-700-italic.woff2', weight: '700', style: 'italic' },
+    { path: '../../public/fonts/barlow-cond-800.woff2', weight: '800', style: 'normal' },
+    { path: '../../public/fonts/barlow-cond-800-italic.woff2', weight: '800', style: 'italic' },
+  ],
   variable: '--font-display',
+  display: 'swap',
 })
 
-const body = Barlow({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+const body = localFont({
+  src: [
+    { path: '../../public/fonts/barlow-500.woff2', weight: '500', style: 'normal' },
+    { path: '../../public/fonts/barlow-600.woff2', weight: '600', style: 'normal' },
+    { path: '../../public/fonts/barlow-700.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-body',
+  display: 'swap',
 })
 
 // Self-hosted, because next/font/google for this family resolves through a Turbopack-internal module
