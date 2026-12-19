@@ -178,7 +178,7 @@ export function TouchControls() {
         // at 390 (measured from the frame: base 588-700, label top 672).
         <div className="joy joy--idle" style={{ left: 96, top: 'calc(100% - var(--joy-center-bottom))' }}>
           <div className="joy-knob" />
-          {!stickUsed && <span className="joy-hint">DRAG TO WALK</span>}
+          {!stickUsed && <span className="joy-hint">DRAG THE STICK · WALK</span>}
         </div>
       )}
       {joy && (
@@ -193,11 +193,11 @@ export function TouchControls() {
       {!blocked && showTips && !stickUsed && (
         <>
           {/* first-time hints; they fade on their own */}
-          <span className="touch-tip touch-tip--l">LEFT THUMB · MOVE</span>
+          <span className="touch-tip touch-tip--l">DRAG THE STICK · WALK</span>
           <span className="touch-tip touch-tip--r">
-            RIGHT THUMB · LOOK
+            DRAG THE SCENE · LOOK
             <br />
-            TAP SOMEONE · TALK
+            TAP A PERSON · SAY HELLO
           </span>
           {/* The rotate hint is gone until landscape is actually designed. Measured at 844x390 in
               play: the resting stick sits up over the district plate and the BEACH ROAD pill, the

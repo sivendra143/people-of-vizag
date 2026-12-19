@@ -168,7 +168,7 @@ export function HUD() {
       {/* on RK Beach the mission card carries this line, so it cannot be covered by a button */}
       {!locked && !talking && district !== 'rkbeach' && (
         <div className="hud-hint slant">
-          <span className="unslant">{isTouch ? 'DRAG TO LOOK AROUND' : 'CLICK TO LOOK AROUND'}</span>
+          <span className="unslant">{isTouch ? 'DRAG THE SCENE · LOOK' : 'CLICK TO LOOK AROUND'}</span>
         </div>
       )}
     </div>
