@@ -7901,6 +7901,13 @@ body:has(.places-panel) .rotate-hint { display: none; }
      bottom, so the card (28px collapsed, 79px expanded) sits above it instead of cornering it. The
      earlier 130px + var(--band-base) resolved to 130px and overlapped PLACES by 8px. */
   bottom: calc(env(safe-area-inset-bottom, 0px) + 196px);
+  /* Right-anchored, not centred: the joystick owns x 40-152 at 390, and a centred card sat straight
+     over the stick (measured: card 78-312 against stick 40-152). Anchored right and capped at the
+     width left over, the card and the stick never touch. */
+  left: auto;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  transform: none;
+  max-width: calc(100vw - 172px);
 }
 /* Collapsed: one line, the step and what it wants, so the card stops covering the street once the
    visitor has read it. Tapping it brings the full card back. */

@@ -131,7 +131,6 @@ function BeachWalk({ stops }: { stops: NonNullable<ReturnType<typeof getDistrict
           <span className="beach-walk-kicker">
             RK BEACH WALK <span>{step + 1}/{stops.length}</span>
           </span>
-          <strong>{stop.title}</strong>
           <span ref={dist}>{initialMetres === null ? '' : `${initialMetres} m`}</span>
         </span>
       </button>
