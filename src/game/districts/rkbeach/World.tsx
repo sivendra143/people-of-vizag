@@ -1522,9 +1522,12 @@ function OsmGround() {
       // The ground the visitor walks on, given the same night treatment as the kerb paint: at 21:14 the
       // promenade paving and the brick footpath were the darkest large surfaces in the frame, which is
       // what 'night is dark on the ground' looks like when the buildings and windows are already lit.
-      paveMat: Object.assign(texFlat('concrete_pavement_02', '#C9C2B2', 3, 4), { emissive: new THREE.Color('#C9C2B2'), emissiveIntensity: 0 }),
-      roadMat: texFlat('asphalt_02', '#8A8C90', 4, 5),
-      primaryMat: texFlat('asphalt_02', '#7A7C80', 5, 5),
+      // Same slabs as the ground plane, one layer up: a 4 m texture tile on the promenade apron put
+      // joints metres apart under the visitor's feet. Emissive kept for the night pass.
+      paveMat: Object.assign(slabPaving('#C9C2B2', 3), { emissive: new THREE.Color('#C9C2B2'), emissiveIntensity: 0 }),
+      // 2 m, not 5: a five-metre asphalt tile is a blur of one or two stones under the eye.
+      roadMat: texFlat('asphalt_02', '#8A8C90', 4, 2),
+      primaryMat: texFlat('asphalt_02', '#7A7C80', 5, 2),
       // Terracotta flags, chequered the way the street is laid, not a flat tint: from a standing eye
       // height a flat terracotta sits at the same tone as the asphalt a kerb away, and the footpath
       // read as more road. The pattern is what tells paving from carriageway at any angle.
