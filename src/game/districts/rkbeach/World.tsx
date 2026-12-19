@@ -1711,7 +1711,7 @@ function OsmGround() {
       <mesh geometry={m.promApron} material={m.promApronMat} receiveShadow />
       <mesh geometry={m.promRock} material={m.promRockMat} receiveShadow />
       <mesh geometry={m.promHedgeEarth} material={m.promHedgeEarthMat} receiveShadow />
-      <mesh geometry={m.promHedge} material={m.promHedgeMat} receiveShadow />
+      <mesh geometry={m.promHedge} material={m.promHedgeMat} receiveShadow castShadow />
       <mesh geometry={m.promPave} material={m.promPaveMat} receiveShadow />
       <mesh geometry={m.promSlab} material={m.promSlabMat} receiveShadow />
       <mesh geometry={m.promKerb} material={m.promKerbMat} receiveShadow />
