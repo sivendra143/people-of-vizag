@@ -28,6 +28,10 @@ const telugu = localFont({
   // named --font-kannada until 16 Dec 2026: a misnomer, the face is Telugu. Renamed so nobody hunts a Kannada font.
   variable: '--font-telugu',
   display: 'swap',
+  // NOT preloaded. A preload puts this 124 KB face in the critical path of every visit, and it is
+  // incompressible, so it was the single largest byte on the wire for a page whose first screen has no
+  // Telugu on it. With preload off the browser fetches it when a Telugu glyph is actually painted.
+  preload: false,
 })
 
 // The build that is actually running, baked into the page at build time. build-id.txt is a
