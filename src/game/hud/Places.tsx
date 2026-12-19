@@ -334,7 +334,12 @@ export function Places() {
       delete root.dataset.placesOpen
     }
   }, [open])
+  // Loaded on entry, not at boot. The list is worth 69 KB on the wire and the visitor cannot open the
+  // panel from the title screen, so fetching it during the intro only competed with the renderer for
+  // the bandwidth the first screen needs. Nothing here is visible before `play` either.
+  const phase = useGame((s) => s.phase)
   useEffect(() => {
+    if (phase !== 'play') return
     loadPlots().then(() => {
       // the rows are only final once the business list has settled too: plots alone gave "1 on the map"
       setLoaded(plotsLoaded() && businessesReady())
@@ -367,7 +372,7 @@ export function Places() {
       off()
       window.removeEventListener('keydown', onKey, true)
     }
-  }, [])
+  }, [phase]))
   // The dock must always speak. It used to return null when the district had no rows, so on a slow
   // box the panel simply was not there: no count, no failure, nothing, which reads as a broken build
   // rather than as a known state. Now it renders with words in every case.

@@ -306,8 +306,9 @@ export function BusinessPanel() {
   const entryRef = useRef<{ x: number; z: number } | null>(null)
   const movedRef = useRef(false)
 
-  // load after the scene is up, never in front of it
+  // load after the scene is up and the visitor is in the street, never in front of either
   useEffect(() => {
+    if (phase !== 'play') return
     const start = () => {
       loadBusinesses().then(() => setLoaded((n) => n + 1))
       loadPlots()
@@ -318,7 +319,7 @@ export function BusinessPanel() {
     return () => {
       if (!ric) window.clearTimeout(id as number)
     }
-  }, [])
+  }, [phase]))
 
   // what shop is in front of you, if any
   useEffect(() => {
