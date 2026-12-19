@@ -60,8 +60,14 @@ export function SkyDome() {
             // by day a big soft sun; at night a small crisp moon with a faint halo
             float glow = mix(pow(s, 32.0) * 0.22 + pow(s, 4.0) * 0.08, pow(s, 120.0) * 0.12, night);
             col += sunColor * (pow(s, mix(900.0, 2600.0, night)) * 3.0 + glow) * (1.0 - overcast * 0.92);
-            // overcast: flatten the whole dome toward a flat grey, day only
-            col = mix(col, vec3(0.60, 0.62, 0.65), overcast * (1.0 - night) * 0.8);
+            // Haze near the horizon. Real air over a beach at half past three is thick with water
+            // vapour: the sky goes pale and warm in the last few degrees above the sea and the far
+            // shore dissolves into it. Without this the gradient met the water in a ruler line.
+            float haze = 1.0 - smoothstep(0.0, 0.14, h);
+            col = mix(col, mix(fogCol, vec3(0.93, 0.90, 0.86), 0.45), haze * 0.75);
+            // overcast: flatten the whole dome toward a grey, day only - 0.45, not 0.8: at full wash
+            // the gradient the sky is built from was erased and the dome read as one pale sheet
+            col = mix(col, vec3(0.60, 0.62, 0.65), overcast * (1.0 - night) * 0.45);
             // an overcast night is darker and starless, not grey: the cloud shuts the sky down
             col = mix(col, vec3(0.055, 0.065, 0.08), overcast * night * 0.85);
             // a few stars, only once it's dark, thinning toward the city haze

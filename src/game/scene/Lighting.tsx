@@ -130,11 +130,11 @@ export function Lighting() {
     // buildings threw long shadows right across the promenade, so the rig was working all along and the
     // ambient was simply drowning it. The key is lifted and the fill cut to match - the ratio is what
     // makes a shadow visible, not the absolute numbers.
-    s.intensity = lk.sunI * 3.2 * Math.max(0.08, 1 - 0.78 * cloud - (rain ? 0.55 : 0))
+    s.intensity = lk.sunI * 4.3 * Math.max(0.08, 1 - 0.78 * cloud - (rain ? 0.55 : 0))
     // The fill is cut hard. Ambient is what makes a render look like a model: with the hemisphere at
     // full strength the sun has nothing to beat, so nothing it does lands as a shadow. Half the fill,
     // and the key carries the image.
-    hemi.current.intensity = lk.hemiI * (1 + 0.6 * cloud - (rain ? 0.35 : 0)) * 0.3
+    hemi.current.intensity = lk.hemiI * (1 + 0.6 * cloud - (rain ? 0.35 : 0)) * 0.115
     rim.current.intensity = lk.rimI * Math.max(0.15, 1 - 0.5 * cloud)
     // the dome closes over: neutral-cool fill, grey bounce, grey fog, and only while there is
     // daylight left to lose, or a grey night would come out lighter than a clear one
@@ -198,7 +198,7 @@ export function Lighting() {
       />
       <directionalLight ref={rim} position={[60, 25, -50]} color={look.rim} intensity={look.rimI} />
       <WeatherRain />
-      {!emergency && <Environment key={envKey} resolution={128} frames={1} environmentIntensity={look.envI * 0.35}>
+      {!emergency && <Environment key={envKey} resolution={128} frames={1} environmentIntensity={look.envI * 0.2}>
         <Lightformer form="rect" intensity={1.3} color={look.envTop} scale={[80, 80, 1]} position={[0, 40, 0]} rotation-x={Math.PI / 2} />
         <Lightformer form="rect" intensity={3 * (1 - look.night * 0.7)} color={look.sun} scale={[25, 25, 1]} position={SUN_DIR.clone().multiplyScalar(50)} target={[0, 0, 0]} />
         <Lightformer form="rect" intensity={0.9} color={look.horizon} scale={[200, 20, 1]} position={[0, 4, -60]} />
