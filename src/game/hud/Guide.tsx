@@ -35,12 +35,15 @@ function BeachWalk({ stops }: { stops: NonNullable<ReturnType<typeof getDistrict
   const dist = useRef<HTMLSpanElement>(null)
   const stop = stops[step]
 
+  // Keyed on the step NUMBER, not on the stop object: Guide builds the stop list fresh on every render,
+  // so a `stop` dependency restarts the timer on every render and the card never collapses (measured on
+  // live 3639d1f: still expanded at 10 s, box 235x79).
   useEffect(() => {
-    if (hidden || tracking || busy || !stop) return
+    if (hidden || tracking || busy) return
     setCollapsed(false)
     const t = setTimeout(() => setCollapsed(true), 6000)
     return () => clearTimeout(t)
-  }, [hidden, tracking, busy, step, stop])
+  }, [hidden, tracking, busy, step])
 
   // The interact prompt sits above this card, so publish the card's real height: a hard-coded
   // offset is wrong the moment the title wraps or the window narrows, and the prompt lands on it.
