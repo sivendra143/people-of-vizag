@@ -1092,7 +1092,10 @@ export default function Game() {
     >
       <Canvas
         shadows={liteMode || !QA_SHADOWS ? false : { type: THREE.PCFShadowMap }}
-        flat
+        /* `flat` was here, and flat means NoToneMapping: every value went straight to the screen with
+           no filmic roll-off, which is why the paving blew out to a single grey and the sky clipped to
+           a band. Without it the renderer grades with ACES, which is the difference between a model
+           and a photograph before any other light change. */
         dpr={profile(level).dpr}
         gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
         camera={{ fov: 56, near: 0.2, far: WALK_FAR, position: [40, 16, 30] }}

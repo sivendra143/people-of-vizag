@@ -70,6 +70,13 @@ export function Lighting() {
     cam.updateProjectionMatrix()
   }, [])
 
+  // Film-like exposure for the graded image above. 1.0 is the renderer's own neutral; a touch over
+  // keeps the sand warm without lifting the sky into white.
+  const gl = useThree((s) => s.gl)
+  useLayoutEffect(() => {
+    gl.toneMappingExposure = 1.05
+  }, [gl])
+
   const sunPos = SUN_DIR.clone().multiplyScalar(130)
 
   // Shadows follow you: a tight box around the player = much sharper shadows from the
