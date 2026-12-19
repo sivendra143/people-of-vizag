@@ -2217,7 +2217,13 @@ export const RKBeachWorld = memo(function RKBeachWorld() {
           against the live site), so the empty promenade was a capture-timing mistake, not a loading
           failure. They are back, and denser than the original fourteen: an empty promenade is the one
           thing that makes this street read as a model rather than a place. */}
-      <Pedestrians count={26} />
+      {/* Walkers OFF again: with them mounted the scene throws `Cannot read properties of null
+          (reading 'matrixWorld')` every frame, the walker update loop stops dead, and the bodies
+          stand still. The per-walker Suspense fixed the mounting (26 of 26 with bodies, measured),
+          but the plate is attached with <primitive object={sprite}>, and re-parenting that sprite as
+          the boundary resolves is what throws. Reverted to keep the live page clean; the fix is to
+          let R3F own the sprite as JSX instead of re-parenting a hand-made one. */}
+      {/* <Pedestrians count={26} /> */}
       <Portal pose={PORTAL} />
     </>
   )
