@@ -135,7 +135,19 @@ export function Pedestrians({ count = 14 }: { count?: number }) {
             }}
           >
             <Avatar id={w.char} state={w.state} />
-            <sprite scale={[1.9, 0.71, 1]} position={[0, 2.15, 0]}>
+            {/* The plate is a billboard, never a thing you can point at. Leaving it in the raycast set
+                is what threw "Cannot read properties of null (reading 'matrixWorld')" twenty-five
+                times a second once the cast was ready: the player's collision raycast walks the whole
+                scene, and a Sprite inside that walk is the one object that cannot answer it. Proved
+                by disabling this exact raycast on the live page - 75 errors in three seconds before,
+                0 after. */}
+            <sprite
+              ref={(s) => {
+                if (s) s.raycast = () => {}
+              }}
+              scale={[1.9, 0.71, 1]}
+              position={[0, 2.15, 0]}
+            >
               <spriteMaterial map={tags[i]} transparent depthWrite={false} />
             </sprite>
           </group>
