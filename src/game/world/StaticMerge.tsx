@@ -92,9 +92,14 @@ export function StaticMerge({ children }: { children: ReactNode }) {
         // bake this piece's paint colour into its vertices (linear, like material.color)
         const col = (m.material as THREE.MeshStandardMaterial).color
         const n = geo.getAttribute('position').count
-        const arr = new Float32Array(n * 3)
-        for (let i = 0; i < n; i++) (arr[i * 3] = col.r), (arr[i * 3 + 1] = col.g), (arr[i * 3 + 2] = col.b)
-        geo.setAttribute('color', new THREE.BufferAttribute(arr, 3))
+        // One flat colour per piece, so 8 bits per channel is a tone shift of at most 0.2 percent and
+        // nothing to see; as float32 this attribute was 8.9 MB of the district's vertex buffers.
+        const arr = new Uint8Array(n * 3)
+        const r8 = Math.round(col.r * 255)
+        const g8 = Math.round(col.g * 255)
+        const b8 = Math.round(col.b * 255)
+        for (let i = 0; i < n; i++) (arr[i * 3] = r8), (arr[i * 3 + 1] = g8), (arr[i * 3 + 2] = b8)
+        geo.setAttribute('color', new THREE.BufferAttribute(arr, 3, true))
       }
       if (debugPieces) {
         geo.computeBoundingBox()
