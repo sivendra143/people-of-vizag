@@ -12,7 +12,6 @@ import { Guide } from './Guide'
 import { Visible } from './Visible'
 import { Places } from './Places'
 import { Minimap } from './Minimap'
-import { TimingReadout } from './TimingReadout'
 import { useClock } from '../scene/time'
 import { useWeather, weatherLabel } from '../scene/weather'
 import { clockText, phaseAt } from '../scene/daylight'
@@ -70,7 +69,6 @@ export function HUD() {
 
   return (
     <div className="hud">
-      <TimingReadout />
       <Guide />
       <Visible />
       {/* the dock belongs to the walk, not the title screen: on the intro it was clipped by the
