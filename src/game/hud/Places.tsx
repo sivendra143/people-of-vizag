@@ -16,6 +16,7 @@ import { active, getDistrict, planArrival, walkable as walkableAt, sightClear, s
 import standsRaw from '../districts/osmkit/stands.json'
 import { districtStands } from './standTable'
 import { ensureTile } from '../districts/tiles'
+import { ensureExtraPlaces, extraPlaces } from '../placeIndex'
 import { pendingMove } from '../player/input'
 import { businessesFailure, businessesReady, loadBusinesses, loadPlots, onBusinessesSettled, plotsLoaded } from '../businesses'
 
@@ -308,6 +309,16 @@ export function Places() {
   // A failed load used to be a dead end: the dock said PLACES DATA FAILED and the only way forward was
   // to reload the whole page blind. This retries the same fetch, with the label saying it is trying.
   const [retrying, setRetrying] = useState(false)
+  // QA ONLY, behind ?overturgen=1: the district's Overture places are loaded and merged so the stand
+  // generator can be run over them. Without the flag the panel is exactly as it was, so a visitor
+  // never sees these rows and nothing about the page changes.
+  const GEN = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('overturgen')
+  const [genTick, setGenTick] = useState(0)
+  useEffect(() => {
+    if (!GEN || !district) return
+    ensureExtraPlaces(district, () => setGenTick((v) => v + 1))
+  }, [GEN, district])
+  void genTick
   const retryPlaces = () => {
     if (retrying) return
     setRetrying(true)
@@ -553,6 +564,17 @@ export function Places() {
       if (/panel out/i.test(rec.verdict)) continue
       const rp = recordPos(rec)
       rows.push({ n: rec.name, c: rec.kind, rec, lm: rp && !/panel out/i.test(rec.verdict) ? { x: rp.x, z: rp.z, r: 6 } : undefined })
+    }
+  }
+  // QA only: the Overture rows, so __genStands has something to work on. A row keeps the source's own
+  // position and nothing else: no stand, no business record, no invented distance.
+  if (GEN) {
+    const known = new Set(rows.map((r) => foldKey(r.n)))
+    for (const [n, c, x, z] of extraPlaces(district)) {
+      const k = foldKey(n)
+      if (!k || known.has(k)) continue
+      known.add(k)
+      rows.push({ n, c, lm: { x, z, r: 6 } })
     }
   }
   // One lookup, one answer. The row probe and the arrival hook read the same rows, so they resolve a
