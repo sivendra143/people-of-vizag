@@ -1173,16 +1173,25 @@ function merged(geoms: THREE.BufferGeometry[]) {
   let n = 0
   for (const g of nonIdx) n += g.getAttribute('position').count
   const pos = new Float32Array(n * 3)
-  const nor = new Float32Array(n * 3)
+  // Normals as 8-bit, normalised. A unit normal needs about seven bits to sit within half a degree,
+  // and this is a quarter of the bytes of a float32 normal: on the live scene the normals were
+  // 24.5 MB of the 77.6 MB of vertex buffers, and they are the one attribute that quantises with no
+  // visible change and no shader work, because three reads a normalised attribute as a float.
+  const nor = new Int8Array(n * 3)
   let o = 0
   for (const g of nonIdx) {
     pos.set(g.getAttribute('position').array as Float32Array, o * 3)
-    nor.set(g.getAttribute('normal').array as Float32Array, o * 3)
+    const src = g.getAttribute('normal').array as Float32Array
+    const base = o * 3
+    for (let i = 0; i < src.length; i++) {
+      const v = Math.round(src[i] * 127)
+      nor[base + i] = v > 127 ? 127 : v < -127 ? -127 : v
+    }
     o += g.getAttribute('position').count
   }
   const out = new THREE.BufferGeometry()
   out.setAttribute('position', new THREE.BufferAttribute(pos, 3))
-  out.setAttribute('normal', new THREE.BufferAttribute(nor, 3))
+  out.setAttribute('normal', new THREE.BufferAttribute(nor, 3, true))
   return out
 }
 
