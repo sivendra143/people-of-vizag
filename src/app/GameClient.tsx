@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { BootGuard } from '@/game/BootGuard'
 import { bootState } from '@/game/boot'
 import BootIntro from './BootIntro'
+import { TimingReadout } from '@/game/hud/TimingReadout'
 
 // WebGL world is client-only. Until it loads, the boot screen shows the intro's title in the same spot,
 // so it reads as one screen; it's also the page's text for search engines (the game itself is a canvas).
@@ -90,6 +91,9 @@ export default function GameClient() {
   return (
     <>
       <BootGuard />
+      {/* Outside the HUD on purpose: the HUD only mounts once the visitor is in, and ?timing=1 has to
+          be readable on the title screen too, which is where a phone measurement gets taken. */}
+      <TimingReadout />
       {/* first chunk: the title screen, usable before the world has downloaded */}
       <BootIntro />
       {mountGame && <Game />}
