@@ -22,7 +22,9 @@ export function TimingReadout() {
     const tick = () => {
       if (stop) return
       const t = ((window as unknown as Record<string, unknown>).__t as Record<string, number> | undefined) || {}
-      if (t.firstFrame && t.enter) {
+      // Print as soon as the world has drawn; the press line fills in when the visitor presses.
+      // Waiting for both meant a visitor who never pressed saw nothing at all.
+      if (t.firstFrame) {
         const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
         // Bytes actually transferred for this load. transferSize is 0 for anything the browser had
         // cached, so encodedBodySize stands in there: the total is what came down the wire, cache
@@ -40,9 +42,12 @@ export function TimingReadout() {
         setLines([
           `ready ${Math.round(nav?.domContentLoadedEventEnd ?? 0)} ms`,
           `world ${Math.round(t.firstFrame)} ms`,
-          `press to play ${Math.round(t.enter - (t.press || t.enter))} ms`,
+          t.enter && t.press ? `press to play ${Math.round(t.enter - t.press)} ms` : 'press to play —',
           `${Math.round(bytes / 1024)} KB${cached ? ` (${cached} cached)` : ''}`,
         ])
+        // keep polling until the press lands, then stop
+        if (t.enter) return
+        requestAnimationFrame(tick)
         return
       }
       if (performance.now() - t0 > 30000) return
