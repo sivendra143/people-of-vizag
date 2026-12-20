@@ -5,7 +5,7 @@ import { Suspense, lazy, useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Portal } from '../../world/Portal'
 import { plane } from '../../geometry'
-import { poly, ribbon, merged, flat, texFlat, windowTex, wallPlaster, sandMap } from './kit'
+import { poly, ribbon, merged, flat, texFlat, windowTex, wallPlaster, sandMap, wallBox } from './kit'
 import type { DistrictData } from './data'
 import { inPoly } from './data'
 import type { V2 } from '../rkbeach/osm'
@@ -820,12 +820,14 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       foam,
       foamMat,
       baseMat: texFlat('concrete_pavement_02', '#B8B2A3', 0, 7),
-      // one windowed wall for every filler patch: they share a size, so one repeat serves them all
+      // One windowed wall for every filler patch. The texture is used at repeat 1 because the geometry
+      // now carries UVs in metres (wallBox), so a window cell is 3.2 m on a six metre patch and on a
+      // twenty metre one. The old hard-coded repeat stretched them with the patch size.
       fillerWall: (() => {
         const t = windowTex()
         t.wrapS = t.wrapT = THREE.RepeatWrapping
-        t.repeat.set(3.6, 2.1)
-        t.anisotropy = 8
+        t.repeat.set(1, 1)
+        t.anisotropy = 16
         return new THREE.MeshStandardMaterial({ map: t, color: '#B9AE96', roughness: 0.9 })
       })(),
       paveMat: texFlat('concrete_pavement_02', '#C9C2B2', 3, 4),
@@ -885,7 +887,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         // no name, no goods: it still claims to be nothing. Its reason lives in the zone's filler
         // file, not in the mesh.
         <group key={`fill${i}`} position={[f.x, 0, f.z]}>
-          <Box s={[f.w, f.h, f.d]} p={[0, f.h / 2, 0]} material={g.fillerWall} />
+          <mesh geometry={wallBox(f.w, f.h, f.d)} material={g.fillerWall} position={[0, f.h / 2, 0]} castShadow receiveShadow />
           <Box s={[f.w - 1.2, 2.6, 0.12]} p={[0, 1.3, f.d / 2 + 0.06]} c="#4A4A4C" rough={0.8} grade={false} />
           <Box s={[f.w - 1.2, 2.6, 0.12]} p={[0, 1.3, -f.d / 2 - 0.06]} c="#4A4A4C" rough={0.8} grade={false} />
         </group>

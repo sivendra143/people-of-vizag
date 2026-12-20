@@ -3,6 +3,7 @@ import { rng } from '../../textures'
 import type { V2 } from '../rkbeach/osm'
 const SAND = '#E7D5A8'
 const texCache = new Map<string, THREE.Texture>()
+const geoCache = new Map<string, THREE.BufferGeometry>()
 export function sandTex() {
   const c = document.createElement('canvas')
   c.width = c.height = 256
@@ -223,3 +224,51 @@ export function wallPlaster(m: THREE.MeshStandardMaterial) {
   return m
 }
 
+
+/**
+ * A wall box whose window cells are the same size on every building, whatever the building measures.
+ *
+ * The filler material used to carry a hard-coded repeat of 3.6 by 2.1 over geometry whose UVs run 0 to 1
+ * per face, so a 6 m patch got 1.7 m window cells and a 12 m patch got 3.3 m ones, and the height was
+ * wrong the same way. One repeat cannot serve patches of different sizes; the UVs have to be in metres.
+ *
+ * Here each vertex's UV is set from its own position and normal: the dominant normal axis says which
+ * face it is on, and the two other axes give the distance along that face in metres. Dividing by the
+ * 3.2 m room cell makes one texture tile one room, so the texture is used with repeat 1 and the window
+ * pattern is the same physical size everywhere.
+ */
+export function wallBox(w: number, h: number, d: number, radius?: number) {
+  const key = `wallbox|${w.toFixed(3)}|${h.toFixed(3)}|${d.toFixed(3)}|${radius ?? 0}`
+  const hit = geoCache.get(key)
+  if (hit) return hit
+  const g = new THREE.BoxGeometry(w, h, d).toNonIndexed()
+  const pos = g.getAttribute('position')
+  const nor = g.getAttribute('normal')
+  const uv = new Float32Array(pos.count * 2)
+  const CELL = 3.2
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i)
+    const y = pos.getY(i)
+    const z = pos.getZ(i)
+    const nx = Math.abs(nor.getX(i))
+    const ny = Math.abs(nor.getY(i))
+    const nz = Math.abs(nor.getZ(i))
+    let u: number
+    let v: number
+    if (nx >= ny && nx >= nz) {
+      u = z / CELL
+      v = y / CELL
+    } else if (ny >= nx && ny >= nz) {
+      u = x / CELL
+      v = z / CELL
+    } else {
+      u = x / CELL
+      v = y / CELL
+    }
+    uv[i * 2] = u
+    uv[i * 2 + 1] = v
+  }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
+  geoCache.set(key, g)
+  return g
+}
