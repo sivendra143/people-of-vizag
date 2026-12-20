@@ -905,8 +905,8 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         m.onBeforeCompile = (sh, r) => {
           prev(sh as never, r)
           sh.vertexShader = sh.vertexShader
-            .replace('#include <common>', '#include <common>\nattribute float aVar;\nvarying float vVar;\nvarying vec3 vWPos;')
-            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvVar = aVar;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;')
+            .replace('#include <common>', '#include <common>\nattribute float aVar;\nvarying float vVar;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvVar = aVar;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvWNrm = normalize(mat3(modelMatrix) * objectNormal);')
             .replace('#include <uv_vertex>', `#include <uv_vertex>
   {
     // Window rows are anchored to the ground, not to this building's own roof. ExtrudeGeometry gives a
@@ -919,7 +919,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
     vMapUv = vec2(du, wq.y - 2.9) / 12.8;
   }`)
           sh.fragmentShader = sh.fragmentShader
-            .replace('#include <common>', '#include <common>\nvarying float vVar;\nvarying vec3 vWPos;')
+            .replace('#include <common>', '#include <common>\nvarying float vVar;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
             .replace(
               '#include <color_fragment>',
               `#include <color_fragment>
@@ -927,6 +927,24 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
   float wy = vWPos.y;
   vec2 cell = floor(vMapUv * 4.0);
   vec2 f = fract(vMapUv * 4.0);
+
+  // SKY IN THE GLASS. Every pane was a near-black rectangle with a flat gradient, which is wrong for an
+  // overcast afternoon: the sky is the brightest thing in the scene and the glass faces it. A cheap
+  // reflection, not a cubemap: the view direction against the wall's own normal, tinted by the sky's
+  // two colours, strongest where the glass is dark and where the wall is seen at a grazing angle. It
+  // moves as the camera moves, which is the point.
+  {
+    vec3 Vd = normalize(cameraPosition - vWPos);
+    vec3 Nd = normalize(vWNrm);
+    float fres = pow(1.0 - clamp(dot(Nd, Vd), 0.0, 1.0), 3.0);
+    vec3 Rd = reflect(-Vd, Nd);
+    float up = clamp(Rd.y * 1.5 + 0.30, 0.0, 1.0);
+    vec3 skyCol = mix(vec3(0.58, 0.63, 0.66), vec3(0.44, 0.57, 0.72), up);
+    float lum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+    float pane = step(0.27, f.x) * step(f.x, 0.73) * step(0.31, f.y) * step(f.y, 0.80);
+    float dark = 1.0 - smoothstep(0.10, 0.42, lum);
+    diffuseColor.rgb = mix(diffuseColor.rgb, skyCol, pane * dark * (0.30 + 0.55 * fres));
+  }
   // Age. A wall is not one flat value: two long bands at wall scale, and a darker foot where dust
   // and water collect. Free, because it rides on the colour the merge already wrote.
   float mot = sin(vWPos.x * 0.19 + vWPos.z * 0.23) * sin(wy * 0.31 + 1.7);
