@@ -348,7 +348,7 @@ function landuseGeo(d: TileJson) {
 /** Ground-floor shopfronts on the road-facing wall of every retail/commercial building
     (JAGADAMBA-2). Shutter + awning along the nearest edge, so a shop row reads as shops from
     the street instead of a painted box. */
-type Front = { x: number; z: number; a: number; len: number; nx: number; nz: number }
+type Front = { x: number; z: number; a: number; len: number; nx: number; nz: number; v: number }
 function shopfrontList(d: TileJson): Front[] {
   const out: Front[] = []
   const roadPts: V2[] = []
@@ -381,8 +381,13 @@ function shopfrontList(d: TileJson): Front[] {
     if (best.d > 34 || best.len < 3) return
     const nx0 = best.x - cx, nz0 = best.z - cz
     const nl = Math.hypot(nx0, nz0) || 1
-    out.push({ x: best.x, z: best.z, a: best.a, len: best.len, nx: nx0 / nl, nz: nz0 / nl })
-    if (hash(bi * 17 + 5) < 0.25) out.push({ x: best.x, z: best.z, a: best.a, len: best.len, nx: nx0 / nl, nz: nz0 / nl })
+    // Same variant index the wall geometry writes into aVar for this building, so the bay grid the
+    // shader paints and the grid the names are laid on are the same grid.
+    let bwid = 0
+    for (const q of b.p) bwid = Math.max(bwid, Math.abs(q[0] - b.p[0][0]) + Math.abs(q[1] - b.p[0][1]))
+    const varI = bwid >= 12 ? 2 : Math.floor(hash(bi * 11 + 2) * 2)
+    out.push({ x: best.x, z: best.z, a: best.a, len: best.len, nx: nx0 / nl, nz: nz0 / nl, v: varI })
+    if (hash(bi * 17 + 5) < 0.25) out.push({ x: best.x, z: best.z, a: best.a, len: best.len, nx: nx0 / nl, nz: nz0 / nl, v: varI })
   })
   return out.slice(0, 90)
 }
@@ -723,7 +728,7 @@ function TileShopfronts({ list }: { list: Front[] }) {
         const bx = p.x + ux * t
         const bz = p.z + uz * t
         const sd = Math.abs(Math.sin(bx * 12.9898 + bz * 78.233)) % 1
-        out.push({ x: bx, z: bz, a: p.a, len: w * (0.52 + 0.34 * sd), nx: p.nx, nz: p.nz })
+        out.push({ x: bx, z: bz, a: p.a, len: w * (0.52 + 0.34 * sd), nx: p.nx, nz: p.nz, v: p.v })
       }
     }
     return out
@@ -742,6 +747,137 @@ function TileShopfronts({ list }: { list: Front[] }) {
       <></>
     </>
   )
+}
+
+/** Real shop names on the fascia boards.
+    The wall shader paints one board per bay on a world-anchored 3.2 m grid, so the text has to sit on
+    that same grid or it drifts off the board. Names come only from the business data: a bay with no
+    business within reach stays blank, because an invented shop is worse than an empty board. */
+type Biz = { name: string; nameTe?: string; x: number; z: number }
+let bizCache: Promise<Biz[]> | null = null
+const loadBiz = () =>
+  (bizCache ??= fetch(withBasePath('/businesses.json'))
+    .then((r) => (r.ok ? r.json() : { rows: [] }))
+    .then((j: { rows?: Biz[] }) => j.rows ?? [])
+    .catch(() => [] as Biz[]))
+
+type FasciaBay = { x: number; z: number; a: number; nx: number; nz: number; w: number; y: number; h: number; name: string; nameTe?: string }
+const fract1 = (x: number) => x - Math.floor(x)
+
+function fasciaBays(list: Front[], rows: Biz[]): FasciaBay[] {
+  const out: FasciaBay[] = []
+  const used = new Set<number>()
+  for (const p of list) {
+    const ux = Math.cos(p.a)
+    const uz = Math.sin(p.a)
+    const alongZ = Math.abs(p.nx) >= Math.abs(p.nz)
+    const duAt = (x: number, z: number) => (alongZ ? z : x)
+    const du0 = duAt(p.x - ux * p.len / 2, p.z - uz * p.len / 2)
+    const du1 = duAt(p.x + ux * p.len / 2, p.z + uz * p.len / 2)
+    const dSpan = du1 - du0
+    if (Math.abs(dSpan) < 0.01) continue
+    const lo = Math.min(du0, du1)
+    const hi = Math.max(du0, du1)
+    for (let bx = Math.floor(lo / 3.2); bx <= Math.floor(hi / 3.2); bx++) {
+      const seed = fract1(Math.sin((bx + p.v * 13.7) * 12.9898 + (-1 + p.v * 13.7) * 78.233) * 43758.5453)
+      const gfA = 0.12 + seed * 0.10 + p.v * 0.02
+      const gfB = 1.0 - (0.12 + fract1(seed * 7.31) * 0.10 + p.v * 0.02)
+      const gfTop = 2.30 + p.v * 0.08 + fract1(seed * 3.7) * 0.36
+      const dA = Math.max(lo, bx * 3.2 + gfA * 3.2)
+      const dB = Math.min(hi, bx * 3.2 + gfB * 3.2)
+      if (dB - dA < 0.7) continue
+      const tm = ((dA + dB) / 2 - du0) / dSpan
+      const cx2 = p.x - ux * p.len / 2 + ux * p.len * tm
+      const cz2 = p.z - uz * p.len / 2 + uz * p.len * tm
+      let best = -1
+      let bd = 16
+      for (let i = 0; i < rows.length; i++) {
+        if (used.has(i)) continue
+        const dd = Math.hypot(rows[i].x - cx2, rows[i].z - cz2)
+        if (dd < bd) { bd = dd; best = i }
+      }
+      if (best < 0) continue
+      used.add(best)
+      out.push({ x: cx2, z: cz2, a: p.a, nx: p.nx, nz: p.nz, w: dB - dA, y: gfTop + 0.13, h: 0.46, name: rows[best].name, nameTe: rows[best].nameTe })
+    }
+  }
+  return out.slice(0, 160)
+}
+
+function FasciaNames({ list }: { list: Front[] }) {
+  const [rows, setRows] = useState<Biz[]>([])
+  useEffect(() => { loadBiz().then(setRows) }, [])
+  const built = useMemo(() => {
+    if (!rows.length || !list.length || typeof document === 'undefined') return null
+    const bays = fasciaBays(list, rows)
+    if (!bays.length) return null
+    const COLS = 4
+    const CW = 512
+    const CH = 168
+    const NROWS = Math.ceil(bays.length / COLS)
+    const cv = document.createElement('canvas')
+    cv.width = COLS * CW
+    cv.height = NROWS * CH
+    const g = cv.getContext('2d')!
+    const pos: number[] = []
+    const uv: number[] = []
+    const nrm: number[] = []
+    bays.forEach((b, i) => {
+      const cx2 = (i % COLS) * CW
+      const cy = Math.floor(i / COLS) * CH
+      g.textAlign = 'center'
+      g.textBaseline = 'middle'
+      g.lineWidth = 8
+      g.strokeStyle = 'rgba(0,0,0,0.55)'
+      g.fillStyle = '#FFFFFF'
+      const te = (b.nameTe ?? '').trim()
+      const nm = b.name.toUpperCase().trim()
+      if (te) {
+        g.font = 'bold 46px sans-serif'
+        g.strokeText(te, cx2 + CW / 2, cy + CH * 0.34, CW - 26)
+        g.fillText(te, cx2 + CW / 2, cy + CH * 0.34, CW - 26)
+        g.font = 'bold 48px sans-serif'
+        g.strokeText(nm, cx2 + CW / 2, cy + CH * 0.72, CW - 26)
+        g.fillText(nm, cx2 + CW / 2, cy + CH * 0.72, CW - 26)
+      } else {
+        g.font = 'bold 66px sans-serif'
+        g.strokeText(nm, cx2 + CW / 2, cy + CH * 0.52, CW - 26)
+        g.fillText(nm, cx2 + CW / 2, cy + CH * 0.52, CW - 26)
+      }
+      // The quad runs along the tangent that matches the front normal: with t = (nz, -nx),
+      // cross(t, up) is n again, so the text is not mirrored from the street.
+      const ux = Math.cos(b.a)
+      const uz = Math.sin(b.a)
+      const flip = ux * b.nz - uz * b.nx < 0
+      const sgn = flip ? -1 : 1
+      const ox = b.x + b.nx * 0.04
+      const oz = b.z + b.nz * 0.04
+      const ax = ox - ux * b.w / 2 * sgn
+      const az = oz - uz * b.w / 2 * sgn
+      const bx2 = ox + ux * b.w / 2 * sgn
+      const bz2 = oz + uz * b.w / 2 * sgn
+      const y0 = b.y
+      const y1 = b.y + b.h
+      const u0 = (i % COLS) / COLS
+      const u1 = u0 + 1 / COLS
+      const v1 = 1 - Math.floor(i / COLS) / NROWS
+      const v0 = v1 - 1 / NROWS
+      pos.push(ax, y0, az, bx2, y0, bz2, bx2, y1, bz2, ax, y0, az, bx2, y1, bz2, ax, y1, az)
+      uv.push(u0, v0, u1, v0, u1, v1, u0, v0, u1, v1, u0, v1)
+      for (let k = 0; k < 6; k++) nrm.push(b.nx, 0, b.nz)
+    })
+    const tex = new THREE.CanvasTexture(cv)
+    tex.anisotropy = 8
+    tex.colorSpace = THREE.SRGBColorSpace
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3))
+    geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nrm), 3))
+    geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uv), 2))
+    const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.35, roughness: 0.85, side: THREE.FrontSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })
+    return { geo, mat, count: bays.length }
+  }, [rows, list])
+  if (!built) return null
+  return <mesh geometry={built.geo} material={built.mat} />
 }
 
 /** Rooftop water tanks on the taller blocks. */
@@ -2013,6 +2149,13 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
              : nh < 0.86 ? vec3(0.29, 0.11, 0.36)
              : vec3(0.86, 0.79, 0.10);
   diffuseColor.rgb = mix(diffuseColor.rgb, nbCol, gfNb * 0.97);
+  // Board edge and dirt: a thin darker frame all round, and a soft shadow where the board meets the
+  // wall. A flat rectangle of colour with a hard edge still reads as a decal stuck on the wall.
+  float nbFrame = gfNb * (1.0 - smoothstep(0.0, 0.055, min(wy - gfLo, gfHi - wy)));
+  float nbSide = gfNb * (1.0 - smoothstep(0.0, 0.045, min(f.x - gfA, gfB - f.x)));
+  diffuseColor.rgb *= 1.0 - clamp(max(nbFrame, nbSide), 0.0, 1.0) * 0.45;
+  float nbDirt = step(gfLo - 0.14, wy) * (1.0 - step(gfLo, wy));
+  diffuseColor.rgb *= 1.0 - nbDirt * 0.30;
   float gfNbTop = step(gfHi - 0.06, wy) * (1.0 - step(gfHi, wy));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.95, 0.88), gfNbTop * gfNb);
   float gfNbUnder = step(gfLo - 0.07, wy) * (1.0 - step(gfLo, wy));
@@ -2098,6 +2241,7 @@ function Tile({ tkey }: { tkey: string }) {
       {geo.cross && <mesh geometry={geo.cross} material={markMat} />}
       {geo.walks && <mesh geometry={geo.walks} material={sidewalkMat} />}
       <TileShopfronts list={geo.fronts} />
+      <FasciaNames list={geo.fronts} />
       <TileRoofTanks list={geo.tanks} />
       <TileSignals d={geo.junc} />
       <TileTrees list={geo.trees} />

@@ -1071,6 +1071,13 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
              : nh < 0.86 ? vec3(0.29, 0.11, 0.36)
              : vec3(0.86, 0.79, 0.10);
   diffuseColor.rgb = mix(diffuseColor.rgb, nbCol, gfNb * 0.97);
+  // Board edge and dirt: a thin darker frame all round, and a soft shadow where the board meets the
+  // wall. A flat rectangle of colour with a hard edge still reads as a decal stuck on the wall.
+  float nbFrame = gfNb * (1.0 - smoothstep(0.0, 0.055, min(wy - gfLo, gfHi - wy)));
+  float nbSide = gfNb * (1.0 - smoothstep(0.0, 0.045, min(f.x - gfA, gfB - f.x)));
+  diffuseColor.rgb *= 1.0 - clamp(max(nbFrame, nbSide), 0.0, 1.0) * 0.45;
+  float nbDirt = step(gfLo - 0.14, wy) * (1.0 - step(gfLo, wy));
+  diffuseColor.rgb *= 1.0 - nbDirt * 0.30;
   float gfNbTop = step(gfHi - 0.06, wy) * (1.0 - step(gfHi, wy));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.95, 0.88), gfNbTop * gfNb);
   float gfNbUnder = step(gfLo - 0.07, wy) * (1.0 - step(gfLo, wy));
