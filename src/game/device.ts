@@ -91,7 +91,10 @@ export function profile(level: Level) {
 
 /** Fixed per device (changing these at runtime would rebuild every shadow / pass). */
 export const quality = {
-  shadowMap: isTouch ? 2048 : 4096,
+  // Every building edge in a visitor's phone frame was stair-stepped, and the shadows were blocky at
+  // a few metres. A 2048 map across a district several hundred metres wide is about 15 cm per texel
+  // before the cascade even reaches the far side.
+  shadowMap: 4096,
 }
 
 if (hasWindow && isTouch) document.documentElement.classList.add('touch')

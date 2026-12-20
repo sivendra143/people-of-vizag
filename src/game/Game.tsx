@@ -1099,7 +1099,7 @@ export default function Game() {
            a band. Without it the renderer grades with ACES, which is the difference between a model
            and a photograph before any other light change. */
         dpr={profile(level).dpr}
-        gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
+        gl={{ antialias: true, powerPreference: 'high-performance', stencil: false }}
         camera={{ fov: 56, near: 0.2, far: WALK_FAR, position: [40, 16, 30] }}
       >
         {/* starting colours of the hour; Lighting keeps them moving with the clock */}

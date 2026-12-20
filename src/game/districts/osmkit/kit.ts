@@ -46,7 +46,9 @@ export function windowTex() {
   t.colorSpace = THREE.SRGBColorSpace
   t.wrapS = t.wrapT = THREE.RepeatWrapping
   t.repeat.set(1 / 3.2, 1 / 3.2)
-  t.anisotropy = 4
+  // Facades are almost always seen at a grazing angle from the street, which is exactly where 4 mips
+  // them into a flat colour a few metres out.
+  t.anisotropy = 16
   return t
 }
 
