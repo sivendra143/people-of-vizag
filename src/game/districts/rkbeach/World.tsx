@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { memo, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
+import { WarmShaders } from '../../scene/WarmShaders'
 
 const seaTime = { value: 0 }
 // the scene's own haze colour, so the water's horizon dissolves into the same sky the rest of the
@@ -2246,6 +2247,7 @@ export const RKBeachWorld = memo(function RKBeachWorld() {
   }, [setStreetReady])
   return (
     <>
+      <WarmShaders />
       <Horizon />
       <FarShore />
       <OsmGround />
