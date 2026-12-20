@@ -11,6 +11,7 @@ import { inPoly } from './data'
 import type { V2 } from '../rkbeach/osm'
 /** Photograph aid only: the filler wall mapping from before the metre UVs. Off unless asked for. */
 const FILL_STRETCH = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('fillstretch')
+const BOARDS_OFF = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('noboards')
 import { player } from '../../people/bodies'
 import type { Zone } from '../dwarakanagar/zone'
 import { Avatar, type AvatarState } from '../../characters/Avatar'
@@ -1081,7 +1082,8 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       <mesh geometry={g.roofs} material={g.roof} castShadow receiveShadow />
       <mesh geometry={g.awnings} material={g.awnMat} castShadow />
       <mesh geometry={g.shops} material={g.shopMat} />
-      {g.boards && <mesh geometry={g.boards} material={g.boardMat} />}
+      {/* QA bisect: boards off to test whether the shop-board atlas is the speckle in the open bays. */}
+      {g.boards && !BOARDS_OFF && <mesh geometry={g.boards} material={g.boardMat} />}
       <mesh geometry={g.tanks} material={g.tankMat} castShadow />
       <mesh geometry={g.paras} material={g.paraMat} castShadow />
       <Portal pose={portal} />
