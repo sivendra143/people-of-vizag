@@ -78,6 +78,11 @@ export function windowTex(S = 1024) {
       // floor band under the window
       g.fillStyle = 'rgba(0,0,0,0.10)'
       g.fillRect(ox, py(0.922), cs, cs * 0.078)
+      // The bottom row of cells is plain wall. The ground floor samples this row (its v runs from
+      // about -0.23 to 0, which wraps into it), and it used to land on window cells, so the shop band
+      // carried a dark pane with the plaster grain speckling through it. The ground floor is drawn by
+      // the wall shader; all it wants from the map down here is plain plaster.
+      if (j === N - 1) continue
       // the sill: a lit top edge and the shadow it throws down the wall
       g.fillStyle = 'rgba(255,255,255,0.55)'
       g.fillRect(px(0.234), py(0.676), cs * 0.532, cs * 0.012)
