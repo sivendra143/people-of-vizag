@@ -38,13 +38,25 @@ type Built = ReturnType<typeof makeOsmDistrict>
 const loaded = new Map<string, Built>()
 export const getOsm = (slug: string) => loaded.get(slug)
 /**
- * Fetch a district's data chunk without building it. The build is 46 ms and caches; the download is
- * the 688 ms that a warm visit spends on the dynamic import and a cold one spends on nineteen
- * seconds. This is only the file.
+ * The download in flight, per slug. A prefetch and a tap used to start two imports of the same chunk
+ * and neither knew about the other: measured on the live build, two of twelve fresh-session first
+ * entries failed with "The city did not finish loading" and every retry worked. One promise per
+ * slug means the tap waits on the prefetch instead of racing it, and a failed prefetch is dropped
+ * rather than cached, so the tap's own attempt is a fresh request.
  */
+const inflight = new Map<string, Promise<unknown>>()
+
 export async function prefetchOsm(slug: string): Promise<void> {
   if (!isOsmSlug(slug) || loaded.has(slug)) return
-  await LOADERS[slug]()
+  let p = inflight.get(slug)
+  if (!p) {
+    p = LOADERS[slug]().catch((e: unknown) => {
+      inflight.delete(slug)
+      throw e
+    })
+    inflight.set(slug, p)
+  }
+  await p
 }
 
 export async function loadOsm(slug: string): Promise<void> {
@@ -53,7 +65,17 @@ export async function loadOsm(slug: string): Promise<void> {
   // so the time is not the download. These four stamps split the import from the build.
   const qa = typeof window !== 'undefined' ? (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {}) : null
   if (qa) qa.osmImportStart = performance.now()
-  const m = await LOADERS[slug]()
+  // Wait for a prefetch already in flight rather than starting a second import of the same chunk;
+  // if that one failed, its entry is gone and this is a fresh request.
+  let m: { default: unknown }
+  try {
+    await prefetchOsm(slug)
+    const p = inflight.get(slug)
+    m = (await (p ?? LOADERS[slug]())) as { default: unknown }
+  } catch {
+    m = await LOADERS[slug]()
+  }
+  inflight.delete(slug)
   if (qa) qa.osmImportEnd = performance.now()
   // A zone ships its own block plan: Dwaraka Nagar has shop names, levels, the park and the bus
   // station; Jagadamba Junction has the cinema fascia and the bus bay the photographs show.
