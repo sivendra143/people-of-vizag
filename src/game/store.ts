@@ -191,7 +191,13 @@ export const useGame = create<GameState>((set, get) => ({
   },
   setReady: () => set({ ready: true }),
   setStreetReady: () => set({ streetReady: true }),
-  enter: () => set({ phase: 'play', enteredAt: performance.now() }),
+  // QA: the press-to-playable number. `enteredAt` is already stamped here; a screenshot rig or a
+  // performance run needs to read it from the page, and the boot still behind the title is itself a
+  // canvas, so there is nothing else in the DOM that says the world has taken over.
+  enter: () => {
+    if (typeof window !== 'undefined') (window as unknown as Record<string, number>).__enterAt = performance.now()
+    set({ phase: 'play', enteredAt: performance.now() })
+  },
   startCreate: () => {
     releaseMouse()
     set({ phase: 'create', openId: null, searchOpen: false, profileOpen: false, paused: false, focusId: null, trackId: null, trackStage: null })
