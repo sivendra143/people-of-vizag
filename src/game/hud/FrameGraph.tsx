@@ -132,6 +132,10 @@ export function FrameGraph() {
           progs: renderStats.progs,
         })
       }
+      // QA: the first frame that actually draws after the press. Shader compilation and the first
+      // draw land in here, and this is the number that separates parse from presentation.
+      const qa = (window as unknown as Record<string, unknown>).__t as Record<string, number> | undefined
+      if (qa && qa.press && !qa.firstFrame) qa.firstFrame = performance.now()
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)

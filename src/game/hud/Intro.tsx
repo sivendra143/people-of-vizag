@@ -67,6 +67,11 @@ export function Intro() {
 
   const start = async () => {
     if (!ready || entering) return
+    // QA: the press. Everything on the press path is stamped against this.
+    if (typeof window !== 'undefined') {
+      const qa = (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {})
+      qa.press = performance.now()
+    }
     setEntryError(false)
     setEntering(true)
     const landing = useGame.getState().setDistrict(target)

@@ -157,6 +157,10 @@ export const useGame = create<GameState>((set, get) => ({
   /** The height the landmark panel had when it handed over, so the shop card does not snap shorter. */
   businessMinH: 0,
   setDistrict: async (requested) => {
+    // QA: the press path, stamped so a performance run can attribute the seconds. __t is read by
+    // the screenshot rig only; nothing in the app depends on it.
+    const qa = typeof window !== 'undefined' ? (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {}) : null
+    if (qa) qa.districtStart = performance.now()
     const district = resolveDistrict(requested)
     try {
       if (isOsmSlug(district) && !getOsm(district)) await loadOsm(district)
@@ -164,6 +168,7 @@ export const useGame = create<GameState>((set, get) => ({
       // Before anything asks for a nearest row: the corridor rows only speak for their own district.
       setBusinessDistrict(district)
       set((s) => ({ district, districtEpoch: s.districtEpoch + 1, landmark: '', focusId: null, openId: null, nearPortal: false, trackId: null, trackStage: null }))
+      if (qa) qa.districtEnd = performance.now()
       return true
     } catch { return false }
   },
@@ -190,12 +195,23 @@ export const useGame = create<GameState>((set, get) => ({
     }
   },
   setReady: () => set({ ready: true }),
-  setStreetReady: () => set({ streetReady: true }),
+  setStreetReady: () => {
+    if (typeof window !== 'undefined') {
+      const qa = (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {})
+      qa.streetReady = performance.now()
+    }
+    set({ streetReady: true })
+  },
   // QA: the press-to-playable number. `enteredAt` is already stamped here; a screenshot rig or a
   // performance run needs to read it from the page, and the boot still behind the title is itself a
   // canvas, so there is nothing else in the DOM that says the world has taken over.
   enter: () => {
-    if (typeof window !== 'undefined') (window as unknown as Record<string, number>).__enterAt = performance.now()
+    if (typeof window !== 'undefined') {
+      const w = window as unknown as Record<string, unknown>
+      w.__enterAt = performance.now()
+      const qa = ((w.__t as Record<string, number>) ||= {})
+      qa.enter = performance.now()
+    }
     set({ phase: 'play', enteredAt: performance.now() })
   },
   startCreate: () => {
