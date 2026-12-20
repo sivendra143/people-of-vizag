@@ -66,8 +66,14 @@ export const JAGADAMBA_ZONE: Zone = {
   pois: [],
   heights: [],
   park: null,
-  spawn: { x: -213, z: 0, face: 0.785 },
-  gate: { x: -213, z: 0, face: 0.785 },
+  // The junction box above is [60, 160, -190, -100] and every detail pass, monument and filler
+  // patch in this file sits inside it. The spawn used to be (-213, 0), 273 m west and 100 m north
+  // of that box: outside the zone, where nothing is drawn and no collider is cut. The visitor stood
+  // in a part of the extract the district was never built for, which is why Jagadamba measured 0 of
+  // 76 drawn wall points solid against 15,863 colliders. Spawn and gate now sit on Chitralaya Road
+  // inside the box, facing the junction the boards and the clock tower describe.
+  spawn: { x: 130.3, z: -102.0, face: -2.27 },
+  gate: { x: 130.3, z: -102.0, face: -2.27 },
   terminal: [0, 0, 0, 0],
   boards: [FASCIA, BAY_PANEL],
   shelter: SHELTER,

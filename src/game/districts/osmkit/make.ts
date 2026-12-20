@@ -40,7 +40,9 @@ export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zon
   data.buildings.forEach((b) => eat((b as unknown as { p: V2[] }).p || []))
   const M = 80
   const bbox: [number, number, number, number] = [Math.min(...xs) - M, Math.max(...xs) + M, Math.min(...zs) - M, Math.max(...zs) + M]
-  const portal = { x: sx + 14, z: sz, face: Math.PI }
+  // The portal plaza hangs off the district's own spawn, not off the raw extract's, because a zone
+  // district may place its spawn inside its zone box while the extract's centre sits elsewhere.
+  const portal = { x: (zone ? zone.spawn.x : sx) + 14, z: zone ? zone.spawn.z : sz, face: Math.PI }
   const at = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('at') : null // QA: ?at=x,z,face
   const atv = at ? at.split(',').map(Number) : null
   const home = zone ? zone.spawn : { x: sx, z: sz, face: data.face ?? 0 }
