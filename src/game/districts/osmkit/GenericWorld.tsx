@@ -17,6 +17,7 @@ import { Avatar, type AvatarState } from '../../characters/Avatar'
 import { useGLTF } from '@react-three/drei'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { StreetKit } from './CoastExtras'
+import { palmTrunkGeo, palmCrownGeo, canopyGeo, PALM_H } from '../../trees'
 import { Box, Sign } from '../../world/kit'
 import type { ZoneBoard, ZoneShelter } from '../dwarakanagar/zone'
 import { ClockTower } from '../jagadamba/ClockTower'
@@ -64,23 +65,31 @@ function streetKit(data: DistrictData) {
 }
 
 function Trees({ list }: { list: { x: number; z: number; s: number }[] }) {
-  const { trunk, crown, tm, cm } = useMemo(() => ({
-    trunk: new THREE.CylinderGeometry(0.16, 0.22, 2.6, 6),
-    crown: new THREE.IcosahedronGeometry(1.6, 1),
+  const { trunk, palm, leaf, tm, fm, lm } = useMemo(() => ({
+    trunk: palmTrunkGeo(),
+    palm: palmCrownGeo(),
+    leaf: canopyGeo(),
     tm: new THREE.MeshStandardMaterial({ color: '#6B4B2A', roughness: 1 }),
-    cm: new THREE.MeshStandardMaterial({ color: '#4E8A3E', roughness: 0.95, flatShading: true }),
+    fm: new THREE.MeshStandardMaterial({ color: '#3F7D36', roughness: 0.9, side: THREE.DoubleSide, flatShading: true }),
+    lm: new THREE.MeshStandardMaterial({ color: '#4E8A3E', roughness: 0.95, flatShading: true }),
   }), [])
-  const ref = useMemo(() => ({ t: null as THREE.InstancedMesh | null, c: null as THREE.InstancedMesh | null }), [])
-  const set = (kind: 't' | 'c') => (m: THREE.InstancedMesh | null) => {
+  const ref = useMemo(() => ({ t: null as THREE.InstancedMesh | null, p: null as THREE.InstancedMesh | null, l: null as THREE.InstancedMesh | null }), [])
+  const set = (kind: 't' | 'p' | 'l') => (m: THREE.InstancedMesh | null) => {
     if (!m || ref[kind] === m) return
     ref[kind] = m
     const d = new THREE.Object3D()
     list.forEach((p, i) => {
-      const palm = i % 3 === 0 // every third roadside tree is a coconut palm: tall thin trunk, flat frond crown
-      d.position.set(p.x, kind === 't' ? (palm ? 3.1 : 1.3) * p.s : (palm ? 6.4 : 3.6) * p.s, p.z)
-      if (kind === 't') d.scale.set(p.s * (palm ? 0.8 : 1), p.s * (palm ? 2.4 : 1), p.s * (palm ? 0.8 : 1))
-      else if (palm) d.scale.set(p.s * 1.5, p.s * 0.4, p.s * 1.5)
-      else d.scale.setScalar(p.s)
+      const isPalm = i % 3 === 0 // every third roadside tree is a coconut palm
+      const h = PALM_H * p.s * (isPalm ? 1 : 0.35)
+      if (kind === 't') {
+        d.position.set(p.x, 0, p.z)
+        d.scale.set(p.s * (isPalm ? 1 : 0.45), p.s * (isPalm ? 1 : 0.35), p.s * (isPalm ? 1 : 0.45))
+      } else if (kind === 'p') {
+        if (!isPalm) { d.position.set(p.x, -50, p.z); d.scale.setScalar(0.0001) } else { d.position.set(p.x, h, p.z); d.scale.setScalar(p.s) }
+      } else {
+        if (isPalm) { d.position.set(p.x, -50, p.z); d.scale.setScalar(0.0001) } else { d.position.set(p.x, h, p.z); d.scale.setScalar(p.s * 1.15) }
+      }
+      d.rotation.set(0, (i * 1.7) % 6.28, 0)
       d.updateMatrix()
       m.setMatrixAt(i, d.matrix)
     })
@@ -90,7 +99,8 @@ function Trees({ list }: { list: { x: number; z: number; s: number }[] }) {
   return (
     <>
       <instancedMesh ref={set('t')} args={[trunk, tm, list.length]} castShadow frustumCulled={false} />
-      <instancedMesh ref={set('c')} args={[crown, cm, list.length]} castShadow frustumCulled={false} />
+      <instancedMesh ref={set('p')} args={[palm, fm, list.length]} castShadow frustumCulled={false} />
+      <instancedMesh ref={set('l')} args={[leaf, lm, list.length]} castShadow frustumCulled={false} />
     </>
   )
 }

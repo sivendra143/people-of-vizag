@@ -8,6 +8,7 @@ import { boardable } from './boards'
 import { roadReg, type VRoad } from './roadRegistry'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { poly, ribbon, merged, texFlat, windowTex, wallPlaster } from '../osmkit/kit'
+import { palmTrunkGeo, palmCrownGeo, canopyGeo, PALM_H } from '../../trees'
 import type { V2 } from '../rkbeach/osm'
 import { bodies, player } from '../../people/bodies'
 import { CITY_PEOPLE, CITY_WALK_CHARS, CITY_WALK_NAMES, CITY_WALK_ROLES } from './people'
@@ -401,9 +402,11 @@ function roofList(d: TileJson) {
 }
 
 /** Roadside trees (every third a coconut palm) along drivable roads, skipping spots inside footprints. Tile-local coords. */
-const treeTrunk = new THREE.CylinderGeometry(0.16, 0.22, 2.6, 6)
-const treeCrown = new THREE.IcosahedronGeometry(1.6, 1)
+const treeTrunk = palmTrunkGeo()
+const palmFronds = palmCrownGeo()
+const leafCrown = canopyGeo()
 const trunkMat = new THREE.MeshStandardMaterial({ color: '#6B4B2A', roughness: 1 })
+const frondMat = new THREE.MeshStandardMaterial({ color: '#3F7D36', roughness: 0.9, side: THREE.DoubleSide, flatShading: true })
 const crownMat = new THREE.MeshStandardMaterial({ color: '#4E8A3E', roughness: 0.95, flatShading: true })
 function treeList(d: TileJson) {
   const boxes = d.b.map((b) => { const xs = b.p.map((q) => q[0]), zs = b.p.map((q) => q[1]); return [Math.min(...xs) - 2, Math.max(...xs) + 2, Math.min(...zs) - 2, Math.max(...zs) + 2] })
@@ -433,14 +436,20 @@ function treeList(d: TileJson) {
   return out.slice(0, 220)
 }
 function TileTrees({ list }: { list: { x: number; z: number; s: number; palm: boolean }[] }) {
-  const set = (kind: 't' | 'c') => (m: THREE.InstancedMesh | null) => {
+  const set = (kind: 't' | 'p' | 'l') => (m: THREE.InstancedMesh | null) => {
     if (!m) return
     const o = new THREE.Object3D()
     list.forEach((p, i) => {
-      o.position.set(p.x, kind === 't' ? (p.palm ? 3.1 : 1.3) * p.s : (p.palm ? 6.4 : 3.6) * p.s, p.z)
-      if (kind === 't') o.scale.set(p.s * (p.palm ? 0.8 : 1), p.s * (p.palm ? 2.4 : 1), p.s * (p.palm ? 0.8 : 1))
-      else if (p.palm) o.scale.set(p.s * 1.5, p.s * 0.4, p.s * 1.5)
-      else o.scale.setScalar(p.s)
+      const h = PALM_H * p.s * (p.palm ? 1 : 0.35)
+      if (kind === 't') {
+        o.position.set(p.x, 0, p.z)
+        o.scale.set(p.s * (p.palm ? 1 : 0.45), p.s * (p.palm ? 1 : 0.35), p.s * (p.palm ? 1 : 0.45))
+      } else if (kind === 'p') {
+        if (!p.palm) { o.position.set(p.x, -50, p.z); o.scale.setScalar(0.0001) } else { o.position.set(p.x, h, p.z); o.scale.setScalar(p.s) }
+      } else {
+        if (p.palm) { o.position.set(p.x, -50, p.z); o.scale.setScalar(0.0001) } else { o.position.set(p.x, h, p.z); o.scale.setScalar(p.s * 1.15) }
+      }
+      o.rotation.set(0, (i * 1.7) % 6.28, 0)
       o.updateMatrix()
       m.setMatrixAt(i, o.matrix)
     })
@@ -450,7 +459,8 @@ function TileTrees({ list }: { list: { x: number; z: number; s: number; palm: bo
   return (
     <>
       <instancedMesh ref={set('t')} args={[treeTrunk, trunkMat, list.length]} frustumCulled={false} />
-      <instancedMesh ref={set('c')} args={[treeCrown, crownMat, list.length]} frustumCulled={false} />
+      <instancedMesh ref={set('p')} args={[palmFronds, frondMat, list.length]} frustumCulled={false} />
+      <instancedMesh ref={set('l')} args={[leafCrown, crownMat, list.length]} frustumCulled={false} />
     </>
   )
 }
