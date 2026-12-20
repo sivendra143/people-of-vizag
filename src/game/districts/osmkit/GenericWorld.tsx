@@ -9,6 +9,8 @@ import { poly, ribbon, merged, flat, texFlat, windowTex, wallPlaster, sandMap, w
 import type { DistrictData } from './data'
 import { inPoly } from './data'
 import type { V2 } from '../rkbeach/osm'
+/** Photograph aid only: the filler wall mapping from before the metre UVs. Off unless asked for. */
+const FILL_STRETCH = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('fillstretch')
 import { player } from '../../people/bodies'
 import type { Zone } from '../dwarakanagar/zone'
 import { Avatar, type AvatarState } from '../../characters/Avatar'
@@ -823,14 +825,14 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       // One windowed wall for every filler patch. The texture is used at repeat 1 because the geometry
       // now carries UVs in metres (wallBox), so a window cell is 3.2 m on a six metre patch and on a
       // twenty metre one. The old hard-coded repeat stretched them with the patch size.
-      // ?fillstretch=1 puts back the pre-480269d mapping (repeat 3.6 by 2.1, anisotropy 8) so the two
-      // can be photographed from one camera on one build. Off by default; nothing a visitor sees.
+      // ?fillstretch=1 draws the filler the way the build before 480269d drew it: plain box UVs, repeat
+      // 3.6 by 2.1, anisotropy 8. It is a photograph aid, off by default, and it is the only way to put
+      // both mappings in front of one camera on one build, because that build is no longer served.
       fillerWall: (() => {
         const t = windowTex()
         t.wrapS = t.wrapT = THREE.RepeatWrapping
-        const stretch = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('fillstretch')
-        t.repeat.set(stretch ? 3.6 : 1, stretch ? 2.1 : 1)
-        t.anisotropy = stretch ? 8 : 16
+        t.repeat.set(FILL_STRETCH ? 3.6 : 1, FILL_STRETCH ? 2.1 : 1)
+        t.anisotropy = FILL_STRETCH ? 8 : 16
         return new THREE.MeshStandardMaterial({ map: t, color: '#B9AE96', roughness: 0.9 })
       })(),
       paveMat: texFlat('concrete_pavement_02', '#C9C2B2', 3, 4),
@@ -890,7 +892,11 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         // no name, no goods: it still claims to be nothing. Its reason lives in the zone's filler
         // file, not in the mesh.
         <group key={`fill${i}`} position={[f.x, 0, f.z]}>
-          <mesh geometry={wallBox(f.w, f.h, f.d)} material={g.fillerWall} position={[0, f.h / 2, 0]} castShadow receiveShadow />
+          {FILL_STRETCH ? (
+            <Box s={[f.w, f.h, f.d]} p={[0, f.h / 2, 0]} material={g.fillerWall} />
+          ) : (
+            <mesh geometry={wallBox(f.w, f.h, f.d)} material={g.fillerWall} position={[0, f.h / 2, 0]} castShadow receiveShadow />
+          )}
           <Box s={[f.w - 1.2, 2.6, 0.12]} p={[0, 1.3, f.d / 2 + 0.06]} c="#4A4A4C" rough={0.8} grade={false} />
           <Box s={[f.w - 1.2, 2.6, 0.12]} p={[0, 1.3, -f.d / 2 - 0.06]} c="#4A4A4C" rough={0.8} grade={false} />
         </group>
