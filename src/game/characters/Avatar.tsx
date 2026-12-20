@@ -179,7 +179,11 @@ function mergeParts(root: THREE.Object3D) {
     // reads in any shadow the city puts it in, and it does not receive the shadow it casts itself:
     // with the fill at 0.12 the self-shadow turned the whole figure into a silhouette, which is what
     // a visitor saw on the beach.
-    mat.emissive = new THREE.Color('#242424')
+    // #242424 was enough on the beach, where the sun is behind the visitor. In Jagadamba at 15:30 the
+    // figure is backlit and measured a mean luminance of 8.6 out of 255: a silhouette, not a person.
+    // The fill is now a cool grey that reads as sky bounce on a shaded body, so the figure holds up
+    // in shadow without the street being washed out to compensate.
+    mat.emissive = new THREE.Color('#4d525c')
     const merged = new THREE.SkinnedMesh(geo, mat)
     merged.name = 'merged-parts'
     merged.castShadow = true

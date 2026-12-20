@@ -135,7 +135,7 @@ export function Lighting() {
     // Measured at 15:30 in Jagadamba on 448f7a6: the lit carriageway sat near 150 and the shadowed
     // half near 17, a 9:1 ratio that reads as a black hole rather than as shade. The OSM districts get
     // the key eased back so the fill has something to meet; the beach keeps its authored key.
-    const keyTrim = district && isOsmSlug(district) ? 0.6 : 1
+    const keyTrim = district && isOsmSlug(district) ? 0.55 : 1
     s.intensity = lk.sunI * 4.3 * keyTrim * Math.max(0.08, 1 - 0.78 * cloud - (rain ? 0.55 : 0))
     // The fill is cut hard. Ambient is what makes a render look like a model: with the hemisphere at
     // full strength the sun has nothing to beat, so nothing it does lands as a shadow. Half the fill,
@@ -151,7 +151,7 @@ export function Lighting() {
     // nearly invisible. The floor is lifted for the OSM districts and the bounce colour is warmed, so a
     // shadowed road reads as shaded asphalt rather than as a hole. The sun is untouched, so the
     // key/fill ratio still does the work and nothing goes back to the flat wash the beach had.
-    const osmFloor = Math.max(fill, 0.95)
+    const osmFloor = Math.max(fill, 1.25)
     hemi.current.intensity = district && isOsmSlug(district) ? osmFloor : fill
     rim.current.intensity = lk.rimI * Math.max(0.15, 1 - 0.5 * cloud)
     // the dome closes over: neutral-cool fill, grey bounce, grey fog, and only while there is
