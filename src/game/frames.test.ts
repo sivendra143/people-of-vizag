@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { DISTRICT_ORIGIN, cityToDistrict, districtToCity, districtOffset } from './frames'
 
-const FILES: Record<string, () => Promise<{ default: { origin?: [number, number] } }>> = {
+const FILES: Record<string, () => Promise<{ default: { origin?: number[] } }>> = {
   araku: () => import('./districts/araku/osm.json'),
   dwarakanagar: () => import('./districts/dwarakanagar/osm.json'),
   gajuwaka: () => import('./districts/gajuwaka/osm.json'),
@@ -29,8 +29,8 @@ describe('declared district origins', () => {
       expect(o).toBeTruthy()
       const declared = DISTRICT_ORIGIN[id]
       expect(declared).toBeTruthy()
-      expect(declared.lat).toBeCloseTo(o![0], 6)
-      expect(declared.lon).toBeCloseTo(o![1], 6)
+      expect(declared.lat).toBeCloseTo(o![0] as number, 6)
+      expect(declared.lon).toBeCloseTo(o![1] as number, 6)
     })
   }
 
