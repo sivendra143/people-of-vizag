@@ -1899,11 +1899,13 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   float head = inOpen * step(0.86, v) * (1.0 - step(0.955, v));
   diffuseColor.rgb *= 1.0 - head * 0.55;
   // Nameboard: a board colour, not the wall tone, with a lit top edge and a shadow beneath it.
-  float nb = step(2.9, wy) * (1.0 - step(3.5, wy));
+  float nbLo = openTop + 0.30;
+  float nbHi = nbLo + 0.50 + vVar * 0.08;
+  float nb = step(nbLo, wy) * (1.0 - step(nbHi, wy));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.88, 0.84, 0.72), nb * 0.95);
-  float nbTop = step(3.42, wy) * (1.0 - step(3.5, wy));
+  float nbTop = step(nbHi - 0.06, wy) * (1.0 - step(nbHi, wy));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.95, 0.88), nbTop * nb);
-  float nbUnder = step(2.83, wy) * (1.0 - step(2.9, wy));
+  float nbUnder = step(nbLo - 0.07, wy) * (1.0 - step(nbLo, wy));
   diffuseColor.rgb *= 1.0 - nbUnder * 0.45;
 }`,
       )
