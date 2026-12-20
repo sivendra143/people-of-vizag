@@ -172,9 +172,18 @@ export function HUD() {
               )}
             </span>
           </div>
-          <button className="slant hud-find" onClick={() => useGame.getState().setSearch(true)}>
+          {/* On a phone the words go and the magnifier stays. "FIND SOMEONE" is 176 px wide, and
+              at 390 that block started at x=146 while the district plate ran to x=219: the plate's
+              title went under the button. The icon is the same one the finder has always used, the
+              label is still there for a screen reader, and the plate gets the width it needs. */}
+          <button
+            className="slant hud-find"
+            onClick={() => useGame.getState().setSearch(true)}
+            aria-label="Find someone in the city"
+          >
             <span className="unslant">
-              <span className="find-glass" /> FIND SOMEONE {!isTouch && <span className="keycap">F</span>}
+              <span className="find-glass" /> <span className="hud-find-label">FIND SOMEONE</span>{' '}
+              {!isTouch && <span className="keycap">F</span>}
             </span>
           </button>
         </div>
