@@ -1882,7 +1882,14 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   // Age. A wall is not one flat value: two long bands at wall scale, and a darker foot where dust
   // and water collect. Free, because it rides on the colour the merge already wrote.
   float mot = sin(vWPos.x * 0.19 + vWPos.z * 0.23) * sin(wy * 0.31 + 1.7);
-  diffuseColor.rgb *= 1.0 + mot * 0.10;
+  diffuseColor.rgb *= 1.0 + mot * 0.13;
+  // Surface at wall scale: each 3.2 m construction panel gets its own tone, with a thin joint line
+  // where panels meet, so a facade is not one poured sheet. Above the shopfront only.
+  vec2 upCell = floor(vMapUv);
+  float upPh = fract(sin(dot(upCell, vec2(12.9898, 78.233))) * 43758.5453);
+  diffuseColor.rgb *= 0.950 + upPh * 0.10;
+  float upJoint = (1.0 - step(0.020, fract(vMapUv.x))) * step(2.6, wy);
+  diffuseColor.rgb *= 1.0 - upJoint * 0.18;
   float foot = 1.0 - smoothstep(0.0, 2.4, wy);
   diffuseColor.rgb *= 1.0 - foot * 0.15;
   // A ground floor, not a wall with windows all the way down. Four bands, bottom to top: a plinth to
