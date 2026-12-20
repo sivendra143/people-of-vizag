@@ -916,7 +916,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
     vec3 wq = (modelMatrix * vec4(position, 1.0)).xyz;
     vec3 wn = normalize(mat3(modelMatrix) * normal);
     float du = abs(wn.x) >= abs(wn.z) ? wq.z : wq.x;
-    vMapUv = vec2(du, wq.y - 2.9) / 3.2;
+    vMapUv = vec2(du, wq.y - 2.9) / 12.8;
   }`)
           sh.fragmentShader = sh.fragmentShader
             .replace('#include <common>', '#include <common>\nvarying float vVar;\nvarying vec3 vWPos;')
@@ -925,18 +925,18 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
               `#include <color_fragment>
 {
   float wy = vWPos.y;
-  vec2 cell = floor(vMapUv);
-  vec2 f = fract(vMapUv);
+  vec2 cell = floor(vMapUv * 4.0);
+  vec2 f = fract(vMapUv * 4.0);
   // Age. A wall is not one flat value: two long bands at wall scale, and a darker foot where dust
   // and water collect. Free, because it rides on the colour the merge already wrote.
   float mot = sin(vWPos.x * 0.19 + vWPos.z * 0.23) * sin(wy * 0.31 + 1.7);
   diffuseColor.rgb *= 1.0 + mot * 0.13;
   // Surface at wall scale: each 3.2 m construction panel gets its own tone, with a thin joint line
   // where panels meet, so a facade is not one poured sheet. Above the shopfront only.
-  vec2 upCell = floor(vMapUv);
+  vec2 upCell = floor(vMapUv * 4.0);
   float upPh = fract(sin(dot(upCell, vec2(12.9898, 78.233))) * 43758.5453);
   diffuseColor.rgb *= 0.950 + upPh * 0.10;
-  float upJoint = (1.0 - step(0.020, fract(vMapUv.x))) * step(2.6, wy);
+  float upJoint = (1.0 - step(0.020, fract(vMapUv.x * 4.0))) * step(2.6, wy);
   diffuseColor.rgb *= 1.0 - upJoint * 0.18;
   float foot = 1.0 - smoothstep(0.0, 2.4, wy);
   diffuseColor.rgb *= 1.0 - foot * 0.15;

@@ -37,18 +37,20 @@ export function sandTex() {
  * with its own shadow, a glass gradient, a frame bead and a grain in the plaster.
  */
 export function windowTex(S = 1024) {
-  // 1024 rather than 512: one tile is one 3.2 m room, so 512 gave 160 px per metre and a facade three
-  // metres away was already at the top of its detail. At 1024 it is 320 px per metre. The tile is
-  // generated at runtime, so this costs no download and about 5 MB of texture memory, not shipped bytes.
+  // One tile is now 4 by 4 rooms (12.8 m), not one room. A single-cell tile could only ever draw the
+  // same window everywhere, and a facade where every cell holds an identical window reads as
+  // wallpaper, which is half of why a street reads as a game. Within the tile most cells are the
+  // standard window, and a few carry a variant: the shutter pulled down, a dark pane, a sky-lit pane.
+  // The grid is unchanged, so rows still run straight; only the content of a cell varies.
+  // 1024 over 12.8 m is 80 px per metre, and each 256 px cell is still more than a phone needs at
+  // walking distance. Generated at runtime, so this costs no download.
   const c = document.createElement('canvas')
   c.width = c.height = S
   const g = c.getContext('2d')!
-  const px = (v: number) => v * S
   g.fillStyle = '#FFFFFF'
   g.fillRect(0, 0, S, S)
   // plaster grain: a light tooth, so a wall at three metres is not one flat value. Count and rect size
-  // follow the tile size, so the grain stays the same physical size (about a centimetre) at either
-  // resolution instead of turning into visible speckle.
+  // follow the tile size, so the grain stays the same physical size at either resolution.
   const r = rng(4471)
   const grain = Math.round(26000 * (S / 512) * (S / 512))
   const dot = 1.6 * (S / 512)
@@ -56,56 +58,89 @@ export function windowTex(S = 1024) {
     g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.035)'
     g.fillRect(r() * S, r() * S, dot, dot)
   }
-  // Panel joint: one faint line on the tile edge, which is every 3.2 m of wall, so a long facade
-  // reads as built panels rather than one poured sheet. Wraps with the tile, so it lands on both edges.
-  g.fillStyle = 'rgba(0,0,0,0.07)'
-  g.fillRect(0, 0, Math.max(1, Math.round(S / 512)), S)
-  // floor band under the window
-  g.fillStyle = 'rgba(0,0,0,0.10)'
-  g.fillRect(0, px(0.922), S, px(0.078))
-  // the sill: a lit top edge and the shadow it throws down the wall
-  g.fillStyle = 'rgba(255,255,255,0.55)'
-  g.fillRect(px(0.234), px(0.676), px(0.532), px(0.012))
-  g.fillStyle = 'rgba(0,0,0,0.16)'
-  g.fillRect(px(0.234), px(0.688), px(0.532), px(0.018))
-  // chajja over the window, with its shadow beneath
-  g.fillStyle = 'rgba(0,0,0,0.25)'
-  g.fillRect(px(0.234), px(0.156), px(0.532), px(0.047))
-  g.fillStyle = 'rgba(0,0,0,0.10)'
-  g.fillRect(px(0.234), px(0.203), px(0.532), px(0.014))
-  // the window reveal, then the glass inset inside it
-  g.fillStyle = '#D8DEE4'
-  g.fillRect(px(0.266), px(0.203), px(0.468), px(0.485))
-  g.fillStyle = '#3B5568'
-  g.fillRect(px(0.278), px(0.215), px(0.444), px(0.461))
-  // sky in the glass, stronger at the top, so the pane reads as a surface and not a hole
-  const grd = g.createLinearGradient(0, px(0.215), 0, px(0.676))
-  grd.addColorStop(0, 'rgba(190,214,232,0.62)')
-  grd.addColorStop(0.45, 'rgba(150,180,205,0.28)')
-  grd.addColorStop(1, 'rgba(60,80,100,0.05)')
-  g.fillStyle = grd
-  g.fillRect(px(0.278), px(0.215), px(0.444), px(0.461))
-  // Recess: a shadow under the head of the reveal and down its sides, so the glass sits behind the
-  // wall rather than on it. This is the cue the eye reads as depth at ten metres.
-  g.fillStyle = 'rgba(0,0,0,0.34)'
-  g.fillRect(px(0.266), px(0.203), px(0.468), px(0.022))
-  g.fillStyle = 'rgba(0,0,0,0.16)'
-  g.fillRect(px(0.266), px(0.203), px(0.014), px(0.485))
-  g.fillRect(px(0.720), px(0.203), px(0.014), px(0.485))
-  // Sill: a light top face that catches the sky, and the shadow it throws down the wall.
-  g.fillStyle = 'rgba(255,255,255,0.62)'
-  g.fillRect(px(0.258), px(0.690), px(0.484), px(0.012))
-  g.fillStyle = 'rgba(0,0,0,0.22)'
-  g.fillRect(px(0.258), px(0.702), px(0.484), px(0.016))
-  // frame bead and centre mullion
-  g.fillStyle = 'rgba(0,0,0,0.35)'
-  g.fillRect(px(0.266), px(0.203), px(0.468), px(0.010))
-  g.fillRect(px(0.266), px(0.203), px(0.010), px(0.485))
-  g.fillRect(px(0.492), px(0.215), px(0.016), px(0.461))
+  const N = 4
+  const cs = S / N
+  const hash = (a: number, b: number) => Math.abs(Math.sin(a * 12.9898 + b * 78.233) * 43758.5453) % 1
+  for (let j = 0; j < N; j++) {
+    for (let i = 0; i < N; i++) {
+      const ox = i * cs
+      const oy = j * cs
+      const px = (v: number) => ox + v * cs
+      const py = (v: number) => oy + v * cs
+      const v = hash(i + 1, j + 1)
+      // Panel joint: one faint line on the cell edge, every 3.2 m of wall, so a long facade reads as
+      // built panels rather than one poured sheet. Wraps with the tile, so it lands on every edge.
+      g.fillStyle = 'rgba(0,0,0,0.07)'
+      g.fillRect(ox, oy, Math.max(1, Math.round(S / 512)), cs)
+      // floor band under the window
+      g.fillStyle = 'rgba(0,0,0,0.10)'
+      g.fillRect(ox, py(0.922), cs, cs * 0.078)
+      // the sill: a lit top edge and the shadow it throws down the wall
+      g.fillStyle = 'rgba(255,255,255,0.55)'
+      g.fillRect(px(0.234), py(0.676), cs * 0.532, cs * 0.012)
+      g.fillStyle = 'rgba(0,0,0,0.16)'
+      g.fillRect(px(0.234), py(0.688), cs * 0.532, cs * 0.018)
+      // chajja over the window, with its shadow beneath
+      g.fillStyle = 'rgba(0,0,0,0.25)'
+      g.fillRect(px(0.234), py(0.156), cs * 0.532, cs * 0.047)
+      g.fillStyle = 'rgba(0,0,0,0.10)'
+      g.fillRect(px(0.234), py(0.203), cs * 0.532, cs * 0.014)
+      // the window reveal
+      g.fillStyle = '#D8DEE4'
+      g.fillRect(px(0.266), py(0.203), cs * 0.468, cs * 0.485)
+      if (v < 0.10) {
+        // Shutter pulled down: slats about 9 cm apart, the same shutter the ground floor uses, so a
+        // closed bay reads as a closed bay and not as a hole.
+        g.fillStyle = '#4A5157'
+        g.fillRect(px(0.278), py(0.215), cs * 0.444, cs * 0.461)
+        g.fillStyle = 'rgba(0,0,0,0.30)'
+        const slat = cs * 0.09
+        for (let y = py(0.215); y < py(0.676); y += slat) g.fillRect(px(0.278), y, cs * 0.444, slat * 0.45)
+      } else {
+        const dark = v < 0.22
+        const lit = !dark && v < 0.32
+        g.fillStyle = dark ? '#1B2430' : '#3B5568'
+        g.fillRect(px(0.278), py(0.215), cs * 0.444, cs * 0.461)
+        // sky in the glass, stronger at the top, so the pane reads as a surface and not a hole
+        const grd = g.createLinearGradient(0, py(0.215), 0, py(0.676))
+        if (dark) {
+          grd.addColorStop(0, 'rgba(120,140,160,0.22)')
+          grd.addColorStop(1, 'rgba(20,30,40,0.05)')
+        } else if (lit) {
+          grd.addColorStop(0, 'rgba(214,232,244,0.80)')
+          grd.addColorStop(0.5, 'rgba(176,204,226,0.45)')
+          grd.addColorStop(1, 'rgba(90,116,140,0.10)')
+        } else {
+          grd.addColorStop(0, 'rgba(190,214,232,0.62)')
+          grd.addColorStop(0.45, 'rgba(150,180,205,0.28)')
+          grd.addColorStop(1, 'rgba(60,80,100,0.05)')
+        }
+        g.fillStyle = grd
+        g.fillRect(px(0.278), py(0.215), cs * 0.444, cs * 0.461)
+      }
+      // Recess: a shadow under the head of the reveal and down its sides, so the glass sits behind the
+      // wall rather than on it. This is the cue the eye reads as depth at ten metres.
+      g.fillStyle = 'rgba(0,0,0,0.34)'
+      g.fillRect(px(0.266), py(0.203), cs * 0.468, cs * 0.022)
+      g.fillStyle = 'rgba(0,0,0,0.16)'
+      g.fillRect(px(0.266), py(0.203), cs * 0.014, cs * 0.485)
+      g.fillRect(px(0.720), py(0.203), cs * 0.014, cs * 0.485)
+      // Sill: a light top face that catches the sky, and the shadow it throws down the wall.
+      g.fillStyle = 'rgba(255,255,255,0.62)'
+      g.fillRect(px(0.258), py(0.690), cs * 0.484, cs * 0.012)
+      g.fillStyle = 'rgba(0,0,0,0.22)'
+      g.fillRect(px(0.258), py(0.702), cs * 0.484, cs * 0.016)
+      // frame bead and centre mullion
+      g.fillStyle = 'rgba(0,0,0,0.35)'
+      g.fillRect(px(0.266), py(0.203), cs * 0.468, cs * 0.010)
+      g.fillRect(px(0.266), py(0.203), cs * 0.010, cs * 0.485)
+      g.fillRect(px(0.492), py(0.215), cs * 0.016, cs * 0.461)
+    }
+  }
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.wrapS = t.wrapT = THREE.RepeatWrapping
-  t.repeat.set(1 / 3.2, 1 / 3.2)
+  t.repeat.set(1 / 12.8, 1 / 12.8)
   // Facades are almost always seen at a grazing angle from the street, which is exactly where 4 mips
   // them into a flat colour a few metres out.
   t.anisotropy = 16
@@ -253,7 +288,7 @@ export function wallBox(w: number, h: number, d: number, radius?: number) {
   const pos = g.getAttribute('position')
   const nor = g.getAttribute('normal')
   const uv = new Float32Array(pos.count * 2)
-  const CELL = 3.2
+  const CELL = 12.8 // one windowTex tile is 4 by 4 rooms now
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i)
     const y = pos.getY(i)
