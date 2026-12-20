@@ -710,15 +710,10 @@ function TileShopfronts({ list }: { list: Front[] }) {
   if (!list.length) return null
   return (
     <>
-      <instancedMesh
-        ref={instancer(list, (o, p) => {
-          o.position.set(p.x + p.nx * 0.22, 1.7, p.z + p.nz * 0.22)
-          o.rotation.set(0, -p.a, 0)
-          o.scale.set(p.len, 3.4, 0.3)
-        })}
-        args={[frontGeo, frontShutter, list.length]}
-        frustumCulled={false}
-      />
+      {/* The solid 3.4 m shutter band used to stand here: a box 0.3 m deep, 7 cm off the wall, covering
+          the whole ground floor. It is what read as a ribbon stuck on the wall, and it hid the ground
+          floor the wall shader now draws (plinth, dado, step, open and shut shops). Removed; the awning
+          above it stays. */}
       <instancedMesh
         ref={instancer(list, (o, p) => {
           o.position.set(p.x + p.nx * 0.95, 3.45, p.z + p.nz * 0.95)
