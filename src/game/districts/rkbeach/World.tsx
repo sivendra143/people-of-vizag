@@ -1195,7 +1195,10 @@ function merged(geoms: THREE.BufferGeometry[]) {
   return out
 }
 
-/** Split a merged geometry into square cells by triangle centroid.
+/** Split a merged geometry into square cells by triangle centroid. 100 m, not 50: at 50 m the five
+ *  ground strips became two hundred meshes and tripled the draw calls at a long view (275 to 775 at
+ *  the probe camera) for no gain yet. At 100 m an int16 position is still a 3 mm step, well inside the
+ *  1 cm that separates the promenade layers.
  *
  *  A 2.2 km ribbon is one draw call and one buffer, which is cheap to draw and impossible to cull or
  *  to quantise: int16 positions over two kilometres are a 3.4 cm step, and the promenade layers are
@@ -1245,7 +1248,7 @@ function splitByCell(geo: THREE.BufferGeometry, cell: number): THREE.BufferGeome
 function ChunkedMesh({
   geometry,
   material,
-  cell = 50,
+  cell = 100,
   receiveShadow,
   castShadow,
   name,
