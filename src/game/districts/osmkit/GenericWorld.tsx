@@ -522,6 +522,15 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         const cols = new Float32Array(grp.count * 3)
         for (let i = 0; i < grp.count; i++) cols.set([c.r, c.g, c.b], i * 3)
         part.setAttribute('color', new THREE.BufferAttribute(cols, 3))
+        if (grp.materialIndex !== 0) {
+          // Window rhythm and variant, chosen per footprint from its own position, so they are stable
+          // across loads and two neighbours rarely share one.
+          const hsh = Math.abs(Math.sin(b.p[0][0] * 12.9898 + b.p[0][1] * 78.233)) % 1
+          const cell = [2.8, 3.2, 3.6][Math.floor(hsh * 3)]
+          const uvs = part.getAttribute('uv') as THREE.BufferAttribute
+          for (let k = 0; k < uvs.count; k++) uvs.setXY(k, uvs.getX(k) * (3.2 / cell), uvs.getY(k) * (3.2 / cell))
+          part.setAttribute('aVar', new THREE.BufferAttribute(new Float32Array(grp.count).fill(Math.floor(((hsh * 7) % 1) * 3)), 1))
+        }
         ;(grp.materialIndex === 0 ? roofG : sideG).push(part)
       }
     }
@@ -765,6 +774,16 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         }
         out.setAttribute(name, new THREE.BufferAttribute(buf, size))
       }
+      // Per-building variant index: the wall shader uses it for the painted band. Absent on roofs and
+      // on the other joined sets, so it defaults to zero there.
+      const av = new Float32Array(n)
+      let oa = 0
+      for (const x of arr) {
+        const a = x.getAttribute('aVar')
+        if (a) av.set(a.array as Float32Array, oa)
+        oa += x.getAttribute('position').count
+      }
+      out.setAttribute('aVar', new THREE.BufferAttribute(av, 1))
       return out
     }
     const shape = (k: string[], y: number) => merged(area(k).map((a) => rot(new THREE.ShapeGeometry(poly(a.p)), y)))
@@ -857,7 +876,40 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       tankMat: new THREE.MeshStandardMaterial({ color: '#2B2B33', roughness: 0.7 }),
       paras: merged(paraG),
       paraMat: new THREE.MeshStandardMaterial({ color: '#8A887F', roughness: 0.95 }),
-      wall: wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), vertexColors: true, roughness: 0.85 })),
+      wall: (() => {
+        const m = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), vertexColors: true, roughness: 0.85 }))
+        // Same variation as the city layer: plinth course, a darker foot, long tonal mottling and a
+        // painted band on one building in three. Rides on the merged geometry, so no extra draw call.
+        const prev = m.onBeforeCompile as (sh: never, r: unknown) => void
+        m.onBeforeCompile = (sh, r) => {
+          prev(sh as never, r)
+          sh.vertexShader = sh.vertexShader
+            .replace('#include <common>', '#include <common>\nattribute float aVar;\nvarying float vVar;\nvarying vec3 vWPos;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvVar = aVar;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;')
+          sh.fragmentShader = sh.fragmentShader
+            .replace('#include <common>', '#include <common>\nvarying float vVar;\nvarying vec3 vWPos;')
+            .replace(
+              '#include <color_fragment>',
+              `#include <color_fragment>
+{
+  float wy = vWPos.y;
+  float mot = sin(vWPos.x * 0.19 + vWPos.z * 0.23) * sin(wy * 0.31 + 1.7);
+  diffuseColor.rgb *= 1.0 + mot * 0.055;
+  float foot = 1.0 - smoothstep(0.0, 2.4, wy);
+  diffuseColor.rgb *= 1.0 - foot * 0.15;
+  float plinth = 1.0 - smoothstep(0.86, 0.92, wy);
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.84, plinth);
+  float cap = smoothstep(0.88, 0.92, wy) * (1.0 - smoothstep(0.92, 0.98, wy));
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.14, cap);
+  float bandOn = step(1.5, vVar) * step(3.0, wy) * (1.0 - step(3.45, wy));
+  vec3 bandCol = vVar > 2.5 ? vec3(0.20, 0.30, 0.44) : vec3(0.55, 0.20, 0.16);
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.35 + bandCol * 0.55, bandOn * 0.85);
+}`,
+            )
+        }
+        m.customProgramCacheKey = () => 'osm-wall-variation'
+        return m
+      })(),
       roof: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }),
     }
   }, [data, zone])
