@@ -1867,21 +1867,32 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
         `#include <color_fragment>
 {
   float wy = vWPos.y;
+  vec2 cell = floor(vMapUv);
+  vec2 f = fract(vMapUv);
   // Age. A wall is not one flat value: two long bands at wall scale, and a darker foot where dust
   // and water collect. Free, because it rides on the colour the merge already wrote.
   float mot = sin(vWPos.x * 0.19 + vWPos.z * 0.23) * sin(wy * 0.31 + 1.7);
   diffuseColor.rgb *= 1.0 + mot * 0.10;
   float foot = 1.0 - smoothstep(0.0, 2.4, wy);
   diffuseColor.rgb *= 1.0 - foot * 0.15;
-  // Plinth course: the first 0.9 m darker, with a lit cap on top of it.
-  float plinth = 1.0 - smoothstep(1.16, 1.22, wy);
-  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.84, plinth);
-  float cap = smoothstep(1.18, 1.22, wy) * (1.0 - smoothstep(1.22, 1.28, wy));
-  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.14, cap);
-  // Painted band at first-floor height on one building in three, in one of two colours.
-  float bandOn = step(1.5, vVar) * step(3.0, wy) * (1.0 - step(3.45, wy));
-  vec3 bandCol = vVar > 2.5 ? vec3(0.20, 0.30, 0.44) : vec3(0.55, 0.20, 0.16);
-  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.35 + bandCol * 0.55, bandOn * 0.85);
+  // A ground floor, not a wall with windows all the way down. Four bands, bottom to top: a plinth to
+  // 1.2 m with a hard tone break, a painted dado on the piers between the openings, closed shutters in
+  // the openings themselves, and a blank nameboard band above them where the business layer will put
+  // shop names. Colours are fixed, not the wall colour darkened, because a shaded wall eats the latter.
+  float plinth = 1.0 - step(1.2, wy);
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.70, plinth);
+  float dado = step(1.2, wy) * (1.0 - step(1.9, wy));
+  vec3 dadoCol = vVar > 1.5 ? vec3(0.21, 0.28, 0.26) : vec3(0.44, 0.24, 0.14);
+  diffuseColor.rgb = mix(diffuseColor.rgb, dadoCol, dado * 0.85);
+  float shutX = step(0.22, f.x) * (1.0 - step(0.78, f.x));
+  float shutY = step(0.10, wy) * (1.0 - step(2.62, wy));
+  float shut = shutX * shutY;
+  vec3 shutCol = mix(vec3(0.15, 0.16, 0.17), vec3(0.19, 0.20, 0.21), step(0.5, vVar));
+  diffuseColor.rgb = mix(diffuseColor.rgb, shutCol, shut * 0.92);
+  // Nameboard band: blank, contrasting, at the height a shop sign hangs.
+  float nb = step(2.9, wy) * (1.0 - step(3.5, wy));
+  vec3 nbCol = vVar > 1.5 ? vec3(0.14, 0.16, 0.22) : vec3(0.40, 0.11, 0.10);
+  diffuseColor.rgb = mix(diffuseColor.rgb, nbCol, nb * 0.9);
 }`,
       )
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
