@@ -768,6 +768,1635 @@
    "GVMC - ECO BAZAR": "The only spot it can be seen from faces the FISH building, 2.3 m from it.",
    "PICK A BOOK VIZAG": "Standing far enough back to see it puts you in front of a different building, 28.0 m from it.",
    "BAY FASHION": "Standing far enough back to see it puts you in front of the KIRANA building, 18.6 m from it."
+  },
+  "jagadamba": {
+   "Chitralaya Complex": "there is no room to stand clear of a wall at that place",
+   "V MAX": "the stand point for that place is not clear ground",
+   "AAA Cinemas (Inorbit Mall)": "no position to aim at",
+   "Additional Family Court, Visakhapatnam": "no position to aim at",
+   "adidas Store - Inorbit Mall": "no position to aim at",
+   "Aditya Degree College": "no position to aim at",
+   "Alpha Hotel": "no position to aim at",
+   "Alpha Hotel (restaurant)": "no position to aim at",
+   "APEPDCL Visakhapatnam Circle Office": "no position to aim at",
+   "APSRTC city route 28A/28K: RK Beach to Pendurthi / Kothavalasa": "no position to aim at",
+   "APSRTC city route 28J: RK Beach to Sujatha Nagar": "no position to aim at",
+   "Aroma Bakery": "no position to aim at",
+   "Athihoya International Shopping Mall": "no position to aim at",
+   "Athihoya Shopping Mall": "no position to aim at",
+   "away": "no position to aim at",
+   "away (away.center)": "no position to aim at",
+   "Bakers Den": "no position to aim at",
+   "Bata": "no position to aim at",
+   "Bata Shoe Store - Jagadamba Junction": "no position to aim at",
+   "Ceramic Pro Visakhapatnam (SSV Automoto)": "no position to aim at",
+   "Chandana Brothers": "no position to aim at",
+   "Chandana Brothers Shopping Mall (Jagadamba)": "no position to aim at",
+   "Chandu Sweets": "no position to aim at",
+   "Chief Judicial Magistrate Court, Visakhapatnam": "no position to aim at",
+   "Chitralaya Mall": "no position to aim at",
+   "Chitralaya Mall (parent of INOX Chitralaya)": "no position to aim at",
+   "Chitralayaa Mall": "no position to aim at",
+   "CMR Shopping Mall": "no position to aim at",
+   "CMR Shopping Mall Judge Court": "no position to aim at",
+   "Dabagardens S.O": "no position to aim at",
+   "Daspalla Banquet Halls (Hotel Daspalla)": "no position to aim at",
+   "DASU Institute": "no position to aim at",
+   "Dolls n Chic": "no position to aim at",
+   "Dolphin Hotel (Dolphin International)": "no position to aim at",
+   "Dolphin Hotel banquet halls": "no position to aim at",
+   "Dr Elite Diagnostics, Maharani Peta": "no position to aim at",
+   "Grand Central Hotel Banquet Hall": "no position to aim at",
+   "GVMC Multi-Level Car Parking (MLCP), Jagadamba Centre, Aparoopa Arcade": "no position to aim at",
+   "GVMC Primary School, Market Ward (Old)": "no position to aim at",
+   "GVMC Primary School, Prakashraopeta": "no position to aim at",
+   "GVMC Primary School, Ramachandra Patasala": "no position to aim at",
+   "GVMC Primary School, Sree Rama": "no position to aim at",
+   "GVMC Primary School, Town Hall": "no position to aim at",
+   "GVMC Primary School, Waltair - I": "no position to aim at",
+   "GVMC Primary School, Waltair - II": "no position to aim at",
+   "GVMC R.B.M. Upper Primary School": "no position to aim at",
+   "GVMC South Zonal Office": "no position to aim at",
+   "GVMC Zonal Office, Zone 4 (Suryabagh)": "no position to aim at",
+   "Helapuri Restaurant": "no position to aim at",
+   "Hotel Daspalla": "no position to aim at",
+   "Hotel Daspalla Visakhapatnam": "no position to aim at",
+   "Hotel Grand Bay": "no position to aim at",
+   "I Additional Chief Judicial Magistrate Court, Visakhapatnam": "no position to aim at",
+   "I Additional Civil Judge (Junior Division) Court-cum-I Additional Judi": "no position to aim at",
+   "I Additional Civil Judge (Senior Division) Court, Visakhapatnam": "no position to aim at",
+   "I Additional District and Sessions Court, Visakhapatnam": "no position to aim at",
+   "II Additional Chief Judicial Magistrate Court, Visakhapatnam": "no position to aim at",
+   "II Additional Civil Judge (Junior Division) Court-cum-II Additional Ju": "no position to aim at",
+   "II Additional Civil Judge (Senior Division) Court, Visakhapatnam": "no position to aim at",
+   "II Additional District and Sessions Court, Visakhapatnam": "no position to aim at",
+   "II Additional Family Court Judge-cum-Additional District and Sessions": "no position to aim at",
+   "III Additional Civil Judge (Junior Division) Court-cum-III Additional": "no position to aim at",
+   "III Additional District and Sessions Judge-cum-Special Judge for SPE &": "no position to aim at",
+   "III Additional Family Court Judge-cum-Additional District and Sessions": "no position to aim at",
+   "Inorbit Mall Visakhapatnam": "no position to aim at",
+   "INOX (Chitrayala Mall)": "no position to aim at",
+   "INOX Leisure": "no position to aim at",
+   "INOX: Vizag Chitralaya Mall": "no position to aim at",
+   "INOX: Vizag Chitralayaa Mall": "no position to aim at",
+   "IV Additional District and Sessions Court, Visakhapatnam": "no position to aim at",
+   "Jagadamba (theatre)": "no position to aim at",
+   "Jagadamba Centre (Jagadamba Junction)": "no position to aim at",
+   "Jagadamba Complex": "no position to aim at",
+   "Judge Court": "no position to aim at",
+   "Jupiter Honda": "no position to aim at",
+   "Juvenile Justice Board, Visakhapatnam": "no position to aim at",
+   "Kan Sons (HPCL)": "no position to aim at",
+   "KFC (Chitrayala Mall)": "no position to aim at",
+   "KFC Inorbit Mall food court": "no position to aim at",
+   "KLM Fashion Mall": "no position to aim at",
+   "Lawrence & Mayo Jagadamba Centre": "no position to aim at",
+   "LG Hospitals": "no position to aim at",
+   "Louis Philippe - Daba Gardens": "no position to aim at",
+   "Lucid Medical Diagnostics, Maharanipeta": "no position to aim at",
+   "M.G.M. High School": "no position to aim at",
+   "Maharanipeta S.O": "no position to aim at",
+   "Metro Shoes - Inorbit Mall": "no position to aim at",
+   "Metropolis Healthcare, Maharanipeta (opp. KGH Clock Tower)": "no position to aim at",
+   "Millennium Plus Comco Mullaga (HPCL)": "no position to aim at",
+   "Mochi Shoes - Inorbit Mall": "no position to aim at",
+   "Mrs. A.V.N. College Central Library": "no position to aim at",
+   "Mrs. A.V.N. Polytechnic College": "no position to aim at",
+   "Mukta A2 Cinemas (Vizag Central)": "no position to aim at",
+   "MUNCIPAL TOWN GIRLS HIGH SCHOOL": "no position to aim at",
+   "My Shop": "no position to aim at",
+   "New U": "no position to aim at",
+   "OD Hub Vizag": "no position to aim at",
+   "Office of the Commissioner of Police, Visakhapatnam City (Suryabagh)": "no position to aim at",
+   "PEN School": "no position to aim at",
+   "Poorna Market (Purna Market, Sardar Vallabhbhai Patel Market)": "no position to aim at",
+   "Poorna Market (Sardar Vallabhbhai Patel Market)": "no position to aim at",
+   "Poornamarket M.O.": "no position to aim at",
+   "Prem Agencies (IOCL)": "no position to aim at",
+   "Principal Civil Judge (Junior Division) Court-cum-Judicial Magistrate": "no position to aim at",
+   "Principal Civil Judge (Senior Division) Court, Visakhapatnam": "no position to aim at",
+   "Principal District and Sessions Court, Visakhapatnam": "no position to aim at",
+   "PUMA Store - FPS Inorbit Vizag": "no position to aim at",
+   "Raymond": "no position to aim at",
+   "Reliance Centro (Jagadamba)": "no position to aim at",
+   "Reliance Trends": "no position to aim at",
+   "Rent Controller-cum-IV Additional Civil Judge (Junior Division) Court": "no position to aim at",
+   "RO Visakhapatnam": "no position to aim at",
+   "Royal Hyderabadi Restaurant": "no position to aim at",
+   "Samudra Hospitals": "no position to aim at",
+   "Sangeetha Gadgets - Vizag (Dabagardens)": "no position to aim at",
+   "Shri Visakha Jain Dadawadi": "no position to aim at",
+   "SNM Bakery": "no position to aim at",
+   "South India Shopping Mall": "no position to aim at",
+   "South India Shopping Mall Suryabagh": "no position to aim at",
+   "Special Court under the POCSO Act, Visakhapatnam": "no position to aim at",
+   "Special Sessions Judge for SCs and STs (POA) Act-cum-XI Additional Dis": "no position to aim at",
+   "Spicy Paradise Restaurant": "no position to aim at",
+   "SR Shopping Mall": "no position to aim at",
+   "SR Shopping Mall Jagadamba": "no position to aim at",
+   "Sree Leela Mahal": "no position to aim at",
+   "Sri Jagannadha Swamy Temple (Town Kotha Road)": "no position to aim at",
+   "Sri Melody": "no position to aim at",
+   "Sri Melody HDR Dolby Atmos": "no position to aim at",
+   "Sri Melody Theater": "no position to aim at",
+   "Sri Venkateswara Fuel Filling Station (HPCL)": "no position to aim at",
+   "Sri Venkateswara Theatres": "no position to aim at",
+   "Sri Venkateswara Theatres Dolby 7.1": "no position to aim at",
+   "St. Anthony Church": "no position to aim at",
+   "The Raymond Shop - Inorbit Mall": "no position to aim at",
+   "Third Wave Coffee - Inorbit Mall Vizag": "no position to aim at",
+   "TP Hub Vizag": "no position to aim at",
+   "Trendy Teens": "no position to aim at",
+   "V Additional Civil Judge (Junior Division) Court-cum-V Additional Judi": "no position to aim at",
+   "V Additional District and Sessions Judge-cum-Judge, Family Court, Visa": "no position to aim at",
+   "V Max Cinemas": "no position to aim at",
+   "Van Heusen - Daba Gardens": "no position to aim at",
+   "VI Additional Civil Judge (Junior Division) Court-cum-VI Additional Ju": "no position to aim at",
+   "VI Additional Civil Judge (Senior Division) Court, Visakhapatnam": "no position to aim at",
+   "VI Additional District and Sessions Judge-cum-Judge, Mahila Court, Vis": "no position to aim at",
+   "VII Additional Civil Judge (Senior Division) Court, Visakhapatnam": "no position to aim at",
+   "VII Additional District and Sessions Judge-cum-Special Court for trial": "no position to aim at",
+   "VIII Additional Civil Judge (Junior Division) Court-cum-VIII Additiona": "no position to aim at",
+   "Vijaya Diagnostic Centre, Jagadamba": "no position to aim at",
+   "Vijaya Diagnostic Centre, Jagadamba Centre": "no position to aim at",
+   "Vijaya Luke College Of Nursing": "no position to aim at",
+   "Visakha Government Degree College for Women (Autonomous), Suryabagh": "no position to aim at",
+   "Visakha Govt. Degree College for Women": "no position to aim at",
+   "Visakha Police Stadium": "no position to aim at",
+   "Visakha Tourism": "no position to aim at",
+   "Visakhapatnam DO - I": "no position to aim at",
+   "Visakhapatnam Fire Station (Surya Bagh)": "no position to aim at",
+   "Vishwanadh Sports Club swimming pool (Aqua World)": "no position to aim at",
+   "Vision Aid Charitable Services Society": "no position to aim at",
+   "Vision-Aid Charitable Services Society (registered head office)": "no position to aim at",
+   "W for Woman - Daba Gardens": "no position to aim at",
+   "W for Woman - Kailasapuram (Inorbit Mall)": "no position to aim at",
+   "Wow! Momo - Inorbit Mall": "no position to aim at",
+   "XII Additional District and Sessions Court, Visakhapatnam": "no position to aim at",
+   "Yarada B.O": "no position to aim at",
+   "Zeeshan Restaurant": "no position to aim at",
+   "Zeeshan Restaurant - Apna Hyderabadi Food": "no position to aim at",
+   "Wow! Momo - Chitralaya Mall": "no position to aim at",
+   "Kapils Salon - Inorbit Mall": "no position to aim at",
+   "Jan Aushadhi Kendra - Visakhapatnam Railway Station": "no position to aim at",
+   "Jan Aushadhi Kendra - Maharanipeta": "no position to aim at",
+   "More Supermarket - Nowroji Road (Maharanipeta)": "no position to aim at",
+   "More Supermarket - Railway New Colony": "no position to aim at",
+   "Dharani, Hotel Daspalla": "no position to aim at",
+   "Vaisakhi, Hotel Daspalla": "no position to aim at",
+   "Dakshin, Hotel Daspalla": "no position to aim at",
+   "Dimple, Hotel Daspalla": "no position to aim at",
+   "Horizon, Dolphin Hotel": "no position to aim at",
+   "Cascades, Dolphin Hotel": "no position to aim at",
+   "Srirama Vinayagar Avenue, Allipuram": "no position to aim at",
+   "BAS Plaza by Vinayagar, Allipuram": "no position to aim at",
+   "MK Royale, Maharani Peta": "no position to aim at",
+   "Care Hospital - Maharanipet": "no position to aim at",
+   "Govt. ENT Hospital": "no position to aim at",
+   "KGH Hospital": "no position to aim at",
+   "NephroPlus Dialysis Clinic, King George Hospital": "no position to aim at",
+   "Ramya Hospital": "no position to aim at",
+   "RCD Hospital": "no position to aim at",
+   "Rhea Hospital": "no position to aim at",
+   "Siddharth Hospital": "no position to aim at",
+   "Vijetha Hospital": "no position to aim at",
+   "Visakha Hospital": "no position to aim at",
+   "Sree Sivani Multispeciality Hospital - Maharanipeta": "no position to aim at",
+   "Vijetha Hospital - KGH Down": "no position to aim at",
+   "Bank of India, Zonal Office": "no position to aim at",
+   "Canara Bank (ex-Syndicate), Visakhapatnam Main": "no position to aim at",
+   "Canara Bank Dredge House (Port Area)": "no position to aim at",
+   "Canara Bank Maharanipeta": "no position to aim at",
+   "Canara Bank Main Daba Garden": "no position to aim at",
+   "Canara Bank, Circle Office": "no position to aim at",
+   "Direct Agents Branch": "no position to aim at",
+   "Karur Vysya Bank, Visakhapatnam Main": "no position to aim at",
+   "LIC Branch Office 69S Shipyard (CBO)": "no position to aim at",
+   "Rotary Blood Bank (Vishaka Port City Rotary Charitable Trust)": "no position to aim at",
+   "SBI Life Insurance Co. Ltd. (Sirapurapu Jyothi)": "no position to aim at",
+   "Tamilnad Mercantile Bank, Visakhapatnam": "no position to aim at",
+   "United India Insurance, Regional Office": "no position to aim at",
+   "F45 Training Pandurangapuram": "no position to aim at",
+   "More Supermarket Beach Road": "no position to aim at",
+   "Paradise": "no position to aim at",
+   "SBI Kirlampudi Layout Branch": "no position to aim at",
+   "SBI Kohinoor Branch": "no position to aim at",
+   "The Eatery, Four Points": "no position to aim at",
+   "WelcomCafe Oceanic, Welcomhotel": "no position to aim at",
+   "Bamboo Bay, The Park": "no position to aim at",
+   "Aura Spa, THE Park": "no position to aim at",
+   "F45 Training, Pandurangapuram": "no position to aim at",
+   "State Bank of India Kirlampudi Layout Branch": "no position to aim at",
+   "Calm Spa, Novotel Varun Beach": "no position to aim at",
+   "Harbour Vue Bar, Novotel": "no position to aim at",
+   "In Balance Gym, Novotel": "no position to aim at",
+   "Red Bowl, Novotel": "no position to aim at",
+   "Sugarr, Novotel": "no position to aim at",
+   "The Square, Novotel": "no position to aim at",
+   "Zaffran, Novotel": "no position to aim at",
+   "PERCOLATOR Coffee House": "no position to aim at",
+   "PUNJABI GRILL": "no position to aim at",
+   "A N Beach Hospital - Multi Speciality Hospital": "no position to aim at",
+   "temptoys": "no position to aim at",
+   "AP Tourism Information Center": "no position to aim at",
+   "Amul": "no position to aim at",
+   "Baba Cha": "no position to aim at",
+   "Beach View Holiday Home": "no position to aim at",
+   "Cafe Coffee Day": "no position to aim at",
+   "Ibaco": "no position to aim at",
+   "Kali Temple": "no position to aim at",
+   "Kandhari": "no position to aim at",
+   "Madras Filter Coffee": "no position to aim at",
+   "Ramyun": "no position to aim at",
+   "Shubham Cafe": "no position to aim at",
+   "Stark Cafe": "no position to aim at",
+   "Apollo Pharmacy Poorna Market": "shares its stand point with Apollo Pharmacy Maharani Peta; it needs a point of its own before it can be walked to",
+   "Apollo Pharmacy - Collector Office Jn (KGH)": "shares its stand point with Apollo Pharmacy Maharani Peta; it needs a point of its own before it can be walked to",
+   "Apollo Pharmacy - Railway New Colony": "shares its stand point with Apollo Pharmacy Maharani Peta; it needs a point of its own before it can be walked to",
+   "Lucky Shopping Mall (Jagadamba / KGH Down Road)": "shares its stand point with Lucky Shopping Mall; it needs a point of its own before it can be walked to",
+   "Axis Bank KGH Road": "shares its stand point with Axis Bank Daba Gardens; it needs a point of its own before it can be walked to",
+   "Bank of Baroda Mid Corporate Branch": "shares its stand point with Bank of Baroda Maharanipeta; it needs a point of its own before it can be walked to",
+   "Bank of Baroda Visakhapatnam Main Branch": "shares its stand point with Bank of Baroda Maharanipeta; it needs a point of its own before it can be walked to",
+   "HDFC Bank Jagadamba Centre": "shares its stand point with HDFC Bank Daba Gardens; it needs a point of its own before it can be walked to",
+   "HDFC Bank Poorna Market": "shares its stand point with HDFC Bank Daba Gardens; it needs a point of its own before it can be walked to",
+   "ICICI Bank Daba Gardens": "shares its stand point with ICICI Bank Alluri Sitaramaraju Road (Daba Gardens area); it needs a point of its own before it can be walked to",
+   "ICICI Bank Purna Market": "shares its stand point with ICICI Bank Alluri Sitaramaraju Road (Daba Gardens area); it needs a point of its own before it can be walked to",
+   "State Bank of India Beach Road Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India Dabagardens Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India Doctors Colony Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India Jagadamba Junction Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India Maharanipeta Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India Naval Dock Yard Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India One Town Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India Poorna Market Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India SME Suryabagh Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India Suryabagh Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India Venkateswaramitta Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India Visakhapatnam Main Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "State Bank of India Visakhapatnam Port Branch": "shares its stand point with State Bank of India Allipuram Branch; it needs a point of its own before it can be walked to",
+   "CMR Shopping Mall, Judge Court": "no position to aim at: the place has no coordinates in this district",
+   "The Grand Central Hotel banquet hall": "no position to aim at: the place has no coordinates in this district",
+   "Axis Bank KGH Road Branch": "no position to aim at: the place has no coordinates in this district",
+   "Canara Bank Maharanipeta Branch": "no position to aim at: the place has no coordinates in this district",
+   "Canara Bank Main Daba Garden Branch": "no position to aim at: the place has no coordinates in this district"
+  }
+ },
+ "jagadamba": {
+  "andhramedicalcollegecentrallibrary": {
+   "x": -1443.6,
+   "z": 502.1,
+   "px": -1452.6,
+   "pz": 502.1,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "apollopharmacymaharanipeta": {
+   "x": -424.9,
+   "z": 97.9,
+   "px": -433.9,
+   "pz": 97.9,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "indushospitals": {
+   "x": -1771.3,
+   "z": 505.3,
+   "px": -1780.3,
+   "pz": 505.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "inoxvarunbeach": {
+   "x": -812.1,
+   "z": 304.8,
+   "px": -821.1,
+   "pz": 304.8,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "jagadambacinemas": {
+   "x": 115.5,
+   "z": -106.2,
+   "px": 113.2,
+   "pz": -114.9,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "jagadambacinemasmultiplex": {
+   "x": 115.5,
+   "z": -106.2,
+   "px": 113.2,
+   "pz": -114.9,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "kfc": {
+   "x": -630.5,
+   "z": 245.8,
+   "px": -639.5,
+   "pz": 245.8,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "medplus": {
+   "x": 898.4,
+   "z": -1069.7,
+   "px": 889.4,
+   "pz": -1069.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "medplusallipuram": {
+   "x": 898.4,
+   "z": -1069.7,
+   "px": 889.4,
+   "pz": -1069.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "medplusavncollegerd": {
+   "x": 898.4,
+   "z": -1069.7,
+   "px": 889.4,
+   "pz": -1069.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "medplusmaharanipeta": {
+   "x": 898.4,
+   "z": -1069.7,
+   "px": 889.4,
+   "pz": -1069.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "melodytheatre": {
+   "x": -73.2,
+   "z": -30.7,
+   "px": -73.2,
+   "pz": -30.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 18,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "novotelvisakhapatnamvarunbeach": {
+   "x": -787.4,
+   "z": 305.5,
+   "px": -796.4,
+   "pz": 305.5,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "novotelvisakhapatnamvarunbeachvconventioncentre": {
+   "x": -787.4,
+   "z": 305.5,
+   "px": -796.4,
+   "pz": 305.5,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "sarada": {
+   "x": -604.1,
+   "z": -980,
+   "px": -612.6,
+   "pz": -980,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "srivenkateswara": {
+   "x": 1686,
+   "z": -2599.3,
+   "px": 1677,
+   "pz": -2599.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "stanthonyschurchmaharanipeta": {
+   "x": -1739.7,
+   "z": 514.2,
+   "px": -1748.7,
+   "pz": 514.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "visakhapatnamcentral": {
+   "x": -1812.5,
+   "z": 497.7,
+   "px": -1821.5,
+   "pz": 497.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "visakhapatnamcentralvizagcentral": {
+   "x": -1812.5,
+   "z": 497.7,
+   "px": -1821.5,
+   "pz": 497.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "andhrahospitalsmotherandchildmaharanipeta": {
+   "x": -1568.2,
+   "z": 565.4,
+   "px": -1577.2,
+   "pz": 565.4,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "viswamsuperspecialityhospitalsgokhaleroad": {
+   "x": -997.8,
+   "z": 129.7,
+   "px": -1006.8,
+   "pz": 129.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "simhadrihospitalsmaharanipeta": {
+   "x": -1368.3,
+   "z": 586.2,
+   "px": -1377.3,
+   "pz": 586.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "cafecoffeedaychitralayamall": {
+   "x": -414.1,
+   "z": 77.2,
+   "px": -423.1,
+   "pz": 77.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "kinggeorgehospital": {
+   "x": -1840.9,
+   "z": 526.4,
+   "px": -1849.9,
+   "pz": 526.4,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "mycurehospital": {
+   "x": -922.6,
+   "z": 165,
+   "px": -931.6,
+   "pz": 165,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "stjosephshospital": {
+   "x": -1202.4,
+   "z": 240.1,
+   "px": -1211.4,
+   "pz": 240.1,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "axisbankdabagardens": {
+   "x": -253.8,
+   "z": -319.1,
+   "px": -262.8,
+   "pz": -319.1,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "bankofbarodamaharanipeta": {
+   "x": 1591,
+   "z": -3314.4,
+   "px": 1582,
+   "pz": -3314.4,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "hdfcbankdabagardens": {
+   "x": 1303.3,
+   "z": -933,
+   "px": 1294.3,
+   "pz": -933,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "icicibankallurisitaramarajuroaddabagardensarea": {
+   "x": -365.2,
+   "z": -411.3,
+   "px": -374.2,
+   "pz": -411.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "indianbankvisakhapatnambranch": {
+   "x": -1042.4,
+   "z": 308,
+   "px": -1051.4,
+   "pz": 308,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "indianredcrosssocietybloodbankvisakhapatnam": {
+   "x": -1507.9,
+   "z": 363.5,
+   "px": -1516.9,
+   "pz": 363.5,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "kinggeorgehospitalkghbloodbank": {
+   "x": -1840.9,
+   "z": 526.4,
+   "px": -1849.9,
+   "pz": 526.4,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "statebankofindiaallipurambranch": {
+   "x": 3758.9,
+   "z": -5838.1,
+   "px": 3749.9,
+   "pz": -5838.1,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "avtowers": {
+   "x": 185.4,
+   "z": -998.3,
+   "px": 187,
+   "pz": -992,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "allurisitaramarajuvignanakendram": {
+   "x": 334.5,
+   "z": -741.1,
+   "px": 335,
+   "pz": -741.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "amardeepshoppingcomplex": {
+   "x": -106,
+   "z": 350,
+   "px": -102.5,
+   "pz": 350,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "amcosafunctionalhall": {
+   "x": 1081.5,
+   "z": -82.2,
+   "px": 1081.5,
+   "pz": -82.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 2.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "amusementparkarea": {
+   "x": 564.5,
+   "z": -1177.8,
+   "px": 555.5,
+   "pz": -1177.8,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "anjaniclassic": {
+   "x": 172.2,
+   "z": -1084,
+   "px": 168.2,
+   "pz": -1084,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "arakucoffee": {
+   "x": 608.2,
+   "z": -1130.7,
+   "px": 614.5,
+   "pz": -1129.1,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "azeezmanzil": {
+   "x": -219.6,
+   "z": 474.9,
+   "px": -216.1,
+   "pz": 468.9,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "bamboogarden": {
+   "x": 428.2,
+   "z": -1238.1,
+   "px": 419.2,
+   "pz": -1238.1,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "bhagyalakshmiplaza": {
+   "x": -165.2,
+   "z": 400.7,
+   "px": -163.3,
+   "pz": 408,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "calvarybaptistchurch": {
+   "x": -285.4,
+   "z": -1000.9,
+   "px": -286.3,
+   "pz": -1000.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "chennaishoppingmall": {
+   "x": 119.8,
+   "z": -718.6,
+   "px": 119.8,
+   "pz": -718.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 17,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "csilondonmissionmemorialchurch": {
+   "x": -566.8,
+   "z": 1153.9,
+   "px": -564.3,
+   "pz": 1149.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "districtcollectoroffice": {
+   "x": 792.8,
+   "z": 176.7,
+   "px": 792.8,
+   "pz": 176.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 2,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "doctorysrajasekharareddycentralpark": {
+   "x": 503.5,
+   "z": -1211.6,
+   "px": 494.5,
+   "pz": -1211.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "eswarenclave": {
+   "x": 688.5,
+   "z": -538.4,
+   "px": 689,
+   "pz": -538.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "gokulpark": {
+   "x": 1140.6,
+   "z": 528.2,
+   "px": 1131.6,
+   "pz": 528.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "governmentdegreewomenscollege": {
+   "x": 321.2,
+   "z": -995,
+   "px": 312.2,
+   "pz": -995,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "governmentschemebuilding": {
+   "x": 619.2,
+   "z": -130.4,
+   "px": 614.9,
+   "pz": -134.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "greenparkhotel": {
+   "x": 535.8,
+   "z": -491.3,
+   "px": 535.8,
+   "pz": -491.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 2,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "hotelgrandinn": {
+   "x": 197.7,
+   "z": -1103.6,
+   "px": 198.1,
+   "pz": -1103.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "jkhomes": {
+   "x": 777.5,
+   "z": -434.8,
+   "px": 777.5,
+   "pz": -434.8,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 8,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "jagadambaramadevisharadamultiplex": {
+   "x": 95.8,
+   "z": -140,
+   "px": 95.8,
+   "pz": -140,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 15.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "jyothienclave": {
+   "x": -779.2,
+   "z": -923.6,
+   "px": -782.2,
+   "pz": -923.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "karthiikafunctionhall": {
+   "x": -394.9,
+   "z": 836.1,
+   "px": -394.9,
+   "pz": 831.1,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "kingscourt": {
+   "x": 801,
+   "z": -440.4,
+   "px": 801,
+   "pz": -440.4,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "kristhujayanthienglishmediumschool": {
+   "x": 588,
+   "z": -151.9,
+   "px": 588,
+   "pz": -151.9,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 2,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "lionsclub": {
+   "x": 1081.1,
+   "z": -892.5,
+   "px": 1081.1,
+   "pz": -892.5,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 15,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "lodgeviswabhavan": {
+   "x": 743.1,
+   "z": -498,
+   "px": 743.1,
+   "pz": -498,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 4.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "lucky": {
+   "x": 216.4,
+   "z": -1066.1,
+   "px": 216.4,
+   "pz": -1066.1,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 13,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "luckyshoppingmall": {
+   "x": 447.6,
+   "z": -669.9,
+   "px": 447.6,
+   "pz": -669.9,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 6.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "mothimahal": {
+   "x": -208.7,
+   "z": 468.9,
+   "px": -206.6,
+   "pz": 467.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "mugdha": {
+   "x": 322.3,
+   "z": -543.8,
+   "px": 320.3,
+   "pz": -544.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "nagachambers": {
+   "x": 677.9,
+   "z": -577.3,
+   "px": 675.5,
+   "pz": -577.9,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "neeladricomplex": {
+   "x": 187.9,
+   "z": -1092.1,
+   "px": 187.9,
+   "pz": -1092.1,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 6.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "policegardens": {
+   "x": -288.9,
+   "z": 65.7,
+   "px": -297.9,
+   "pz": 65.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "pragatisregent": {
+   "x": 866.4,
+   "z": -461.3,
+   "px": 866.4,
+   "pz": -461.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 13,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "ramakrishnabeach": {
+   "x": 2141.3,
+   "z": -163.6,
+   "px": 2141.3,
+   "pz": -163.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 21,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "rkfamilystore": {
+   "x": 216.4,
+   "z": -1049.6,
+   "px": 216.4,
+   "pz": -1049.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 20.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "rosegarden": {
+   "x": 385.3,
+   "z": -1186.2,
+   "px": 376.3,
+   "pz": -1186.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "samajikabhavanam": {
+   "x": -713.2,
+   "z": 1110.3,
+   "px": -715.2,
+   "pz": 1110.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "saraswathipark": {
+   "x": -61.3,
+   "z": -342.5,
+   "px": -70.3,
+   "pz": -342.5,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "sevenhillshospitalltd": {
+   "x": 912,
+   "z": -694.4,
+   "px": 912,
+   "pz": -694.4,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 3.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "shreesambhavtowers": {
+   "x": -75.7,
+   "z": 351.6,
+   "px": -75.7,
+   "pz": 351.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 15.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "sindhuvihar": {
+   "x": 836.2,
+   "z": -1165.2,
+   "px": 840.2,
+   "pz": -1165.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "sreesambhavnathjainbhawan": {
+   "x": -82.3,
+   "z": 326.7,
+   "px": -85.8,
+   "pz": 328.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "srianjaneyaswamitemple": {
+   "x": -135.9,
+   "z": 392.5,
+   "px": -138.1,
+   "pz": 391.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "sridaspallatowers": {
+   "x": 1099.6,
+   "z": -487.7,
+   "px": 1099.6,
+   "pz": -487.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "sridurgalammaammavaritemple": {
+   "x": -440.4,
+   "z": 360.1,
+   "px": -437.3,
+   "pz": 361.9,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "srivamsi": {
+   "x": 213,
+   "z": -863.2,
+   "px": 213,
+   "pz": -863.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 18,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "srivenkateshwaranursinghospital": {
+   "x": 687.2,
+   "z": -407.9,
+   "px": 685.3,
+   "pz": -415.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "stanthonyschoolbuilding": {
+   "x": 547.1,
+   "z": -241.7,
+   "px": 538.1,
+   "pz": -241.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "vaddadirajunilayam": {
+   "x": 330.4,
+   "z": -649.3,
+   "px": 330.4,
+   "pz": -644.8,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "velampetatelephoneexchange": {
+   "x": -414.8,
+   "z": 734.9,
+   "px": -414.8,
+   "pz": 734.9,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 12,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "venuscastle": {
+   "x": 646.1,
+   "z": -196.8,
+   "px": 646.1,
+   "pz": -196.8,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 6.5,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "viceroyvilla": {
+   "x": 289.9,
+   "z": -771.9,
+   "px": 289.9,
+   "pz": -771.9,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 7,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "visaalandhrabookhouse": {
+   "x": -60.3,
+   "z": 290.9,
+   "px": -56.5,
+   "pz": 284.4,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "aquasportscomplex": {
+   "x": 194.7,
+   "z": -314.7,
+   "px": 190.7,
+   "pz": -321.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "auconventioncenter": {
+   "x": 538.1,
+   "z": -484.5,
+   "px": 533.6,
+   "pz": -492.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "auexhibitionground": {
+   "x": 368,
+   "z": -524.3,
+   "px": 368,
+   "pz": -524.3,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 2,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "departmentofmarinescience": {
+   "x": 244.2,
+   "z": -475.5,
+   "px": 252.4,
+   "pz": -477.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "brundavan": {
+   "x": -191.1,
+   "z": -338.7,
+   "px": -200.1,
+   "pz": -338.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "chalamajisone": {
+   "x": -348.3,
+   "z": -432.8,
+   "px": -357.3,
+   "pz": -432.8,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "creativevihar": {
+   "x": -155,
+   "z": -204.4,
+   "px": -164,
+   "pz": -204.4,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "falconvistabay": {
+   "x": 78.1,
+   "z": -286.8,
+   "px": 69.1,
+   "pz": -286.8,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "hotelsrilalithaseabreeze": {
+   "x": -329.9,
+   "z": -431.5,
+   "px": -338.9,
+   "pz": -431.5,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "majestictowers": {
+   "x": -469.5,
+   "z": -39.7,
+   "px": -478.5,
+   "pz": -39.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "panchmeru": {
+   "x": -292.6,
+   "z": -347.6,
+   "px": -292.6,
+   "pz": -355.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "pandurangapurampark": {
+   "x": -222,
+   "z": -209.7,
+   "px": -231,
+   "pz": -209.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "payilaclassicavenue": {
+   "x": 80.4,
+   "z": -240.6,
+   "px": 71.4,
+   "pz": -240.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "prashanthnilayam": {
+   "x": -473.3,
+   "z": -447.5,
+   "px": -482.3,
+   "pz": -447.5,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "royalvisakhabeachguesthouse": {
+   "x": -337,
+   "z": -425,
+   "px": -329.3,
+   "pz": -427.1,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "rukminisametapushparangakalyanamandapam": {
+   "x": -212.6,
+   "z": -177.2,
+   "px": -206.2,
+   "pz": -183.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "sagarvihar": {
+   "x": -446.7,
+   "z": 37.2,
+   "px": -455.7,
+   "pz": 37.2,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "seaesta": {
+   "x": -80,
+   "z": -264.7,
+   "px": -89,
+   "pz": -264.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "sirivinayagar": {
+   "x": 99.1,
+   "z": -250.6,
+   "px": 90.1,
+   "pz": -250.6,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "swagruhacoral": {
+   "x": -219.5,
+   "z": -63.5,
+   "px": -219.5,
+   "pz": -63.5,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 2,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "visakhaeyehospitalpeddawaltair": {
+   "x": 929.9,
+   "z": -2069.4,
+   "px": 920.9,
+   "pz": -2069.4,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
+  },
+  "vishwapriyafunctionhall": {
+   "x": -288.7,
+   "z": -52.7,
+   "px": -297.7,
+   "pz": -52.7,
+   "gen": {
+    "rule": "nearest walkable ground with a clear sight line to the place, and no other shop nearer to it than the place",
+    "d": 11,
+    "gap": null,
+    "build": "gen-2026-12-20"
+   }
   }
  }
 }
