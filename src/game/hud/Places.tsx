@@ -411,9 +411,15 @@ export function Places() {
     const k = key(n)
     if (!k) return undefined
     const all = businesses()
+    // A prefix match has to be nearly the whole name. "Apollo Pharmacy Adarsh Nagar" starts with the
+    // generic row "Apollo Pharmacy", and the old rule accepted that, so every Apollo branch in the
+    // district resolved to the one generic record and they all measured to the same point: six
+    // branches, one distance and one bearing. A real spelling difference is a couple of words, not
+    // half the name, so the shorter key has to be at least three quarters of the longer one.
+    const near = (a: string, b: string) => Math.min(a.length, b.length) / Math.max(a.length, b.length) >= 0.75
     return (
       all.find((b) => key(b.name) === k) ??
-      all.find((b) => key(b.name).length > 4 && (k.startsWith(key(b.name)) || key(b.name).startsWith(k)))
+      all.find((b) => key(b.name).length > 4 && near(k, key(b.name)) && (k.startsWith(key(b.name)) || key(b.name).startsWith(k)))
     )
   }
   // A record that publishes a coordinate for the named place is a position, and a row with no position
