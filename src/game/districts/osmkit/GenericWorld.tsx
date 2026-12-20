@@ -589,41 +589,73 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       const mx = (q[0] + w[0]) / 2
       const mz = (q[1] + w[1]) / 2
       if ((mx - cx) * nx + (mz - cz) * nz < 0) { nx = -nx; nz = -nz }
+      // AWNINGS, ONE PER SHOP AT THAT SHOP'S OWN WIDTH. A single strip across the whole front read as a
+      // ribbon stuck on the wall above the openings, whatever the shops under it did. The wall shader
+      // already decides each bay's opening width from that bay's own seed, so each awning follows the
+      // same seed and the same 3.2 m cell: it spans its own opening and stops at its own pier.
+      const out = 2.0
       const y0 = Math.min(b.h - 0.4, 3.6)
       const y1 = y0 - 1.0
-      const out = 2.0
-      // striped canvas: segments along the front alternate colour / off-white
-      const S = Math.max(3, Math.min(10, Math.floor(bl / 2.2)))
-      const main = new THREE.Color(AWN[i % AWN.length])
       const pale = new THREE.Color('#F0E9DA')
-      const pos = new Float32Array(S * 18)
-      const cols = new Float32Array(S * 18)
-      const nrm = new Float32Array(S * 18)
-      const anx = nx * 0.45
-      const anz = nz * 0.45
-      for (let s = 0; s < S; s++) {
-        const t0 = s / S
-        const t1 = (s + 1) / S
+      const hshA = Math.abs(Math.sin(b.p[0][0] * 12.9898 + b.p[0][1] * 78.233)) % 1
+      let bwid = 0
+      for (const qq of b.p) bwid = Math.max(bwid, Math.abs(qq[0] - b.p[0][0]) + Math.abs(qq[1] - b.p[0][1]))
+      const vv = bwid >= 12 ? 2 : Math.floor(((hshA * 7) % 1) * 2)
+      const fract1 = (x: number) => x - Math.floor(x)
+      const alongZ = Math.abs(nx) >= Math.abs(nz)
+      const du0 = alongZ ? q[1] : q[0]
+      const du1 = alongZ ? w[1] : w[0]
+      const dSpan = du1 - du0
+      const dLo = Math.min(du0, du1)
+      const dHi = Math.max(du0, du1)
+      const bayLo = Math.floor(dLo / 3.2)
+      const bayHi = Math.floor(dHi / 3.2)
+      for (let bxi = bayLo; bxi <= bayHi; bxi++) {
+        // The same seed the wall shader gives this bay; shopCell.y is -1 at ground level.
+        const seed = fract1(Math.sin((bxi + vv * 13.7) * 12.9898 + (-1 + vv * 13.7) * 78.233) * 43758.5453)
+        const gfA = 0.12 + seed * 0.10 + vv * 0.02
+        const gfB = 1.0 - (0.12 + fract1(seed * 7.31) * 0.10 + vv * 0.02)
+        const dA = Math.max(dLo, bxi * 3.2 + gfA * 3.2)
+        const dB = Math.min(dHi, bxi * 3.2 + gfB * 3.2)
+        if (dB - dA < 0.5) continue
+        const t0 = (dA - du0) / dSpan
+        const t1 = (dB - du0) / dSpan
         const ax0 = q[0] + (w[0] - q[0]) * t0
         const az0 = q[1] + (w[1] - q[1]) * t0
         const ax1 = q[0] + (w[0] - q[0]) * t1
         const az1 = q[1] + (w[1] - q[1]) * t1
-        pos.set([
-          ax0, y0, az0, ax1, y0, az1, ax1 + nx * out, y1, az1 + nz * out,
-          ax0, y0, az0, ax1 + nx * out, y1, az1 + nz * out, ax0 + nx * out, y1, az0 + nz * out,
-        ], s * 18)
-        const c = s % 2 ? pale : main
-        for (let k = 0; k < 6; k++) {
-          cols.set([c.r, c.g, c.b], s * 18 + k * 3)
-          nrm.set([anx, 0.89, anz], s * 18 + k * 3)
+        // Canvas colour from the shop's own seed: some pale, some dyed, neighbours rarely alike.
+        const main = new THREE.Color(AWN[Math.floor(fract1(seed * 5.77) * AWN.length) % AWN.length])
+        const S = Math.max(2, Math.min(8, Math.floor((dB - dA) / 0.55)))
+        const pos = new Float32Array(S * 18)
+        const cols = new Float32Array(S * 18)
+        const nrm = new Float32Array(S * 18)
+        const anx = nx * 0.45
+        const anz = nz * 0.45
+        for (let s = 0; s < S; s++) {
+          const u0 = s / S
+          const u1 = (s + 1) / S
+          const px0 = ax0 + (ax1 - ax0) * u0
+          const pz0 = az0 + (az1 - az0) * u0
+          const px1 = ax0 + (ax1 - ax0) * u1
+          const pz1 = az0 + (az1 - az0) * u1
+          pos.set([
+            px0, y0, pz0, px1, y0, pz1, px1 + nx * out, y1, pz1 + nz * out,
+            px0, y0, pz0, px1 + nx * out, y1, pz1 + nz * out, px0 + nx * out, y1, pz0 + nz * out,
+          ], s * 18)
+          const c = s % 2 ? pale : main
+          for (let k = 0; k < 6; k++) {
+            cols.set([c.r, c.g, c.b], s * 18 + k * 3)
+            nrm.set([anx, 0.89, anz], s * 18 + k * 3)
+          }
         }
+        const geo = new THREE.BufferGeometry()
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+        geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3))
+        geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(S * 12), 2))
+        geo.setAttribute('color', new THREE.BufferAttribute(cols, 3))
+        awnG.push(geo)
       }
-      const geo = new THREE.BufferGeometry()
-      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
-      geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3))
-      geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(S * 12), 2))
-      geo.setAttribute('color', new THREE.BufferAttribute(cols, 3))
-      awnG.push(geo)
       // shopfront band: solid-coloured ground floor just outside the wall line
       const SHOP = ['#B84A39', '#33608C', '#3E7D5E', '#C77A35', '#D9C9A8', '#5E5480']
       const sc = new THREE.Color(SHOP[i % SHOP.length])
