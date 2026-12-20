@@ -14,6 +14,7 @@ import { dockLabel } from './dockLabel'
 import { player } from '../people/bodies'
 import { active, getDistrict, planArrival, walkable as walkableAt, sightClear, setQaRoadGate } from '../districts/active'
 import standsRaw from '../districts/osmkit/stands.json'
+import { districtStands } from './standTable'
 import { ensureTile } from '../districts/tiles'
 import { pendingMove } from '../player/input'
 import { businessesFailure, businessesReady, loadBusinesses, loadPlots, onBusinessesSettled, plotsLoaded } from '../businesses'
@@ -40,7 +41,7 @@ function whyUnreachable(district: string, name: string): string | null {
 const standKey = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '')
 /** The authored stand point for a row, or null when the row has none. */
 function standFor(district: string, name: string): Stand | null {
-  const s = STANDS[district]?.[standKey(name)]
+  const s = districtStands(district, STANDS[district])?.[standKey(name)]
   return s && Number.isFinite(s.x) && Number.isFinite(s.z) ? s : null
 }
 
@@ -669,7 +670,7 @@ export function Places() {
   if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('standprobe')) {
     const out: Record<string, unknown> = {}
     for (const r of rows) {
-      const st = STANDS[district]?.[key(r.n)] as (Stand & { cands?: [number, number][] }) | undefined
+      const st = districtStands(district, STANDS[district])[key(r.n)] as (Stand & { cands?: [number, number][] }) | undefined
       const place = r.biz ?? r.lm ?? (st && Number.isFinite(st.px) ? { x: st.px as number, z: st.pz as number } : null)
       if (!st || !place) continue
       const list = st.cands ?? [[st.x, st.z]]

@@ -10,6 +10,7 @@ import { active } from '../districts/active'
 import { isTyping } from '../player/input'
 import { withBasePath } from '../districts/city/basePath'
 import standsRaw from '../districts/osmkit/stands.json'
+import { districtStands } from './standTable'
 
 /** Landmark info panels: walk up to a landmark board, E reads about it.
     Facts are Wikipedia summaries (CC BY-SA), always marked UNVERIFIED; positions and names are OSM (ODbL). */
@@ -128,7 +129,7 @@ function reachOf(l: Lm, district: string): number {
   // Loose match, the same rule the write-ups use: the registry says KALI TEMPLE, the stand table is
   // keyed kalitemple, and the card's name is "Kali Temple, RK Beach". An exact key match found no stand
   // at all, so the reach fell back to 10 m and nothing was near at the temple's own stand.
-  const table = (standsRaw as unknown as Record<string, Record<string, { x?: number; z?: number }>>)[district] ?? {}
+  const table = districtStands(district, (standsRaw as unknown as Record<string, Record<string, { x: number; z: number }>>)[district]) as Record<string, { x?: number; z?: number }>
   const k = standKey(l.n)
   const st = table[k] ?? Object.entries(table).find(([sk]) => sk.length >= 6 && (k.startsWith(sk) || sk.startsWith(k)))?.[1]
   const back = st && Number.isFinite(st.x) && Number.isFinite(st.z) ? Math.hypot((st.x as number) - l.x, (st.z as number) - l.z) : 0
