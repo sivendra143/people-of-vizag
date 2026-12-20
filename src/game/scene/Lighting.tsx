@@ -132,7 +132,11 @@ export function Lighting() {
     // buildings threw long shadows right across the promenade, so the rig was working all along and the
     // ambient was simply drowning it. The key is lifted and the fill cut to match - the ratio is what
     // makes a shadow visible, not the absolute numbers.
-    s.intensity = lk.sunI * 4.3 * Math.max(0.08, 1 - 0.78 * cloud - (rain ? 0.55 : 0))
+    // Measured at 15:30 in Jagadamba on 448f7a6: the lit carriageway sat near 150 and the shadowed
+    // half near 17, a 9:1 ratio that reads as a black hole rather than as shade. The OSM districts get
+    // the key eased back so the fill has something to meet; the beach keeps its authored key.
+    const keyTrim = district && isOsmSlug(district) ? 0.6 : 1
+    s.intensity = lk.sunI * 4.3 * keyTrim * Math.max(0.08, 1 - 0.78 * cloud - (rain ? 0.55 : 0))
     // The fill is cut hard. Ambient is what makes a render look like a model: with the hemisphere at
     // full strength the sun has nothing to beat, so nothing it does lands as a shadow. Half the fill,
     // and the key carries the image.
@@ -142,7 +146,13 @@ export function Lighting() {
     // came out pure black, the avatar included. A floor on those districts only leaves RK Beach exactly
     // as it was authored.
     const fill = lk.hemiI * (1 + 0.6 * cloud - (rain ? 0.35 : 0)) * 0.115
-    hemi.current.intensity = district && isOsmSlug(district) ? Math.max(fill, 0.42) : fill
+    // The 0.42 floor stopped the black faces but not the black ground: at 15:30 in Jagadamba the whole
+    // carriageway under a building's shadow still measured as a void, and an avatar standing in it was
+    // nearly invisible. The floor is lifted for the OSM districts and the bounce colour is warmed, so a
+    // shadowed road reads as shaded asphalt rather than as a hole. The sun is untouched, so the
+    // key/fill ratio still does the work and nothing goes back to the flat wash the beach had.
+    const osmFloor = Math.max(fill, 0.95)
+    hemi.current.intensity = district && isOsmSlug(district) ? osmFloor : fill
     rim.current.intensity = lk.rimI * Math.max(0.15, 1 - 0.5 * cloud)
     // the dome closes over: neutral-cool fill, grey bounce, grey fog, and only while there is
     // daylight left to lose, or a grey night would come out lighter than a clear one
