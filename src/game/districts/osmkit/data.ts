@@ -52,12 +52,31 @@ function storeysFor(b: RawB, r: number) {
   return Math.max(1, Math.min(14, Math.round(base * scale) + jitter))
 }
 
+/**
+ * Storey lift near a district's commercial core. The junction at the centre of Jagadamba, the food
+ * streets of MVP Colony, the institution strip of Siripuram and the commercial centre of Dwaraka
+ * Nagar are the parts of these districts that stand taller than the lanes behind them; the rise is
+ * authored from that, and every height it touches stays marked as modelled, never as surveyed.
+ */
+const CORE_LIFT = 7
+const CORE_TOP = 9
+const CORE_R = 300
+
 export function buildData(raw: Raw) {
   const BUILDINGS: Bld[] = raw.buildings.map((b, i) => {
     const r = hash(i)
     const inferred = !b.h && !b.l
     let h = b.h ?? (b.l ? b.l * STOREY : 0)
-    if (!h) h = storeysFor(b, r) * (b.t === 'industrial' || b.t === 'shed' ? 4.2 : STOREY)
+    if (!h) {
+      let storeys = storeysFor(b, r)
+      if (raw.spawn) {
+        const cx = b.p.reduce((q, v) => q + v[0], 0) / b.p.length
+        const cz = b.p.reduce((q, v) => q + v[1], 0) / b.p.length
+        const t = Math.max(0, 1 - Math.hypot(cx - raw.spawn[0], cz - raw.spawn[1]) / CORE_R)
+        if (t > 0) storeys = Math.max(storeys, Math.min(CORE_TOP, Math.round(2 + CORE_LIFT * t)))
+      }
+      h = storeys * (b.t === 'industrial' || b.t === 'shed' ? 4.2 : STOREY)
+    }
     const xs = b.p.map((q) => q[0])
     const zs = b.p.map((q) => q[1])
     return { p: b.p, h, color: '#' + [0, 1, 2].map((k) => { const c = parseInt(WALLS[Math.floor(hash(i + 77) * WALLS.length)].slice(1 + k * 2, 3 + k * 2), 16); return Math.max(0, Math.min(255, Math.round(c * (0.82 + hash(i * 3 + k + 5) * 0.28)))).toString(16).padStart(2, '0') }).join(''), inferred, name: b.n, t: b.t, shops: b.s ?? [], bb: [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)] }
