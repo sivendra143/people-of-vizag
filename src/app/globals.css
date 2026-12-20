@@ -8947,3 +8947,73 @@ body:has(.city) .osm-credit {
     display: none;
   }
 }
+
+/* A district with places and one without are not the same offer. The tile says which it is, and a
+   district with none yet is dashed rather than solid and offers "visit anyway" instead of travel. */
+.city-tile--thin {
+  border-left-style: dashed;
+}
+
+.city-tile--thin .city-tile-foot {
+  color: rgba(255, 246, 229, 0.58);
+}
+
+.city-tile--thin .city-go {
+  color: rgba(255, 246, 229, 0.78);
+}
+
+/* Standing in one of those districts: the notice sits above the bottom band, out of the joystick's
+   and the view pill's way, and its button is the way back in one tap. */
+.thin-note {
+  position: fixed;
+  z-index: 36;
+  /* Under the district plate, not in the bottom band: the bottom band is the joystick's and the
+     view pill's, and a notice there sat on top of both. This is a district-level fact, so it
+     belongs under the district's name. */
+  left: calc(env(safe-area-inset-left, 0px) + 14px);
+  /* Below the arrival toast's band (top 208 on a phone): the toast says where you are, this says
+     what the district has, and the two were sitting on each other. */
+  top: calc(env(safe-area-inset-top, 0px) + 258px);
+  width: min(340px, calc(100vw - 28px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 10px 14px;
+  background: var(--ink);
+  border-left: 5px solid var(--saffron);
+  box-shadow: var(--hard);
+  color: var(--cream);
+  font-family: var(--font-display), sans-serif;
+}
+
+.thin-note-t {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.thin-note-t span {
+  font-family: var(--font-body), sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.35;
+  color: rgba(255, 246, 229, 0.8);
+}
+
+.thin-note-b {
+  align-self: flex-start;
+  border: 0;
+  padding: 8px 12px;
+  background: var(--saffron);
+  color: var(--ink);
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: var(--cur-link);
+}

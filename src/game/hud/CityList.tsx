@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { DISTRICTS, districtOfLocation, type DistrictId } from '../districts/registry'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { DISTRICTS, districtInfo, districtOfLocation, type DistrictId } from '../districts/registry'
 import { getPeople, useDirectory } from '../people/directory'
 import { requestLook } from '../player/input'
 import { useGame } from '../store'
@@ -114,6 +114,15 @@ export function CityList() {
   const me = useDirectory((s) => s.me)
   const liveCounts = useNet((s) => (s.status === 'live' ? s.cityCounts : null))
   const [sel, setSel] = useState(0)
+  /**
+   * How many places each district actually holds. A tile that says OPEN TO VISIT when the district
+   * has no places is a promise the district cannot keep: nine of the thirteen carry a places list
+   * and four carry streets only, and a visitor who taps one of those lands on PLACES (0) with no
+   * warning. Loaded at idle after play starts, not with the boot chunk: it is 69 KB.
+   */
+  const [places, setPlaces] = useState<Partial<Record<DistrictId, number>> | null>(null)
+  /** Where the visitor came from, so the way back is where they were, not the default district. */
+  const backTo = useRef<DistrictId>('rkbeach')
 
   // Everything you can travel to. The district you are standing in is not one of them.
   const choices = useMemo(() => DISTRICTS.filter((d) => d.built && d.id !== here), [here])
@@ -135,6 +144,32 @@ export function CityList() {
     requestLook()
   }
   const go = (id: DistrictId) => startTravel(id)
+
+  useEffect(() => {
+    if (phase !== 'play' || places) return
+    let live = true
+    const load = () =>
+      void import('../districts/osmkit/places.json').then((m) => {
+        if (!live) return
+        const counts: Partial<Record<DistrictId, number>> = {}
+        for (const [k, rows] of Object.entries(m.default as Record<string, unknown[]>)) counts[k as DistrictId] = rows.length
+        setPlaces(counts)
+      })
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+    if (ric) ric(load, { timeout: 2500 })
+    else setTimeout(load, 600)
+    return () => {
+      live = false
+    }
+  }, [phase, places])
+
+  useEffect(
+    () =>
+      useGame.subscribe((s, p) => {
+        if (s.district !== p.district) backTo.current = p.district
+      }),
+    [],
+  )
 
   /**
    * Warm a district's chunk while the visitor is reading the list, never before it opens: someone
@@ -198,9 +233,31 @@ export function CityList() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   })
 
-  if (phase !== 'play' || !open) return null
+  if (phase !== 'play') return null
+
+  /**
+   * A district with no places yet says so where the visitor is standing, not only in the list they
+   * have already left. One tap takes them back to where they came from, and the copy says the
+   * district is being built rather than that it is broken, because that is the truth: the streets
+   * are there, the shops and landmarks are not.
+   */
+  const hereThin = places !== null && (places[here] ?? 0) === 0
+  const back = districtInfo(backTo.current)
 
   return (
+    <>
+      {hereThin && !open && (
+        <div className="thin-note" role="status">
+          <span className="thin-note-t">
+            <b>{districtInfo(here).title} IS STILL BEING BUILT</b>
+            <span>Streets are here. Shops, landmarks and people are still going in.</span>
+          </span>
+          <button className="thin-note-b" onClick={() => startTravel(backTo.current)}>
+            BACK TO {back.title}
+          </button>
+        </div>
+      )}
+      {open && (
     <div
       className="city"
       role="dialog"
@@ -236,10 +293,13 @@ export function CityList() {
             const on = idx >= 0 && idx === sel
             const n = residents[d.id] ?? 0
             const online = liveCounts?.[d.id] ?? 0
+            const known = places !== null
+            const count = places?.[d.id] ?? 0
+            const thin = known && count === 0
             return (
               <button
                 key={d.id}
-                className={`city-tile${on ? ' city-tile--sel' : ''}${isHere ? ' city-tile--here' : ''}`}
+                className={`city-tile${on ? ' city-tile--sel' : ''}${isHere ? ' city-tile--here' : ''}${thin ? ' city-tile--thin' : ''}`}
                 style={{ ['--accent' as string]: d.accent }}
                 disabled={!d.built || isHere}
                 onMouseEnter={() => {
@@ -250,6 +310,7 @@ export function CityList() {
                 onFocus={() => idx >= 0 && prefetchWhenIdle(d.id)}
                 onClick={() => go(d.id)}
                 aria-current={isHere ? 'true' : undefined}
+                aria-label={`${d.title}. ${d.identity}. ${known ? `${count} place${count === 1 ? '' : 's'}` : 'place count loading'}${n > 0 ? `, ${n} resident${n === 1 ? '' : 's'}` : ''}. ${isHere ? 'You are here.' : thin ? 'Visit anyway.' : 'Travel here.'}`}
               >
                 <span className="city-tile-head">
                   <DistrictIcon kind={ICON[d.id] ?? 'towers'} />
@@ -258,9 +319,15 @@ export function CityList() {
                 <span className="city-tile-kn">{d.kn}</span>
                 <span className="city-tile-id">{d.identity}</span>
                 <span className="city-tile-foot">
-                  {isHere ? 'YOU ARE HERE' : n > 0 ? `${n} RESIDENT${n === 1 ? '' : 'S'}` : 'OPEN TO VISIT'}
+                  {isHere
+                    ? 'YOU ARE HERE'
+                    : !known
+                      ? 'PLACES…'
+                      : thin
+                        ? 'NO PLACES YET'
+                        : `${count} PLACE${count === 1 ? '' : 'S'}`}
                   {!isHere && online > 0 && <b className="city-online">{online} ONLINE</b>}
-                  {!isHere && <span className="city-go">TRAVEL ▸</span>}
+                  {!isHere && <span className="city-go">{thin ? 'VISIT ▸' : 'TRAVEL ▸'}</span>}
                 </span>
               </button>
             )
@@ -287,5 +354,7 @@ export function CityList() {
         </footer>
       </div>
     </div>
+      )}
+    </>
   )
 }
