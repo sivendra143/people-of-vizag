@@ -510,7 +510,11 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
     for (const b of data.BUILDINGS) {
       const e = new THREE.ExtrudeGeometry(poly(b.p), { depth: b.h, bevelEnabled: false })
       e.rotateX(-Math.PI / 2)
-      const col = new THREE.Color(b.color)
+      // Tone per building: the district data gives a base colour, but neighbours sharing it read as one
+      // long wall. This jitters each building around its own colour, so the row varies without inventing
+      // a palette the data does not have.
+      const th = Math.abs(Math.sin(b.p[0][0] * 7.31 + b.p[0][1] * 3.77)) % 1
+      const col = new THREE.Color(b.color).multiplyScalar(0.80 + th * 0.40)
       const roofCol = new THREE.Color('#9A9890').lerp(col, 0.25)
       for (const grp of e.groups) {
         const part = new THREE.BufferGeometry()
@@ -529,7 +533,11 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
           const cell = [2.8, 3.2, 3.6][Math.floor(hsh * 3)]
           const uvs = part.getAttribute('uv') as THREE.BufferAttribute
           for (let k = 0; k < uvs.count; k++) uvs.setXY(k, uvs.getX(k) * (3.2 / cell), uvs.getY(k) * (3.2 / cell))
-          part.setAttribute('aVar', new THREE.BufferAttribute(new Float32Array(grp.count).fill(Math.floor(((hsh * 7) % 1) * 3)), 1))
+          // Painted band on every front wide enough to carry one, not on one building in three.
+          let bw = 0
+          for (const q of b.p) bw = Math.max(bw, Math.abs(q[0] - b.p[0][0]) + Math.abs(q[1] - b.p[0][1]))
+          const vv = bw >= 12 ? 2 : Math.floor(((hsh * 7) % 1) * 2)
+          part.setAttribute('aVar', new THREE.BufferAttribute(new Float32Array(grp.count).fill(vv), 1))
         }
         ;(grp.materialIndex === 0 ? roofG : sideG).push(part)
       }
@@ -894,12 +902,12 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
 {
   float wy = vWPos.y;
   float mot = sin(vWPos.x * 0.19 + vWPos.z * 0.23) * sin(wy * 0.31 + 1.7);
-  diffuseColor.rgb *= 1.0 + mot * 0.055;
+  diffuseColor.rgb *= 1.0 + mot * 0.10;
   float foot = 1.0 - smoothstep(0.0, 2.4, wy);
   diffuseColor.rgb *= 1.0 - foot * 0.15;
-  float plinth = 1.0 - smoothstep(0.86, 0.92, wy);
+  float plinth = 1.0 - smoothstep(1.16, 1.22, wy);
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.84, plinth);
-  float cap = smoothstep(0.88, 0.92, wy) * (1.0 - smoothstep(0.92, 0.98, wy));
+  float cap = smoothstep(1.18, 1.22, wy) * (1.0 - smoothstep(1.22, 1.28, wy));
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.14, cap);
   float bandOn = step(1.5, vVar) * step(3.0, wy) * (1.0 - step(3.45, wy));
   vec3 bandCol = vVar > 2.5 ? vec3(0.20, 0.30, 0.44) : vec3(0.55, 0.20, 0.16);

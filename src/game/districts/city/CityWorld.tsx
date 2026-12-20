@@ -111,7 +111,11 @@ function buildTileGeometry(d: TileJson) {
     // its floor height and window spacing. Three rhythms, chosen per building, so a row of shops does
     // not read as one repeated building.
     const cell = [2.8, 3.2, 3.6][Math.floor(hash(i * 5 + 9) * 3)]
-    const varI = Math.floor(hash(i * 11 + 2) * 3)
+    // Band on every building whose front is wide enough to carry one, not on one in three: a painted
+    // band is what a Vizag commercial frontage has, and picking it at random left most streets without.
+    let bw = 0
+    for (const q of b.p) bw = Math.max(bw, Math.abs(q[0] - b.p[0][0]) + Math.abs(q[1] - b.p[0][1]))
+    const varI = bw >= 12 ? 2 : Math.floor(hash(i * 11 + 2) * 2)
     const col = new THREE.Color(Math.min(1, wc.r * f), Math.min(1, wc.g * f), Math.min(1, wc.b * f))
     const ROOFS = ['#9A9890', '#A8654A', '#7E8590', '#B7B2A6', '#8C6F5A', '#6F8A74']
     const roofBase = (b.s && SUB_ROOF[b.s]) || ROOFS[Math.floor(hash(i + 31) * ROOFS.length)]
@@ -1866,13 +1870,13 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   // Age. A wall is not one flat value: two long bands at wall scale, and a darker foot where dust
   // and water collect. Free, because it rides on the colour the merge already wrote.
   float mot = sin(vWPos.x * 0.19 + vWPos.z * 0.23) * sin(wy * 0.31 + 1.7);
-  diffuseColor.rgb *= 1.0 + mot * 0.055;
+  diffuseColor.rgb *= 1.0 + mot * 0.10;
   float foot = 1.0 - smoothstep(0.0, 2.4, wy);
   diffuseColor.rgb *= 1.0 - foot * 0.15;
   // Plinth course: the first 0.9 m darker, with a lit cap on top of it.
-  float plinth = 1.0 - smoothstep(0.86, 0.92, wy);
+  float plinth = 1.0 - smoothstep(1.16, 1.22, wy);
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.84, plinth);
-  float cap = smoothstep(0.88, 0.92, wy) * (1.0 - smoothstep(0.92, 0.98, wy));
+  float cap = smoothstep(1.18, 1.22, wy) * (1.0 - smoothstep(1.22, 1.28, wy));
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.14, cap);
   // Painted band at first-floor height on one building in three, in one of two colours.
   float bandOn = step(1.5, vVar) * step(3.0, wy) * (1.0 - step(3.45, wy));
