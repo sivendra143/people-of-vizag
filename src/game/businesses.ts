@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { withBasePath } from './districts/city/basePath'
 import { camRef } from './player/input'
+import { cityToDistrict } from './frames'
 
 /**
  * The corridor dataset and the RK Beach district measure from different origins, so the same
@@ -78,8 +79,12 @@ export type Business = {
   website: string | null
   menuUrl: string | null
   orderUrl: string | null
+  /** local metres for the district being drawn: converted once, in setBusinessDistrict */
   x: number
   z: number
+  /** the row's own coordinates in the file's frame (city), the source of the conversion */
+  cx: number
+  cz: number
   /** metres along the road the corridor dataset measures from, when it carries one */
   s: number | null
   source: string | null
@@ -202,6 +207,10 @@ function normalize(r: Raw, i: number): Business | null {
     website: txt(pick(r, ['website', 'url', 'site'])),
     menuUrl: txt(pick(r, ['menuUrl', 'menu', 'menu_url'])),
     orderUrl: txt(pick(r, ['orderUrl', 'order', 'order_url'])),
+    // Kept in the file's own frame (city), because the conversion belongs to the district that is
+    // being drawn, not to the file. The panel converts once, in setBusinessDistrict below.
+    cx: x,
+    cz: z,
     x: x - FRAME_DX,
     z: z - FRAME_DZ,
     s: num(pick(r, ['s'])),
@@ -431,9 +440,27 @@ export function loadBusinesses(): Promise<Business[]> {
 const CORRIDOR_DISTRICTS = new Set(['rkbeach', 'cityvizag'])
 let activeDistrict: string | null = null
 
-/** Called on every district change, before anything asks for a nearest row. */
+/**
+ * Called on every district change, before anything asks for a nearest row.
+ *
+ * This is the one place a city-frame record becomes local metres. It used to be the RK Beach origin
+ * for every district, which is right for exactly one of them: a shop converted with the wrong origin
+ * lands kilometres from where it is, and a row that matched a generic record put several places on
+ * one point, which is how six Apollo branches came to print the same distance and bearing.
+ */
 export function setBusinessDistrict(id: string) {
   activeDistrict = id
+  let failed = 0
+  for (const r of rows) {
+    const p = cityToDistrict(r.cx, r.cz, id)
+    if (!p) {
+      failed++
+      continue
+    }
+    r.x = p.x
+    r.z = p.z
+  }
+  if (failed) console.error(`[frames] ${failed} business rows could not be converted into ${id}: no origin declared in frames.ts`)
 }
 
 /** True when the active district is one these rows can speak for. Unknown district: allow. */

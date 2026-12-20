@@ -33,9 +33,13 @@ export function districtStands<T extends Stand>(district: string, table: Record<
   const mx = xs[Math.floor(xs.length / 2)]
   const mz = zs[Math.floor(zs.length / 2)]
   const out: Record<string, T> = {}
+  let dropped = 0
   for (const [k, s] of Object.entries(table)) {
     if (!Number.isFinite(s.x) || !Number.isFinite(s.z) || Math.hypot(s.x - mx, s.z - mz) <= LIMIT) out[k] = s
+    else dropped++
   }
+  // Loud, once per district: a stand in the wrong frame must not become a plausible distance.
+  if (dropped) console.error(`[frames] ${district}: dropped ${dropped} stands more than ${LIMIT} m from the district's own median stand`)
   cache.set(district, out as Record<string, Stand>)
   return out
 }
