@@ -67,7 +67,10 @@ export function windowTex(S = 1024) {
       const oy = j * cs
       const px = (v: number) => ox + v * cs
       const py = (v: number) => oy + v * cs
-      const v = hash(i + 1, j + 1)
+      // The variant comes from the floor and a run of two columns, not from the cell. Random per cell
+      // reads as static; a real facade varies in runs, because one floor or one column belongs to one
+      // household: three dark panes together, then a lit one, then a run of shutters.
+      const v = hash(Math.floor(i / 2) + 7, j + 3)
       // Panel joint: one faint line on the cell edge, every 3.2 m of wall, so a long facade reads as
       // built panels rather than one poured sheet. Wraps with the tile, so it lands on every edge.
       g.fillStyle = 'rgba(0,0,0,0.07)'
@@ -88,17 +91,29 @@ export function windowTex(S = 1024) {
       // the window reveal
       g.fillStyle = '#D8DEE4'
       g.fillRect(px(0.266), py(0.203), cs * 0.468, cs * 0.485)
-      if (v < 0.10) {
-        // Shutter pulled down: slats about 9 cm apart, the same shutter the ground floor uses, so a
-        // closed bay reads as a closed bay and not as a hole.
-        g.fillStyle = '#4A5157'
-        g.fillRect(px(0.278), py(0.215), cs * 0.444, cs * 0.461)
-        g.fillStyle = 'rgba(0,0,0,0.30)'
+      if (v < 0.06) {
+        // Shutter pulled down, and rare: it sits inside the reveal with a shadow across its head and
+        // down both sides, so at street distance it reads as a closed bay rather than a dark hole.
+        // Slats about 9 cm apart, the same shutter the ground floor uses.
+        g.fillStyle = 'rgba(0,0,0,0.45)'
+        g.fillRect(px(0.266), py(0.203), cs * 0.468, cs * 0.028)
+        g.fillStyle = 'rgba(0,0,0,0.28)'
+        g.fillRect(px(0.266), py(0.231), cs * 0.016, cs * 0.44)
+        g.fillRect(px(0.718), py(0.231), cs * 0.016, cs * 0.44)
+        g.fillStyle = '#545B61'
+        g.fillRect(px(0.282), py(0.231), cs * 0.436, cs * 0.44)
         const slat = cs * 0.09
-        for (let y = py(0.215); y < py(0.676); y += slat) g.fillRect(px(0.278), y, cs * 0.444, slat * 0.45)
+        for (let y = py(0.231); y < py(0.671); y += slat) {
+          g.fillStyle = 'rgba(0,0,0,0.34)'
+          g.fillRect(px(0.282), y, cs * 0.436, slat * 0.42)
+          g.fillStyle = 'rgba(255,255,255,0.10)'
+          g.fillRect(px(0.282), y + slat * 0.42, cs * 0.436, slat * 0.12)
+        }
+        g.fillStyle = 'rgba(0,0,0,0.20)'
+        g.fillRect(px(0.282), py(0.640), cs * 0.436, cs * 0.031)
       } else {
-        const dark = v < 0.22
-        const lit = !dark && v < 0.32
+        const dark = v < 0.26
+        const lit = !dark && v < 0.40
         g.fillStyle = dark ? '#1B2430' : '#3B5568'
         g.fillRect(px(0.278), py(0.215), cs * 0.444, cs * 0.461)
         // sky in the glass, stronger at the top, so the pane reads as a surface and not a hole
