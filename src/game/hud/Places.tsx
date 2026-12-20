@@ -16,6 +16,7 @@ import { active, getDistrict, planArrival, walkable as walkableAt, sightClear, s
 import standsRaw from '../districts/osmkit/stands.json'
 import { districtStands } from './standTable'
 import { ensureTile } from '../districts/tiles'
+import { ensureExtraPlaces, extraPlaces } from '../placeIndex'
 import { pendingMove } from '../player/input'
 import { businessesFailure, businessesReady, loadBusinesses, loadPlots, onBusinessesSettled, plotsLoaded } from '../businesses'
 
@@ -308,6 +309,15 @@ export function Places() {
   // A failed load used to be a dead end: the dock said PLACES DATA FAILED and the only way forward was
   // to reload the whole page blind. This retries the same fetch, with the label saying it is trying.
   const [retrying, setRetrying] = useState(false)
+  // The district's other places are fetched the first time the panel is opened, and only for the
+  // district that was opened. Nothing is requested on page load, and the rows that are already local
+  // draw first: this fills in behind them, so a slow fetch can never hold the panel shut.
+  const [extraTick, setExtraTick] = useState(0)
+  useEffect(() => {
+    if (!open || !district) return
+    ensureExtraPlaces(district, () => setExtraTick((v) => v + 1))
+  }, [open, district])
+  void extraTick
   const retryPlaces = () => {
     if (retrying) return
     setRetrying(true)
@@ -553,6 +563,31 @@ export function Places() {
       if (/panel out/i.test(rec.verdict)) continue
       const rp = recordPos(rec)
       rows.push({ n: rec.name, c: rec.kind, rec, lm: rp && !/panel out/i.test(rec.verdict) ? { x: rp.x, z: rp.z, r: 6 } : undefined })
+    }
+  }
+  // The district's other places, once they have arrived. Only a place with a published position goes
+  // in: a row the visitor cannot walk to is the thing this panel is trying to stop showing. Cash
+  // machines and bank branches stay out, on the owner's call - a visitor looking for somewhere to eat
+  // or something to see does not want the panel filled with them.
+  {
+    const extra = extraPlaces(district)
+    if (extra.length) {
+      const known = new Set(rows.map((r) => foldKey(r.n)))
+      const OUT = /(^|_)atm($|_)|bank/
+      let added = 0
+      for (const [n, c, x, z] of extra) {
+        if (!n || OUT.test(c || '')) continue
+        const k = foldKey(n)
+        if (!k || known.has(k)) continue
+        // A name that merely starts with one already on the panel is the same shop under a longer
+        // label ("Apollo Pharmacy" against "Apollo Pharmacy Adarsh Nagar"), and adding it would put
+        // one shop on the panel twice with two distances.
+        if ([...known].some((h) => h.length > 4 && k.length > 4 && (h.startsWith(k) || k.startsWith(h)) && Math.min(h.length, k.length) / Math.max(h.length, k.length) >= 0.75)) continue
+        known.add(k)
+        rows.push({ n, c, lm: { x, z, r: 6 } })
+        added++
+      }
+      ;(window as unknown as { __extraPlaces?: unknown }).__extraPlaces = { district, fetched: extra.length, added, rows: rows.length }
     }
   }
   // One lookup, one answer. The row probe and the arrival hook read the same rows, so they resolve a
