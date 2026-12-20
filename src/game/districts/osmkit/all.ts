@@ -39,7 +39,12 @@ const loaded = new Map<string, Built>()
 export const getOsm = (slug: string) => loaded.get(slug)
 export async function loadOsm(slug: string): Promise<void> {
   if (!isOsmSlug(slug) || loaded.has(slug)) return
+  // QA: opening a second district took nineteen seconds on the live build, and the file is 395 KB,
+  // so the time is not the download. These four stamps split the import from the build.
+  const qa = typeof window !== 'undefined' ? (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {}) : null
+  if (qa) qa.osmImportStart = performance.now()
   const m = await LOADERS[slug]()
+  if (qa) qa.osmImportEnd = performance.now()
   // A zone ships its own block plan: Dwaraka Nagar has shop names, levels, the park and the bus
   // station; Jagadamba Junction has the cinema fascia and the bus bay the photographs show.
   const zone =
@@ -48,5 +53,7 @@ export async function loadOsm(slug: string): Promise<void> {
       : slug === 'jagadamba'
         ? (await import('../jagadamba/zone')).JAGADAMBA_ZONE
         : undefined
+  if (qa) qa.osmMakeStart = performance.now()
   loaded.set(slug, makeOsmDistrict(slug as DistrictId, m.default, LABELS[slug], zone))
+  if (qa) qa.osmMakeEnd = performance.now()
 }

@@ -128,6 +128,9 @@ export function activateDistrict(id: DistrictId) {
   const d = registry.get(id)
   if (!d) return false
   if (active.def === d) return true
+  // QA: how much of a district swap is the activation itself rather than the world build after it.
+  const qa = typeof window !== 'undefined' ? (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {}) : null
+  if (qa) qa.activateStart = performance.now()
   /**
    * The walkable box comes from the district's own geometry, not from a constant.
    *
@@ -154,6 +157,7 @@ export function activateDistrict(id: DistrictId) {
   }
   active.def = d
   listeners.forEach((fn) => fn(d))
+  if (qa) qa.activateEnd = performance.now()
   return true
 }
 
