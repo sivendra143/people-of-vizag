@@ -194,11 +194,13 @@
   },
   {
    "n": "Cafe Coffee Day",
-   "w": true
+   "w": true,
+   "inside": "Cafe Coffee Day"
   },
   {
    "n": "Cafe Coffee Day, MVP Colony",
-   "w": false
+   "w": false,
+   "inside": "Cafe Coffee Day"
   },
   {
    "n": "Car Koncepts",
@@ -234,11 +236,13 @@
   },
   {
    "n": "Delicacies",
-   "w": true
+   "w": true,
+   "inside": "Delicacies"
   },
   {
    "n": "Delicacies Restaurant",
-   "w": false
+   "w": false,
+   "inside": "Delicacies"
   },
   {
    "n": "Department of Income Tax",
@@ -254,11 +258,13 @@
   },
   {
    "n": "Domino's",
-   "w": true
+   "w": true,
+   "inside": "Domino's"
   },
   {
    "n": "Domino's Pizza - Madhurawada",
-   "w": false
+   "w": false,
+   "inside": "Domino's"
   },
   {
    "n": "Dr Lal PathLabs Patient Service Centre, MVP Colony",
@@ -415,19 +421,23 @@
   },
   {
    "n": "Hyundai",
-   "w": false
+   "w": false,
+   "inside": "Hyundai"
   },
   {
    "n": "Hyundai Sai Swarana Hyundai",
-   "w": false
+   "w": false,
+   "inside": "Hyundai"
   },
   {
    "n": "ibaco",
-   "w": false
+   "w": false,
+   "inside": "ibaco"
   },
   {
    "n": "Ibaco - MVP Colony",
-   "w": false
+   "w": false,
+   "inside": "ibaco"
   },
   {
    "n": "IIAM",
@@ -573,11 +583,13 @@
   },
   {
    "n": "Medicover Hospitals",
-   "w": false
+   "w": false,
+   "inside": "Medicover Hospitals"
   },
   {
    "n": "Medicover Hospitals, MVP Sector 6 (New Venkojipalem)",
-   "w": false
+   "w": false,
+   "inside": "Medicover Hospitals"
   },
   {
    "n": "MedPlus Adarsh Nagar Main Road",
@@ -649,19 +661,23 @@
   },
   {
    "n": "MVP Colony",
-   "w": false
+   "w": false,
+   "inside": "MVP Colony"
   },
   {
    "n": "MVP Colony M.O.",
-   "w": false
+   "w": false,
+   "inside": "MVP Colony"
   },
   {
    "n": "MVP Colony RWA near Ushodaya Jn (MVP Colony Sector - XII)",
-   "w": false
+   "w": false,
+   "inside": "MVP Colony"
   },
   {
    "n": "MVP Colony Rythu Bazaar",
-   "w": false
+   "w": false,
+   "inside": "MVP Colony"
   },
   {
    "n": "MVP Police Station",
@@ -673,11 +689,13 @@
   },
   {
    "n": "MVP Public School",
-   "w": false
+   "w": false,
+   "inside": "MVP Public School"
   },
   {
    "n": "MVP Public School, MVP Colony",
-   "w": false
+   "w": false,
+   "inside": "MVP Public School"
   },
   {
    "n": "MVP Rythu Bazaar",
@@ -720,11 +738,13 @@
   },
   {
    "n": "Orange Business Centre",
-   "w": false
+   "w": false,
+   "inside": "Orange Business Centre"
   },
   {
    "n": "Orange Business Centre (OBC)",
-   "w": false
+   "w": false,
+   "inside": "Orange Business Centre"
   },
   {
    "n": "Padmaja Suzuki (Suzuki Motorcycle)",
@@ -809,7 +829,8 @@
   },
   {
    "n": "Reliance Fresh",
-   "w": false
+   "w": false,
+   "inside": "Reliance Fresh"
   },
   {
    "n": "RVENS PG Hostel",
@@ -1081,7 +1102,8 @@
   {
    "n": "Reliance Fresh - MVP Colony Sector 6",
    "w": false,
-   "c": "supermarket"
+   "c": "supermarket",
+   "inside": "Reliance Fresh"
   },
   {
    "n": "More Supermarket - Madhura Nagar (Shankaramatam Rd)",
@@ -1096,7 +1118,8 @@
   {
    "n": "Ibaco, MVP Colony (Sector 7)",
    "w": false,
-   "c": "cafe"
+   "c": "cafe",
+   "inside": "ibaco"
   },
   {
    "n": "Sree Makeup Studio, Akkayyapalem (bridal)",
@@ -1148,7 +1171,8 @@
   },
   {
    "n": "Medicover Hospital",
-   "w": false
+   "w": false,
+   "inside": "Medicover Hospitals"
   },
   {
    "n": "Sanjivi Hospital",
@@ -4166,11 +4190,13 @@
   },
   {
    "n": "Domino's Pizza",
-   "w": false
+   "w": false,
+   "inside": "Domino's Pizza"
   },
   {
    "n": "Domino's Pizza, Dwaraka Nagar (Dwarka Plaza)",
-   "w": false
+   "w": false,
+   "inside": "Domino's Pizza"
   },
   {
    "n": "Dr. Y.S.R. Central Park (VMRDA City Central Park)",
@@ -4427,15 +4453,18 @@
   },
   {
    "n": "Reliance Digital",
-   "w": false
+   "w": false,
+   "inside": "Reliance Digital"
   },
   {
    "n": "Reliance Digital (Dwarkanagar Vizag)",
-   "w": false
+   "w": false,
+   "inside": "Reliance Digital"
   },
   {
    "n": "Reliance Digital, Dwarakanagar",
-   "w": false
+   "w": false,
+   "inside": "Reliance Digital"
   },
   {
    "n": "Royaloak Furniture",
@@ -4927,11 +4956,13 @@
   },
   {
    "n": "Axis Bank",
-   "w": false
+   "w": false,
+   "inside": "Axis Bank"
   },
   {
    "n": "Axis Bank Dwaraka Nagar",
-   "w": false
+   "w": false,
+   "inside": "Axis Bank"
   },
   {
    "n": "Axis Bank Dwaraka Nagar Branch",
@@ -4939,7 +4970,8 @@
   },
   {
    "n": "Axis Bank Kancharapalem",
-   "w": false
+   "w": false,
+   "inside": "Axis Bank"
   },
   {
    "n": "Axis Bank, Dwaraka Nagar branch",
@@ -4947,19 +4979,23 @@
   },
   {
    "n": "Bank of Baroda",
-   "w": false
+   "w": false,
+   "inside": "Bank of Baroda"
   },
   {
    "n": "Bank of Baroda Asilmetta",
-   "w": false
+   "w": false,
+   "inside": "Bank of Baroda"
   },
   {
    "n": "Bank of Baroda Dwarakanagar Branch",
-   "w": false
+   "w": false,
+   "inside": "Bank of Baroda"
   },
   {
    "n": "Bank of Baroda Dwarakanagar-Vishakpatnam",
-   "w": false
+   "w": false,
+   "inside": "Bank of Baroda"
   },
   {
    "n": "Bank of India",
@@ -4999,43 +5035,53 @@
   },
   {
    "n": "HDFC Bank",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Dondaparthy",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Dwaraka Nagar (listed as Visakhapatnam - Andhra Pradesh)",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Kancharapalem 104 Area",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Narasimhanagar",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Sankaramatam Road",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Zilla Parishad",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank, Dwaraka Nagar branch",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "ICICI Bank",
-   "w": false
+   "w": false,
+   "inside": "ICICI Bank"
   },
   {
    "n": "ICICI Bank Dwarakanagar",
-   "w": false
+   "w": false,
+   "inside": "ICICI Bank"
   },
   {
    "n": "ICICI Bank Dwarakanagar Branch",
@@ -5055,19 +5101,23 @@
   },
   {
    "n": "Indian Bank",
-   "w": false
+   "w": false,
+   "inside": "Indian Bank"
   },
   {
    "n": "Indian Bank, Zonal Office",
-   "w": true
+   "w": true,
+   "inside": "Indian Bank"
   },
   {
    "n": "Indian Overseas Bank",
-   "w": false
+   "w": false,
+   "inside": "Indian Overseas Bank"
   },
   {
    "n": "Indian Overseas Bank, Dwarka Nagar branch",
-   "w": false
+   "w": false,
+   "inside": "Indian Overseas Bank"
   },
   {
    "n": "Kotak Mahindra Bank",
@@ -5107,71 +5157,88 @@
   },
   {
    "n": "State Bank of India",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Asilmetta Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Diamond Park Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Dondaparthi Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Dwaraka Nagar New Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Dwarakanagar Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Gurudwara Junction Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India ITI Junction Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Kancharapalem Mettu Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Lalithanagar Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Municipal Complex Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Nakkavanipalem Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Saligramapuram Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Shantipuram Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India SME Dondaparti Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Special SME Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India, Dwaraka Nagar branch (Bhuvaneshwari Plaza, Diamon",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "Subbayya Gari Hotel (Visakhapatnam branch)",
@@ -5885,31 +5952,38 @@
   },
   {
    "n": "HDFC Bank",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Daspalla Hills Pandurangapuram",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Seethammadhara",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Seethammadhara 2",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Siripuram",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Vip Road Balaji Nagar",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Bank Waltair Main Road",
-   "w": false
+   "w": false,
+   "inside": "HDFC Bank"
   },
   {
    "n": "HDFC Life Insurance",
@@ -5925,27 +5999,33 @@
   },
   {
    "n": "ICICI Bank",
-   "w": false
+   "w": false,
+   "inside": "ICICI Bank"
   },
   {
    "n": "ICICI Bank Ram Nagar (Waltair Main Road)",
-   "w": false
+   "w": false,
+   "inside": "ICICI Bank"
   },
   {
    "n": "ICICI Bank Rama Talkies Road (Waltair)",
-   "w": false
+   "w": false,
+   "inside": "ICICI Bank"
   },
   {
    "n": "ICICI Bank Ramnagar Branch",
-   "w": false
+   "w": false,
+   "inside": "ICICI Bank"
   },
   {
    "n": "ICICI Bank Seethammadhara (BS Layout)",
-   "w": false
+   "w": false,
+   "inside": "ICICI Bank"
   },
   {
    "n": "ICICI Bank Seethammadhara (Lansum Oxygen Towers)",
-   "w": false
+   "w": false,
+   "inside": "ICICI Bank"
   },
   {
    "n": "Indian Bank",
@@ -5993,59 +6073,73 @@
   },
   {
    "n": "State Bank of India",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India A U Campus (Andhra University) Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India A U Engineering College Campus Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India APEPDCL Branch Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Commercial Branch Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India MMTC Colony Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India NRI Branch Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India PSB Vizag Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India SARB Visakhapatnam Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Seethammadhara Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Seethammadhara North Extension Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India Siripuram Junction Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India SME Siripuram Junction Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "State Bank of India SPLP B B Waltair Branch",
-   "w": false
+   "w": false,
+   "inside": "State Bank of India"
   },
   {
    "n": "TATA AIA Vizag branch",
@@ -6053,19 +6147,23 @@
   },
   {
    "n": "Union Bank",
-   "w": false
+   "w": false,
+   "inside": "Union Bank"
   },
   {
    "n": "Union Bank of India",
-   "w": false
+   "w": false,
+   "inside": "Union Bank"
   },
   {
    "n": "Union Bank of India Seethammadhara - Vishakhapatnam",
-   "w": false
+   "w": false,
+   "inside": "Union Bank"
   },
   {
    "n": "Union Bank of India Siripuram",
-   "w": false
+   "w": false,
+   "inside": "Union Bank"
   }
  ],
  "simhachalam": [
