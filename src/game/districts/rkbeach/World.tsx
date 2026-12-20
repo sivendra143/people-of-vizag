@@ -1293,7 +1293,25 @@ function wallPlaster(m: THREE.MeshStandardMaterial) {
 }
 
 function OsmGround() {
+  // QA: where the load time goes. renderStart is stamped before the geometry memo below runs, and
+  // progsAtRender/progsAtFirstFrame say how many shader programs were compiled between them: a jump
+  // of dozens is compilation, a flat count is the geometry build.
+  const gl = useThree((s) => s.gl)
+  if (typeof window !== 'undefined') {
+    const qa = (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {})
+    if (!qa.renderStart) {
+      qa.renderStart = performance.now()
+      qa.progsAtRender = gl.info.programs ? gl.info.programs.length : 0
+    }
+  }
   useFrame((s) => {
+    if (typeof window !== 'undefined') {
+      const qa = (window as unknown as Record<string, unknown>).__t as Record<string, number> | undefined
+      if (qa && !qa.firstFrame) {
+        qa.firstFrame = performance.now()
+        qa.progsAtFirstFrame = s.gl.info.programs ? s.gl.info.programs.length : 0
+      }
+    }
     seaTime.value = s.clock.elapsedTime
     const f = s.scene.fog
     if (f) seaHaze.value.copy(f.color)

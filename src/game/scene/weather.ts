@@ -33,9 +33,18 @@ function fetchWeather() {
     .catch(() => {})
     .finally(() => { loading = false })
 }
+/** Not on the boot path. A third-party request during load competes with the world chunk for the
+ *  same connection, and the weather is decoration: the scene renders without it and takes the
+ *  reading when it lands. Idle, with a four second ceiling so it cannot be starved. */
+function scheduleFetch() {
+  if (typeof window === 'undefined') return fetchWeather()
+  const w = window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+  if (w.requestIdleCallback) w.requestIdleCallback(() => fetchWeather(), { timeout: 4000 })
+  else setTimeout(fetchWeather, 2500)
+}
 function subscribe(f: () => void) {
   listeners.add(f)
-  if (!snap || Date.now() - snap.at > TTL) fetchWeather()
+  if (!snap || Date.now() - snap.at > TTL) scheduleFetch()
   const iv = setInterval(fetchWeather, TTL)
   return () => { listeners.delete(f); clearInterval(iv) }
 }
