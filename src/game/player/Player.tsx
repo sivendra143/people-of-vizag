@@ -368,23 +368,24 @@ export function Player() {
         if (qaLook?.yaw != null) look.yaw = qaLook.yaw
         if (qaLook?.pitch != null) look.pitch = qaLook.pitch
       }
-      if (qaPose) {
-        // A pose beats everything else: exact position, exact heading, camera snapped with the body.
-        s.pos.set(qaPose.x, active.def.ground(qaPose.x, qaPose.z), qaPose.z)
-        s.vel.set(0, 0, 0)
-        // pose takes the direction you LOOK. The camera sits behind the head along
-        // (sin yaw, cos yaw) and looks back at it, so the view direction is the negative of that:
-        // a look heading is the player yaw plus half a turn. Without this the pose aims backwards,
-        // which is exactly how a pose frame ends up facing away from the thing it named.
-        look.yaw = qaPose.yaw + Math.PI
-        look.pitch = qaPose.pitch
-        s.camPos.set(qaPose.x, 1.7, qaPose.z)
-      }
       if (!first) {
         look.yaw = p.face + Math.PI
         look.pitch = 0.18
         s.camPos.set(p.x - Math.sin(p.face) * 4.2, 2.2, p.z - Math.cos(p.face) * 4.2)
         s.lookAt.set(p.x, 1.5, p.z)
+      }
+      if (qaPose) {
+        // QA pose, applied LAST so it survives an arrival: a visitor travelling into a district must
+        // still step out facing the street, and the arrival block above sets that heading. Only a
+        // ?pose request (QA capture) reaches this, so a visitor's heading is untouched.
+        s.pos.set(qaPose.x, active.def.ground(qaPose.x, qaPose.z), qaPose.z)
+        s.vel.set(0, 0, 0)
+        // The pose takes the direction you LOOK. The camera sits behind the head along (sin yaw, cos
+        // yaw) and looks back at it, so the view direction is the negative of that: a look heading is
+        // the player yaw plus half a turn. Without this the pose aims backwards.
+        look.yaw = qaPose.yaw + Math.PI
+        look.pitch = qaPose.pitch
+        s.camPos.set(qaPose.x, 1.7, qaPose.z)
       }
       route.path = []
       s.district = game.district
