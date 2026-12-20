@@ -630,6 +630,26 @@ function Ready() {
  * reported zero meshes inspected on two districts with the scene plainly drawn, which is the same
  * as reporting nothing. Here the scene comes from the canvas itself, so the hook cannot be blind.
  */
+/** QA: keep the shader compiler's own words. A material that fails to compile draws nothing, and
+ *  the only place the reason appears is the renderer's debug hook, which is invisible to a task agent
+ *  reading the page. This puts the last few failures on window for QA to read. */
+function ShaderErrorHook() {
+  const gl = useThree((s) => s.gl)
+  useEffect(() => {
+    const w = window as unknown as { __shaderErrors?: unknown[] }
+    gl.debug.onShaderError = (_gl, program, vs, fs) => {
+      const log = _gl.getProgramInfoLog(program) ?? ''
+      const vlog = _gl.getShaderInfoLog(vs) ?? ''
+      const flog = _gl.getShaderInfoLog(fs) ?? ''
+      w.__shaderErrors = [...((w.__shaderErrors as unknown[]) ?? []).slice(-4), { log, vlog, flog }]
+    }
+    return () => {
+      gl.debug.onShaderError = null
+    }
+  }, [gl])
+  return null
+}
+
 function GeoAuditHook() {
   const scene = useThree((s) => s.scene)
   useEffect(() => {
@@ -1117,6 +1137,7 @@ export default function Game() {
         <IntroDrawDistance />
         <FrameBudgetGuard />
         {!emergency && <ShadowThrottle />}
+        <ShaderErrorHook />
         <SceneAudit />
         <DrawIdPass />
         <QaBackground />
