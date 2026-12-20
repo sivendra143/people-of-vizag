@@ -935,15 +935,34 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
   float dado = step(1.2, wy) * (1.0 - step(1.9, wy));
   vec3 dadoCol = vVar > 1.5 ? vec3(0.21, 0.28, 0.26) : vec3(0.44, 0.24, 0.14);
   diffuseColor.rgb = mix(diffuseColor.rgb, dadoCol, dado * 0.85);
-  float shutX = step(0.22, f.x) * (1.0 - step(0.78, f.x));
-  float shutY = step(0.10, wy) * (1.0 - step(2.62, wy));
-  float shut = shutX * shutY;
-  vec3 shutCol = mix(vec3(0.15, 0.16, 0.17), vec3(0.19, 0.20, 0.21), step(0.5, vVar));
-  diffuseColor.rgb = mix(diffuseColor.rgb, shutCol, shut * 0.92);
-  // Nameboard band: blank, contrasting, at the height a shop sign hangs.
-  float nb = step(2.9, wy) * (1.0 - step(3.5, wy));
-  vec3 nbCol = vVar > 1.5 ? vec3(0.14, 0.16, 0.22) : vec3(0.40, 0.11, 0.10);
-  diffuseColor.rgb = mix(diffuseColor.rgb, nbCol, nb * 0.9);
+  // The opening: gfU across the bay, gfV up it, 0 to 1 inside the reveal. Bay width, opening height
+  // and board height all move with the building's variant, so a row of shops is not a row of identical
+  // bays; the bay count follows the cell size each building already carries.
+  float gfA = 0.20 + vVar * 0.03;
+  float gfB = 0.80 - vVar * 0.03;
+  float gfTop = 2.42 + vVar * 0.10;
+  float gfU = (f.x - gfA) / (gfB - gfA);
+  float gfV = (wy - 0.10) / (gfTop - 0.10);
+  float gfOpen = step(0.0, gfU) * step(gfU, 1.0) * step(0.0, gfV) * step(gfV, 1.0);
+  // Rolling shutter: slats about 9 cm apart with a darker gap. No geometry.
+  float gfSlat = step(0.45, fract(wy / 0.09));
+  vec3 gfShut = vec3(0.17, 0.18, 0.19) * (0.80 + 0.20 * gfSlat);
+  diffuseColor.rgb = mix(diffuseColor.rgb, gfShut, gfOpen);
+  // Reveal bead round the opening and the shadow across its head: the cue that makes a shutter read as
+  // set back rather than painted on.
+  float gfBead = gfOpen * min(step(gfU, 0.055) + step(0.945, gfU) + step(0.955, gfV), 1.0);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.60, 0.56), gfBead);
+  float gfHead = gfOpen * step(0.86, gfV) * (1.0 - step(0.955, gfV));
+  diffuseColor.rgb *= 1.0 - gfHead * 0.55;
+  // Nameboard: a board colour, not the wall tone, with a lit top edge and a shadow under it.
+  float gfLo = gfTop + 0.30;
+  float gfHi = gfLo + 0.50 + vVar * 0.08;
+  float gfNb = step(gfLo, wy) * (1.0 - step(gfHi, wy));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.88, 0.84, 0.72), gfNb * 0.95);
+  float gfNbTop = step(gfHi - 0.06, wy) * (1.0 - step(gfHi, wy));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.95, 0.88), gfNbTop * gfNb);
+  float gfNbUnder = step(gfLo - 0.07, wy) * (1.0 - step(gfLo, wy));
+  diffuseColor.rgb *= 1.0 - gfNbUnder * 0.45;
 }`,
             )
         }
