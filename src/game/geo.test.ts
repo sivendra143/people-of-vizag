@@ -40,11 +40,11 @@ describe('dockLabel', () => {
     expect(dockLabel(43, 82, true)).toBe('43 OF 82 WALKABLE')
   })
 
-  it('shows one number to a visitor', () => {
-    expect(dockLabel(43, 82, false)).toBe('43')
+  it('shows a visitor how many of how many', () => {
+    expect(dockLabel(43, 82, false)).toBe('43 OF 82')
   })
 
-  it('never shows a fraction a visitor would read as places they can visit', () => {
-    expect(dockLabel(43, 82, false)).not.toMatch(/OF|WALKABLE/)
+  it('never claims a fraction is all walkable without saying so', () => {
+    expect(dockLabel(43, 82, false)).not.toMatch(/WALKABLE/)
   })
 })
