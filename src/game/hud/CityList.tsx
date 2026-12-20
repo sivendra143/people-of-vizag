@@ -281,8 +281,8 @@ export function CityList() {
             and nothing more. */}
         {!me && (
           <p className="city-guest">
-            <b>You are walking as a guest.</b> Every district below is open, and its residents are already in it.
-            Make yourself visible when you want people to see you.
+            <b>You are walking as a guest.</b> Some districts are still going in. The ones that are open
+            have their residents in them already. Make yourself visible when you want people to see you.
           </p>
         )}
 
