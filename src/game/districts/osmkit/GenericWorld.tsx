@@ -2,7 +2,7 @@
 
 import * as THREE from 'three'
 import { Suspense, lazy, useEffect, useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { Portal } from '../../world/Portal'
 import { plane } from '../../geometry'
 import { poly, ribbon, merged, flat, texFlat, windowTex, wallPlaster, sandMap } from './kit'
@@ -388,6 +388,60 @@ function ZoneBusShelter({ s }: { s: ZoneShelter }) {
 }
 
 export function GenericWorld({ data, portal, zone }: { data: DistrictData; portal: { x: number; z: number; face: number }; zone?: Zone }) {
+  // QA: ?qaosm=1 exposes the lights and the materials of an OSM district, because the black
+  // facades show here and ?comp=1 only exists in RK Beach. Read-only except paint() and hemi(),
+  // which are how a probe tells an unlit face from a missing colour.
+  const { scene } = useThree()
+  useEffect(() => {
+    if (typeof window === 'undefined' || !new URLSearchParams(window.location.search).has('qaosm')) return
+    const w = window as unknown as Record<string, unknown>
+    const lights = () => {
+      const out: { t: string; i: number; c: string }[] = []
+      scene.traverse((o) => {
+        const l = o as unknown as THREE.Light
+        if (l.isLight) out.push({ t: l.type, i: l.intensity, c: '#' + l.color.getHexString() })
+      })
+      return out
+    }
+    w.__osm = {
+      lights,
+      mats: () => {
+        const seen = new Map<string, number>()
+        scene.traverse((o) => {
+          const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
+          for (const x of Array.isArray(m) ? m : m ? [m] : []) {
+            const s = x as THREE.MeshStandardMaterial
+            const k = `${x.type} color=${s.color ? '#' + s.color.getHexString() : '-'} vc=${!!s.vertexColors} map=${!!s.map}`
+            seen.set(k, (seen.get(k) ?? 0) + 1)
+          }
+        })
+        return [...seen.entries()]
+      },
+      paint: (hex: string) => {
+        let n = 0
+        scene.traverse((o) => {
+          const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial
+          if (m && m.color && !m.vertexColors && m.color.getHex() < 0x111111) {
+            m.color.set(hex)
+            m.needsUpdate = true
+            n++
+          }
+        })
+        return n
+      },
+      hemi: (v: number) => {
+        let n = 0
+        scene.traverse((o) => {
+          const l = o as unknown as THREE.HemisphereLight
+          if (l.isHemisphereLight) {
+            l.intensity = v
+            n++
+          }
+        })
+        return n
+      },
+    }
+  }, [scene])
   useFrame((s) => {
     seaTime.value = s.clock.elapsedTime
   })
