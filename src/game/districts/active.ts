@@ -388,6 +388,47 @@ if (typeof window !== 'undefined')
       .map((b) => ({ min: b.min.map((v) => +v.toFixed(1)), max: b.max.map((v) => +v.toFixed(1)) }))
     return { at: [x, z], blocked: !!d.blocked?.(x, z), hits, snapped: snapLand(x, z, r).map((v) => +v.toFixed(1)) }
   }
+/**
+ * QA: how much of a district's own box a visitor can actually stand on.
+ *
+ * The question this answers is not about place data. A district's box is the extent its landmarks
+ * claim; the built world inside it may be a small part of that, and a place row is only reachable if
+ * there is ground to walk on where it stands. A grid across the box, asked of the same walkable() an
+ * arrival asks, is the honest version: it measures what a body can do, not what the geometry claims.
+ */
+if (typeof window !== 'undefined')
+  (window as unknown as { __cov?: unknown }).__cov = (n = 40, pts?: [number, number][]) => {
+    const d = active.def
+    if (!d || !d.bbox) return null
+    const [x0, x1, z0, z1] = d.bbox as [number, number, number, number]
+    let ok = 0
+    let tot = 0
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < n; j++) {
+        tot++
+        if (walkable(x0 + ((x1 - x0) * (i + 0.5)) / n, z0 + ((z1 - z0) * (j + 0.5)) / n, 0.6)) ok++
+      }
+    let inside = 0
+    let outside = 0
+    for (const [px, pz] of pts ?? []) {
+      if (!Number.isFinite(px) || !Number.isFinite(pz)) continue
+      if (px < x0 || px > x1 || pz < z0 || pz > z1) continue
+      if (walkable(px, pz, 0.6)) inside++
+      else outside++
+    }
+    return {
+      id: d.id,
+      box: [x0, x1, z0, z1].map((v) => +v.toFixed(0)),
+      boxAreaKm2: +(((x1 - x0) * (z1 - z0)) / 1e6).toFixed(2),
+      grid: n,
+      samples: tot,
+      walkableSamples: ok,
+      walkableFrac: +(ok / tot).toFixed(3),
+      placesInBox: inside + outside,
+      placesWalkable: inside,
+      placesNotWalkable: outside,
+    }
+  }
 if (typeof window !== 'undefined')
   (window as unknown as { __boxes?: unknown }).__boxes = () =>
     active.def.colliders.map((b) => ({ min: b.min.map((v) => +v.toFixed(1)), max: b.max.map((v) => +v.toFixed(1)) }))
