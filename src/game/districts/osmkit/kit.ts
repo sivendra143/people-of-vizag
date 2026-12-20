@@ -36,19 +36,25 @@ export function sandTex() {
  * the wall instead of the glass. Everything added here is detail inside that frame: a reveal, a sill
  * with its own shadow, a glass gradient, a frame bead and a grain in the plaster.
  */
-export function windowTex() {
-  const S = 512
+export function windowTex(S = 1024) {
+  // 1024 rather than 512: one tile is one 3.2 m room, so 512 gave 160 px per metre and a facade three
+  // metres away was already at the top of its detail. At 1024 it is 320 px per metre. The tile is
+  // generated at runtime, so this costs no download and about 5 MB of texture memory, not shipped bytes.
   const c = document.createElement('canvas')
   c.width = c.height = S
   const g = c.getContext('2d')!
   const px = (v: number) => v * S
   g.fillStyle = '#FFFFFF'
   g.fillRect(0, 0, S, S)
-  // plaster grain: a light tooth, so a wall at three metres is not one flat value
+  // plaster grain: a light tooth, so a wall at three metres is not one flat value. Count and rect size
+  // follow the tile size, so the grain stays the same physical size (about a centimetre) at either
+  // resolution instead of turning into visible speckle.
   const r = rng(4471)
-  for (let i = 0; i < 26000; i++) {
+  const grain = Math.round(26000 * (S / 512) * (S / 512))
+  const dot = 1.6 * (S / 512)
+  for (let i = 0; i < grain; i++) {
     g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.035)'
-    g.fillRect(r() * S, r() * S, 1.6, 1.6)
+    g.fillRect(r() * S, r() * S, dot, dot)
   }
   // floor band under the window
   g.fillStyle = 'rgba(0,0,0,0.10)'
