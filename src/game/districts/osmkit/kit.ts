@@ -85,6 +85,18 @@ export function windowTex(S = 1024) {
   grd.addColorStop(1, 'rgba(60,80,100,0.05)')
   g.fillStyle = grd
   g.fillRect(px(0.278), px(0.215), px(0.444), px(0.461))
+  // Recess: a shadow under the head of the reveal and down its sides, so the glass sits behind the
+  // wall rather than on it. This is the cue the eye reads as depth at ten metres.
+  g.fillStyle = 'rgba(0,0,0,0.34)'
+  g.fillRect(px(0.266), px(0.203), px(0.468), px(0.022))
+  g.fillStyle = 'rgba(0,0,0,0.16)'
+  g.fillRect(px(0.266), px(0.203), px(0.014), px(0.485))
+  g.fillRect(px(0.720), px(0.203), px(0.014), px(0.485))
+  // Sill: a light top face that catches the sky, and the shadow it throws down the wall.
+  g.fillStyle = 'rgba(255,255,255,0.62)'
+  g.fillRect(px(0.258), px(0.690), px(0.484), px(0.012))
+  g.fillStyle = 'rgba(0,0,0,0.22)'
+  g.fillRect(px(0.258), px(0.702), px(0.484), px(0.016))
   // frame bead and centre mullion
   g.fillStyle = 'rgba(0,0,0,0.35)'
   g.fillRect(px(0.266), px(0.203), px(0.468), px(0.010))

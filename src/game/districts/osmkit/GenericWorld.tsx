@@ -540,7 +540,10 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
           // Window rhythm and variant, chosen per footprint from its own position, so they are stable
           // across loads and two neighbours rarely share one.
           const hsh = Math.abs(Math.sin(b.p[0][0] * 12.9898 + b.p[0][1] * 78.233)) % 1
-          const cell = [2.8, 3.2, 3.6][Math.floor(hsh * 3)]
+          // One window cell size for every building. Varying it per building made each row sit at its
+          // own floor height, so neighbours' windows interleaved and the wall read as broken; rows and
+          // columns line up only if the cell is the same everywhere.
+          const cell = 3.2
           const uvs = part.getAttribute('uv') as THREE.BufferAttribute
           for (let k = 0; k < uvs.count; k++) uvs.setXY(k, uvs.getX(k) * (3.2 / cell), uvs.getY(k) * (3.2 / cell))
           // Painted band on every front wide enough to carry one, not on one building in three.

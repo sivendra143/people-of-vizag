@@ -111,7 +111,8 @@ function buildTileGeometry(d: TileJson) {
     // Window rhythm: the wall texture is one room per 3.2 m cell, so scaling a building's UVs moves
     // its floor height and window spacing. Three rhythms, chosen per building, so a row of shops does
     // not read as one repeated building.
-    const cell = [2.8, 3.2, 3.6][Math.floor(hash(i * 5 + 9) * 3)]
+    // One cell size everywhere: rows line up between neighbours only if the floor height is shared.
+    const cell = 3.2
     // Band on every building whose front is wide enough to carry one, not on one in three: a painted
     // band is what a Vizag commercial frontage has, and picking it at random left most streets without.
     let bw = 0
