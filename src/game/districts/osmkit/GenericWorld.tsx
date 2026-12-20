@@ -907,6 +907,17 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
           sh.vertexShader = sh.vertexShader
             .replace('#include <common>', '#include <common>\nattribute float aVar;\nvarying float vVar;\nvarying vec3 vWPos;')
             .replace('#include <begin_vertex>', '#include <begin_vertex>\nvVar = aVar;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;')
+            .replace('#include <uv_vertex>', `#include <uv_vertex>
+  {
+    // Window rows are anchored to the ground, not to this building's own roof. ExtrudeGeometry gives a
+    // side face v = 1 - its own height, so two neighbours of different heights started their rows at
+    // different heights and their windows interleaved. u runs along the face in world metres, v runs up
+    // from the nameboard band, and the 3.2 m division is the same cell windowTex is drawn at.
+    vec3 wq = (modelMatrix * vec4(position, 1.0)).xyz;
+    vec3 wn = normalize(mat3(modelMatrix) * normal);
+    float du = abs(wn.x) >= abs(wn.z) ? wq.z : wq.x;
+    vMapUv = vec2(du, wq.y - 2.9) / 3.2;
+  }`)
           sh.fragmentShader = sh.fragmentShader
             .replace('#include <common>', '#include <common>\nvarying float vVar;\nvarying vec3 vWPos;')
             .replace(
