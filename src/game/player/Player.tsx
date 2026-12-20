@@ -240,6 +240,19 @@ export function Player() {
     }
   }, [])
 
+  // QA: ?qaosm=1 exposes the same collision readout in a production build, because the walk-through
+  // a wall was reported on the live site and a dev-only hook cannot see it there.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !new URLSearchParams(window.location.search).has('qaosm')) return
+    ;(window as unknown as { __coll?: unknown }).__coll = {
+      pos: () => st.current.pos.toArray().map((n) => +n.toFixed(2)),
+      contacts: (x: number, z: number, r = RADIUS) => contactsAt(x, z, r),
+      colliderCount: () => active.def.colliders.length,
+      blockedAt: (x: number, z: number) => !!active.def.blocked?.(x, z),
+      solidAt: (x: number, z: number) => insideSolid(x, 1, z),
+    }
+  }, [])
+
   // Dev-only hook for scripted screenshots / debugging.
   useEffect(() => {
     if (process.env.NODE_ENV === 'production') return
