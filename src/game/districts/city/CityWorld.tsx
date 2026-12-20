@@ -1882,17 +1882,29 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   float plinth = 1.0 - step(1.2, wy);
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.70, plinth);
   float dado = step(1.2, wy) * (1.0 - step(1.9, wy));
-  vec3 dadoCol = vVar > 1.5 ? vec3(0.21, 0.28, 0.26) : vec3(0.44, 0.24, 0.14);
-  diffuseColor.rgb = mix(diffuseColor.rgb, dadoCol, dado * 0.85);
-  float shutX = step(0.22, f.x) * (1.0 - step(0.78, f.x));
-  float shutY = step(0.10, wy) * (1.0 - step(2.62, wy));
-  float shut = shutX * shutY;
-  vec3 shutCol = mix(vec3(0.15, 0.16, 0.17), vec3(0.19, 0.20, 0.21), step(0.5, vVar));
-  diffuseColor.rgb = mix(diffuseColor.rgb, shutCol, shut * 0.92);
-  // Nameboard band: blank, contrasting, at the height a shop sign hangs.
+  vec3 dadoCol = vVar > 1.5 ? vec3(0.13, 0.26, 0.24) : vec3(0.50, 0.21, 0.10);
+  diffuseColor.rgb = mix(diffuseColor.rgb, dadoCol, dado * 0.95);
+  // The opening: u across the bay, v up it, both 0 to 1 inside the reveal.
+  float u = (f.x - 0.22) / 0.56;
+  float v = (wy - 0.10) / 2.52;
+  float inOpen = step(0.0, u) * step(u, 1.0) * step(0.0, v) * step(v, 1.0);
+  // Rolling shutter: slats about 9 cm apart with a darker gap, no geometry.
+  float slat = step(0.45, fract(wy / 0.09));
+  vec3 shut = vec3(0.17, 0.18, 0.19) * (0.80 + 0.20 * slat);
+  diffuseColor.rgb = mix(diffuseColor.rgb, shut, inOpen);
+  // Reveal bead round the opening and the shadow it throws across the head. This is what makes the
+  // shutter read as set back rather than painted on: a flush panel never will.
+  float bead = inOpen * min(step(u, 0.055) + step(0.945, u) + step(0.955, v), 1.0);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.60, 0.56), bead);
+  float head = inOpen * step(0.86, v) * (1.0 - step(0.955, v));
+  diffuseColor.rgb *= 1.0 - head * 0.55;
+  // Nameboard: a board colour, not the wall tone, with a lit top edge and a shadow beneath it.
   float nb = step(2.9, wy) * (1.0 - step(3.5, wy));
-  vec3 nbCol = vVar > 1.5 ? vec3(0.14, 0.16, 0.22) : vec3(0.40, 0.11, 0.10);
-  diffuseColor.rgb = mix(diffuseColor.rgb, nbCol, nb * 0.9);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.88, 0.84, 0.72), nb * 0.95);
+  float nbTop = step(3.42, wy) * (1.0 - step(3.5, wy));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.95, 0.88), nbTop * nb);
+  float nbUnder = step(2.83, wy) * (1.0 - step(2.9, wy));
+  diffuseColor.rgb *= 1.0 - nbUnder * 0.45;
 }`,
       )
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
