@@ -888,13 +888,20 @@ export function Player() {
             // shows the wall from the street, which is what a third-person camera is for. Only when
             // there is no room at all to stand behind him does the old cull still apply.
             const pull = near.distance - 0.3
-            if (pull >= 1.2 && pull < d - 0.05) {
+            if (pull >= 0.9 && pull < d - 0.05) {
               d = pull
               continue
             }
             // The promenade edge is one assembly: wall body, cap, panels and railing. Hiding only the
             // mesh the ray happened to hit exposed the apron behind it and cut the player at the hip
             // instead of the thigh, so the whole named set goes together.
+            // If the object has no name the group lookup below cannot hide it, and the camera then stays
+            // inside whatever it is - which is what the portal arch did at MVP Colony's plaza. Hide the
+            // object that was actually hit as well, so an unnamed assembly still gets out of the way.
+            if (!near.object.name && near.object.visible) {
+              near.object.visible = false
+              culled.current.push(near.object)
+            }
             const tag = near.object.name
             if (tag) {
               for (const o of scene.children) {
