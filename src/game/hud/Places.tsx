@@ -14,7 +14,7 @@ import { dockLabel } from './dockLabel'
 import { player } from '../people/bodies'
 import { active, getDistrict, planArrival, walkable as walkableAt, sightClear, setQaRoadGate } from '../districts/active'
 import standsRaw from '../districts/osmkit/stands.json'
-import { districtStands } from './standTable'
+import { districtStands, generatedStand } from './standTable'
 import { ensureTile } from '../districts/tiles'
 import { ensureExtraPlaces, extraPlaces } from '../placeIndex'
 import { pendingMove } from '../player/input'
@@ -43,7 +43,10 @@ const standKey = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '')
 /** The authored stand point for a row, or null when the row has none. */
 function standFor(district: string, name: string): Stand | null {
   const s = districtStands(district, STANDS[district])?.[standKey(name)]
-  return s && Number.isFinite(s.x) && Number.isFinite(s.z) ? s : null
+  if (s && Number.isFinite(s.x) && Number.isFinite(s.z)) return s
+  // A generated stand is the fallback for a place nobody placed by hand, never a replacement: the
+  // hand-placed table above wins wherever it has an entry.
+  return generatedStand(district, name)
 }
 
 /**
@@ -573,6 +576,9 @@ export function Places() {
     for (const [n, c, x, z] of extraPlaces(district)) {
       const k = foldKey(n)
       if (!k || known.has(k)) continue
+      // No stand, no row. A place on the panel that a visitor cannot walk to is the thing this panel
+      // is trying to stop doing, and a generated stand counts exactly as far as a hand-placed one.
+      if (!standFor(district, n)) continue
       known.add(k)
       rows.push({ n, c, lm: { x, z, r: 6 } })
     }

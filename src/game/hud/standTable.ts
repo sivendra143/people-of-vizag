@@ -43,3 +43,33 @@ export function districtStands<T extends Stand>(district: string, table: Record<
   cache.set(district, out as Record<string, Stand>)
   return out
 }
+
+/**
+ * Generated stands, from a run of the stand generator against the live world.
+ *
+ * A generated stand is a fallback, never a replacement: `standFor` asks the hand-placed table first
+ * and only calls here when that table has nothing for the name. Each entry is [x, z, road], where road
+ * is the distance to the nearest OSM road centreline in the district's own data - a footpath recorded
+ * separately in OSM is not counted, which is why the number travels with the row rather than being
+ * recomputed by whoever reads it.
+ */
+import generated from '../districts/osmkit/stands-generated.json'
+
+const GEN_BUILD = 'gen-2026-12-20'
+const genCache = new Map<string, Record<string, [number, number, number]>>()
+
+function genTable(district: string): Record<string, [number, number, number]> {
+  const hit = genCache.get(district)
+  if (hit) return hit
+  const all = generated as unknown as Record<string, Record<string, [number, number, number]> | string>
+  const t = all[district]
+  const out = t && typeof t === 'object' ? t : {}
+  genCache.set(district, out)
+  return out
+}
+
+export function generatedStand(district: string, name: string): Stand | null {
+  const e = genTable(district)[name.toLowerCase().replace(/[^a-z0-9]+/g, '')]
+  if (!e || !Number.isFinite(e[0]) || !Number.isFinite(e[1])) return null
+  return { x: e[0], z: e[1], gen: { rule: 'generated: nearest walkable ground with a clear sight line to the place', d: 0, gap: null, build: GEN_BUILD } }
+}
