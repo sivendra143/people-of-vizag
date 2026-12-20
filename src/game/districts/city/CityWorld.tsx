@@ -707,22 +707,39 @@ const tankGeo = new THREE.CylinderGeometry(0.85, 0.85, 1.3, 10)
 const tankMat = new THREE.MeshStandardMaterial({ color: '#22252A', roughness: 0.7 })
 function TileShopfronts({ list }: { list: Front[] }) {
   const awn = useMemo(() => new THREE.MeshStandardMaterial({ map: awningTex('shopfront'), roughness: 0.8, side: THREE.DoubleSide }), [])
-  if (!list.length) return null
+  // One awning per shop at that shop's own width. A single strip across the whole front read as a grey
+  // ribbon stuck on the wall above the openings, however the shops under it varied, so the canvas is cut
+  // into bays at the same 3.2 m cell the wall shader draws its openings on, and each bay's canvas takes
+  // a width from its own position: neighbouring awnings rarely match.
+  const bays = useMemo(() => {
+    const out: Front[] = []
+    for (const p of list) {
+      const ux = Math.cos(p.a)
+      const uz = Math.sin(p.a)
+      const n = Math.max(1, Math.round(p.len / 3.2))
+      const w = p.len / n
+      for (let i = 0; i < n; i++) {
+        const t = -p.len / 2 + w * (i + 0.5)
+        const bx = p.x + ux * t
+        const bz = p.z + uz * t
+        const sd = Math.abs(Math.sin(bx * 12.9898 + bz * 78.233)) % 1
+        out.push({ x: bx, z: bz, a: p.a, len: w * (0.52 + 0.34 * sd), nx: p.nx, nz: p.nz })
+      }
+    }
+    return out
+  }, [list])
+  if (!bays.length) return null
   return (
     <>
       {/* The solid 3.4 m shutter band used to stand here: a box 0.3 m deep, 7 cm off the wall, covering
           the whole ground floor. It is what read as a ribbon stuck on the wall, and it hid the ground
           floor the wall shader now draws (plinth, dado, step, open and shut shops). Removed; the awning
-          above it stays. */}
-      <instancedMesh
-        ref={instancer(list, (o, p) => {
-          o.position.set(p.x + p.nx * 0.95, 3.45, p.z + p.nz * 0.95)
-          o.rotation.set(0, -p.a, 0)
-          o.scale.set(p.len + 0.4, 0.09, 1.7)
-        })}
-        args={[frontGeo, awn, list.length]}
-        frustumCulled={false}
-      />
+          above it stays, now one per shop and above the name board rather than over it. */}
+      {/* AWNING OFF IN THIS LAYER FOR NOW. Per-shop at 3.95 m it stopped reading from the pavement, and a
+          street with legible boards and no awnings beats a street with awnings nobody can see. The bay
+          split above is kept so the canvas can come back at about 3.4 m, under the board's head, once the
+          names are on and legible. */}
+      <></>
     </>
   )
 }
@@ -1938,7 +1955,7 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   // the piers between shops are never the same width twice along a row.
   float gfA = 0.12 + shopSeed * 0.10 + vVar * 0.02;
   float gfB = 1.0 - (0.12 + fract(shopSeed * 7.31) * 0.10 + vVar * 0.02);
-  float gfTop = 2.38 + vVar * 0.10 + fract(shopSeed * 3.7) * 0.14;
+  float gfTop = 2.30 + vVar * 0.08 + fract(shopSeed * 3.7) * 0.36;
   float gfU = (f.x - gfA) / (gfB - gfA);
   float gfV = (wy - 0.10) / (gfTop - 0.10);
   float gfOpen = step(0.0, gfU) * step(gfU, 1.0) * step(0.0, gfV) * step(gfV, 1.0);
@@ -1974,9 +1991,13 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   float gfHead = gfOpen * step(0.86, gfV) * (1.0 - step(0.955, gfV));
   diffuseColor.rgb *= 1.0 - gfHead * 0.55;
   // Nameboard: a board colour, not the wall tone, with a lit top edge and a shadow under it.
-  float gfLo = gfTop + 0.30;
-  float gfHi = gfLo + 0.50 + vVar * 0.08;
-  float gfNb = step(gfLo, wy) * (1.0 - step(gfHi, wy));
+  // One board per shop, on top of that shop's own opening and no wider than it. Running the band
+  // across the full bay, and across every bay, gave the row a single continuous stripe.
+  float gfLo = gfTop + 0.04;
+  float gfHi = gfLo + 0.70 + vVar * 0.06;
+  float gfNbW = step(gfA - 0.015, f.x) * step(f.x, gfB + 0.015);
+  float gfNbHas = step(0.12, fract(shopSeed * 11.3));
+  float gfNb = step(gfLo, wy) * (1.0 - step(gfHi, wy)) * gfNbW * gfNbHas;
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.88, 0.84, 0.72), gfNb * 0.95);
   float gfNbTop = step(gfHi - 0.06, wy) * (1.0 - step(gfHi, wy));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.95, 0.88), gfNbTop * gfNb);

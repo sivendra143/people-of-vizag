@@ -594,7 +594,8 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       // already decides each bay's opening width from that bay's own seed, so each awning follows the
       // same seed and the same 3.2 m cell: it spans its own opening and stops at its own pier.
       const out = 2.0
-      const y0 = Math.min(b.h - 0.4, 3.6)
+      // Just above the name board's head: low enough to read as a shop awning from the pavement.
+      const y0 = Math.min(b.h - 0.4, 3.45)
       const y1 = y0 - 1.0
       const pale = new THREE.Color('#F0E9DA')
       const hshA = Math.abs(Math.sin(b.p[0][0] * 12.9898 + b.p[0][1] * 78.233)) % 1
@@ -1012,7 +1013,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
   // the piers between shops are never the same width twice along a row.
   float gfA = 0.12 + shopSeed * 0.10 + vVar * 0.02;
   float gfB = 1.0 - (0.12 + fract(shopSeed * 7.31) * 0.10 + vVar * 0.02);
-  float gfTop = 2.38 + vVar * 0.10 + fract(shopSeed * 3.7) * 0.14;
+  float gfTop = 2.30 + vVar * 0.08 + fract(shopSeed * 3.7) * 0.36;
   float gfU = (f.x - gfA) / (gfB - gfA);
   float gfV = (wy - 0.10) / (gfTop - 0.10);
   float gfOpen = step(0.0, gfU) * step(gfU, 1.0) * step(0.0, gfV) * step(gfV, 1.0);
@@ -1047,10 +1048,14 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.60, 0.56), gfBead);
   float gfHead = gfOpen * step(0.86, gfV) * (1.0 - step(0.955, gfV));
   diffuseColor.rgb *= 1.0 - gfHead * 0.55;
-  // Nameboard: a board colour, not the wall tone, with a lit top edge and a shadow under it.
-  float gfLo = gfTop + 0.30;
-  float gfHi = gfLo + 0.50 + vVar * 0.08;
-  float gfNb = step(gfLo, wy) * (1.0 - step(gfHi, wy));
+  // Nameboard: one board per shop, sitting on top of that shop's own opening and no wider than it.
+  // It used to run the full width of the bay and across every bay, so a row of shops carried one
+  // continuous band, which read as a ribbon stuck on the wall rather than a sign over a door.
+  float gfLo = gfTop + 0.04;
+  float gfHi = gfLo + 0.70 + vVar * 0.06;
+  float gfNbW = step(gfA - 0.015, f.x) * step(f.x, gfB + 0.015);
+  float gfNbHas = step(0.12, fract(shopSeed * 11.3));
+  float gfNb = step(gfLo, wy) * (1.0 - step(gfHi, wy)) * gfNbW * gfNbHas;
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.88, 0.84, 0.72), gfNb * 0.95);
   float gfNbTop = step(gfHi - 0.06, wy) * (1.0 - step(gfHi, wy));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.95, 0.88), gfNbTop * gfNb);
