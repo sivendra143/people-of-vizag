@@ -7,6 +7,7 @@ import { requestLook } from '../player/input'
 import { useGame } from '../store'
 import { useNet } from '../net/useNet'
 import { isTouch } from '../device'
+import { prefetchWhenIdle } from '../districts/prefetch'
 
 /**
  * THE CITY — every district in one screen.
@@ -135,6 +136,18 @@ export function CityList() {
   }
   const go = (id: DistrictId) => startTravel(id)
 
+  /**
+   * Warm a district's chunk while the visitor is reading the list, never before it opens: someone
+   * who never opens the city list downloads nothing extra, and someone who opens it and closes it
+   * still only spends the bandwidth of the first district. Hover and keyboard focus move the
+   * prefetch to whichever district they are actually considering.
+   */
+  useEffect(() => {
+    if (!open || !choices.length) return
+    prefetchWhenIdle(choices[0].id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
   useEffect(() => {
     if (!QA_CITY) return
     const t = setTimeout(() => useGame.getState().setCityOpen(true), 1200)
@@ -229,7 +242,12 @@ export function CityList() {
                 className={`city-tile${on ? ' city-tile--sel' : ''}${isHere ? ' city-tile--here' : ''}`}
                 style={{ ['--accent' as string]: d.accent }}
                 disabled={!d.built || isHere}
-                onMouseEnter={() => idx >= 0 && setSel(idx)}
+                onMouseEnter={() => {
+                  if (idx < 0) return
+                  setSel(idx)
+                  prefetchWhenIdle(d.id)
+                }}
+                onFocus={() => idx >= 0 && prefetchWhenIdle(d.id)}
                 onClick={() => go(d.id)}
                 aria-current={isHere ? 'true' : undefined}
               >

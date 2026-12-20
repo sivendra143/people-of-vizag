@@ -37,6 +37,16 @@ const LOADERS: Record<OsmSlug, () => Promise<{ default: unknown }>> = {
 type Built = ReturnType<typeof makeOsmDistrict>
 const loaded = new Map<string, Built>()
 export const getOsm = (slug: string) => loaded.get(slug)
+/**
+ * Fetch a district's data chunk without building it. The build is 46 ms and caches; the download is
+ * the 688 ms that a warm visit spends on the dynamic import and a cold one spends on nineteen
+ * seconds. This is only the file.
+ */
+export async function prefetchOsm(slug: string): Promise<void> {
+  if (!isOsmSlug(slug) || loaded.has(slug)) return
+  await LOADERS[slug]()
+}
+
 export async function loadOsm(slug: string): Promise<void> {
   if (!isOsmSlug(slug) || loaded.has(slug)) return
   // QA: opening a second district took nineteen seconds on the live build, and the file is 395 KB,
