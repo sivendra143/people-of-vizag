@@ -9017,3 +9017,17 @@ body:has(.city) .osm-credit {
   letter-spacing: 0.06em;
   cursor: var(--cur-link);
 }
+
+/* The Places dock's empty line had no styling at all, so it drew as bare white text over the
+   street and could not be read on paving. Same treatment as the HUD's other chips. */
+.places-empty {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  max-width: 62vw;
+  background: var(--ink);
+  border-left: 4px solid var(--saffron);
+  color: var(--cream);
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  line-height: 1.3;
+}

@@ -250,7 +250,7 @@ export function CityList() {
         <div className="thin-note" role="status">
           <span className="thin-note-t">
             <b>{districtInfo(here).title} IS STILL BEING BUILT</b>
-            <span>Streets are here. Shops, landmarks and people are still going in.</span>
+            <span>The streets are laid out but not lit yet, and the shops, landmarks and people are still going in.</span>
           </span>
           <button className="thin-note-b" onClick={() => startTravel(backTo.current)}>
             BACK TO {back.title}
