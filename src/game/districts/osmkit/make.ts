@@ -63,6 +63,17 @@ export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zon
         const h = m.half ?? 3
         return { min: [m.x - h, 0, m.z - h] as [number, number, number], max: [m.x + h, 20, m.z + h] as [number, number, number] }
       }),
+      // Filler massing is drawn as one solid box per patch (GenericWorld) and carried no collider, so
+      // a visitor walked through the walls of exactly the blocks that fill the gaps between OSM
+      // buildings: Jagadamba measured 0 of 76 drawn wall points solid against 15,863 colliders cut
+      // from its OSM footprints. Each patch is drawn as w x h x d at (x, z), so the collider is that
+      // same box and nothing more. No bounding box round a block plan, so no doorway is sealed (a
+      // patch has no doorway); and no double count, because the filler file places every patch more
+      // than 12 m from any OSM polygon by construction.
+      ...(zone?.filler ?? []).map((f) => ({
+        min: [f.x - f.w / 2, 0, f.z - f.d / 2] as [number, number, number],
+        max: [f.x + f.w / 2, f.h, f.z + f.d / 2] as [number, number, number],
+      })),
     ],
     ground: () => 0,
     blocked: (x, z) => data.isSea(x, z),
