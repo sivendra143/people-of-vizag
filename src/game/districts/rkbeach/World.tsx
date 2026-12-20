@@ -1195,6 +1195,78 @@ function merged(geoms: THREE.BufferGeometry[]) {
   return out
 }
 
+/** Split a merged geometry into square cells by triangle centroid.
+ *
+ *  A 2.2 km ribbon is one draw call and one buffer, which is cheap to draw and impossible to cull or
+ *  to quantise: int16 positions over two kilometres are a 3.4 cm step, and the promenade layers are
+ *  1 to 6 cm apart. Split into cells, each one has a small extent, so it culls on its own and its
+ *  positions can be quantised later at a millimetre.
+ */
+function splitByCell(geo: THREE.BufferGeometry, cell: number): THREE.BufferGeometry[] {
+  const pos = geo.getAttribute('position')
+  const nor = geo.getAttribute('normal')
+  const idx = geo.index
+  const tris = (idx ? idx.count : pos.count) / 3
+  const buckets = new Map<string, number[]>()
+  for (let t = 0; t < tris; t++) {
+    const a = idx ? idx.getX(t * 3) : t * 3
+    const b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1
+    const c = idx ? idx.getX(t * 3 + 2) : t * 3 + 2
+    const cx = (pos.getX(a) + pos.getX(b) + pos.getX(c)) / 3
+    const cz = (pos.getZ(a) + pos.getZ(b) + pos.getZ(c)) / 3
+    const key = `${Math.floor(cx / cell)},${Math.floor(cz / cell)}`
+    let arr = buckets.get(key)
+    if (!arr) buckets.set(key, (arr = []))
+    arr.push(a, b, c)
+  }
+  const out: THREE.BufferGeometry[] = []
+  for (const verts of buckets.values()) {
+    const n = verts.length
+    const p = new Float32Array(n * 3)
+    const nn = new Float32Array(n * 3)
+    for (let i = 0; i < n; i++) {
+      const v = verts[i]
+      p[i * 3] = pos.getX(v)
+      p[i * 3 + 1] = pos.getY(v)
+      p[i * 3 + 2] = pos.getZ(v)
+      nn[i * 3] = nor.getX(v)
+      nn[i * 3 + 1] = nor.getY(v)
+      nn[i * 3 + 2] = nor.getZ(v)
+    }
+    const g = new THREE.BufferGeometry()
+    g.setAttribute('position', new THREE.BufferAttribute(p, 3))
+    g.setAttribute('normal', new THREE.BufferAttribute(nn, 3))
+    g.computeBoundingSphere()
+    out.push(g)
+  }
+  return out
+}
+
+function ChunkedMesh({
+  geometry,
+  material,
+  cell = 50,
+  receiveShadow,
+  castShadow,
+  name,
+}: {
+  geometry: THREE.BufferGeometry
+  material: THREE.Material
+  cell?: number
+  receiveShadow?: boolean
+  castShadow?: boolean
+  name?: string
+}) {
+  const geos = useMemo(() => splitByCell(geometry, cell), [geometry, cell])
+  return (
+    <>
+      {geos.map((g, i) => (
+        <mesh key={i} name={name} geometry={g} material={material} receiveShadow={receiveShadow} castShadow={castShadow} />
+      ))}
+    </>
+  )
+}
+
 function flat(color: string, layer: number, rough = 0.92) {
   return new THREE.MeshStandardMaterial({ color, roughness: rough, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -layer, polygonOffsetUnits: -layer })
 }
@@ -1750,14 +1822,14 @@ function OsmGround() {
       ))}
       <mesh geometry={m.green} material={flat('#77805D', 2)} receiveShadow />
       <mesh geometry={m.parkKerb} material={flat('#B9B3A6', 3, 0.85)} receiveShadow castShadow />
-      <mesh geometry={m.promEarth} material={m.promEarthMat} receiveShadow />
-      <mesh geometry={m.promApron} material={m.promApronMat} receiveShadow />
+      <ChunkedMesh geometry={m.promEarth} material={m.promEarthMat} receiveShadow />
+      <ChunkedMesh geometry={m.promApron} material={m.promApronMat} receiveShadow />
       <mesh geometry={m.promRock} material={m.promRockMat} receiveShadow />
       <mesh geometry={m.promHedgeEarth} material={m.promHedgeEarthMat} receiveShadow />
       <mesh geometry={m.promHedge} material={m.promHedgeMat} receiveShadow castShadow />
-      <mesh geometry={m.promPave} material={m.promPaveMat} receiveShadow />
-      <mesh geometry={m.promSlab} material={m.promSlabMat} receiveShadow />
-      <mesh geometry={m.promKerb} material={m.promKerbMat} receiveShadow />
+      <ChunkedMesh geometry={m.promPave} material={m.promPaveMat} receiveShadow />
+      <ChunkedMesh geometry={m.promSlab} material={m.promSlabMat} receiveShadow />
+      <ChunkedMesh geometry={m.promKerb} material={m.promKerbMat} receiveShadow />
       <mesh name="prom-edge" geometry={m.promConc} material={m.promConcMat} receiveShadow />
       <mesh name="prom-edge" geometry={m.promWave} material={m.promWaveMat} receiveShadow />
       <mesh name="prom-edge" geometry={m.promConcTop} material={m.promConcTopMat} receiveShadow />
