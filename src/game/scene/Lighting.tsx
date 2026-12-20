@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { player } from '../people/bodies'
 import { useGame } from '../store'
+import { isOsmSlug } from '../districts/osmkit/all'
 import { Environment, Lightformer } from '@react-three/drei'
 import { flag, quality, showQualityDebug, useDebugToggles, useQuality, liteMode } from '../device'
 import { daylight, tickDaylight, useClock } from './time'
@@ -35,6 +36,7 @@ sunAxes()
 const _center = new THREE.Vector3()
 
 export function Lighting() {
+  const district = useGame((s) => s.district)
   const sun = useRef<THREE.DirectionalLight>(null!)
   const hemi = useRef<THREE.HemisphereLight>(null!)
   const rim = useRef<THREE.DirectionalLight>(null!)
@@ -134,7 +136,13 @@ export function Lighting() {
     // The fill is cut hard. Ambient is what makes a render look like a model: with the hemisphere at
     // full strength the sun has nothing to beat, so nothing it does lands as a shadow. Half the fill,
     // and the key carries the image.
-    hemi.current.intensity = lk.hemiI * (1 + 0.6 * cloud - (rain ? 0.35 : 0)) * 0.115
+    // The fill is deliberately cut to 0.115 for the key/fill ratio on the beach, where the frontage is
+    // authored and the shadow is the point. The OSM districts are built from footprints with no authored
+    // light: measured on build e2aa5eb, Jagadamba's hemisphere sat at 0.1198 and every shadowed face
+    // came out pure black, the avatar included. A floor on those districts only leaves RK Beach exactly
+    // as it was authored.
+    const fill = lk.hemiI * (1 + 0.6 * cloud - (rain ? 0.35 : 0)) * 0.115
+    hemi.current.intensity = district && isOsmSlug(district) ? Math.max(fill, 0.42) : fill
     rim.current.intensity = lk.rimI * Math.max(0.15, 1 - 0.5 * cloud)
     // the dome closes over: neutral-cool fill, grey bounce, grey fog, and only while there is
     // daylight left to lose, or a grey night would come out lighter than a clear one
