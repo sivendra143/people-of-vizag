@@ -15,23 +15,24 @@ import { isOsmSlug, prefetchOsm } from './osmkit/all'
  * or loads three.js objects; it only asks the bundler for the file.
  */
 const warmed = new Set<DistrictId>()
-const running = new Map<DistrictId, Promise<unknown>>()
+const running = new Map<string, Promise<unknown>>()
 
 /**
  * Warm a chunk and forget the attempt if it fails. A prefetch that failed must not leave the
  * district marked warm, and its rejection must not escape: the visitor has not asked for anything
  * yet, so a dead prefetch is silence, and the tap that follows starts a clean request.
  */
-function warm(id: DistrictId, load: () => Promise<unknown>): void {
-  if (warmed.has(id) || running.has(id)) return
+function warm(id: DistrictId, key: string, load: () => Promise<unknown>): void {
+  const k = `${id}:${key}`
+  if (running.has(k)) return
   const p = load().then(
     () => undefined,
     () => {
       warmed.delete(id)
-      running.delete(id)
+      running.delete(k)
     },
   )
-  running.set(id, p)
+  running.set(k, p)
   void p
 }
 
@@ -39,21 +40,21 @@ export function prefetchDistrict(id: DistrictId): void {
   if (warmed.has(id)) return
   warmed.add(id)
   if (id === 'cityvizag') {
-    warm(id, () => import('./city/CityWorld'))
+    warm(id, 'world', () => import('./city/CityWorld'))
     return
   }
   if (id === 'hsr') {
-    warm(id, () => import('./hsr/World'))
+    warm(id, 'world', () => import('./hsr/World'))
     return
   }
   if (id === 'koramangala') {
-    warm(id, () => import('../world/World'))
+    warm(id, 'world', () => import('../world/World'))
     return
   }
   if (isOsmSlug(id)) {
     // Two files: the component that draws an OSM district, and that district's own data.
-    warm(id, () => import('./osmkit/GenericWorld'))
-    warm(id, () => prefetchOsm(id))
+    warm(id, 'world', () => import('./osmkit/GenericWorld'))
+    warm(id, 'osm', () => prefetchOsm(id))
   }
 }
 
