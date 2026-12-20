@@ -823,11 +823,14 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       // One windowed wall for every filler patch. The texture is used at repeat 1 because the geometry
       // now carries UVs in metres (wallBox), so a window cell is 3.2 m on a six metre patch and on a
       // twenty metre one. The old hard-coded repeat stretched them with the patch size.
+      // ?fillstretch=1 puts back the pre-480269d mapping (repeat 3.6 by 2.1, anisotropy 8) so the two
+      // can be photographed from one camera on one build. Off by default; nothing a visitor sees.
       fillerWall: (() => {
         const t = windowTex()
         t.wrapS = t.wrapT = THREE.RepeatWrapping
-        t.repeat.set(1, 1)
-        t.anisotropy = 16
+        const stretch = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('fillstretch')
+        t.repeat.set(stretch ? 3.6 : 1, stretch ? 2.1 : 1)
+        t.anisotropy = stretch ? 8 : 16
         return new THREE.MeshStandardMaterial({ map: t, color: '#B9AE96', roughness: 0.9 })
       })(),
       paveMat: texFlat('concrete_pavement_02', '#C9C2B2', 3, 4),
