@@ -1943,9 +1943,6 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   // shop names. Colours are fixed, not the wall colour darkened, because a shaded wall eats the latter.
   float plinth = 1.0 - step(1.2, wy);
   diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.70, plinth);
-  float dado = step(1.2, wy) * (1.0 - step(1.9, wy));
-  vec3 dadoCol = vVar > 1.5 ? vec3(0.21, 0.28, 0.26) : vec3(0.44, 0.24, 0.14);
-  diffuseColor.rgb = mix(diffuseColor.rgb, dadoCol, dado * 0.85);
   // The opening: gfU across the bay, gfV up it, 0 to 1 inside the reveal. Bay width, opening height
   // and board height all move with the building's variant, so a row of shops is not a row of identical
   // bays; the bay count follows the cell size each building already carries.
@@ -1956,6 +1953,14 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   float gfA = 0.12 + shopSeed * 0.10 + vVar * 0.02;
   float gfB = 1.0 - (0.12 + fract(shopSeed * 7.31) * 0.10 + vVar * 0.02);
   float gfTop = 2.30 + vVar * 0.08 + fract(shopSeed * 3.7) * 0.36;
+  // Dado course, broken at each pier. It used to run unbroken across the row, a stripe one metre lower
+  // than the old fascia ribbon. Height and colour now come from the shop's own seed, so two neighbours
+  // never share one.
+  float dadoTop = 1.12 + fract(shopSeed * 5.3) * 0.55;
+  float dadoPier = step(f.x, gfA - 0.01) + step(gfB + 0.01, f.x);
+  float dado = step(1.02, wy) * (1.0 - step(dadoTop, wy)) * clamp(dadoPier, 0.0, 1.0);
+  vec3 dadoCol = mix(vec3(0.42, 0.23, 0.14), vec3(0.20, 0.27, 0.25), fract(shopSeed * 2.7));
+  diffuseColor.rgb = mix(diffuseColor.rgb, dadoCol, dado * 0.85);
   float gfU = (f.x - gfA) / (gfB - gfA);
   float gfV = (wy - 0.10) / (gfTop - 0.10);
   float gfOpen = step(0.0, gfU) * step(gfU, 1.0) * step(0.0, gfV) * step(gfV, 1.0);
@@ -1964,16 +1969,16 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   float gfSlat = step(0.45, fract(wy / 0.09));
   float gfShut = step(0.75, shopSeed);
   float gfLit = step(0.45, shopSeed) * (1.0 - gfShut);
-  vec3 gfShutCol = vec3(0.17, 0.18, 0.19) * (0.80 + 0.20 * gfSlat);
+  vec3 gfShutCol = vec3(0.26, 0.27, 0.28) * (0.80 + 0.20 * gfSlat);
   // Open shop: a dark interior that deepens toward the floor, a lit back wall, a counter at about a
   // metre, and the shutter rolled up under the head as a band of slats.
   // A dim shop, not a black one. The dark variant used to sit at about 0.09, where the renderer's
   // dither stops averaging out and isolated bright pixels appear on black. Nothing at street level is
   // that dark anyway: a shop with its shutter up in daylight shows a floor and a back wall at low
   // light, and being able to see into it is more convincing than a hole.
-  vec3 gfInner = vec3(0.21, 0.19, 0.17) * (0.82 + 0.30 * gfV);
-  gfInner = mix(gfInner, vec3(0.31, 0.26, 0.20), smoothstep(0.45, 0.95, gfV) * 0.55);
-  gfInner = mix(gfInner, vec3(0.46, 0.34, 0.23), gfLit * 0.85);
+  vec3 gfInner = vec3(0.36, 0.33, 0.29) * (0.82 + 0.30 * gfV);
+  gfInner = mix(gfInner, vec3(0.44, 0.38, 0.30), smoothstep(0.45, 0.95, gfV) * 0.55);
+  gfInner = mix(gfInner, vec3(0.58, 0.45, 0.30), gfLit * 0.85);
   float gfCounter = step(0.42, gfV) * step(gfV, 0.50);
   gfInner = mix(gfInner, vec3(0.20, 0.16, 0.13), gfCounter * 0.8);
   float gfRoll = step(0.88, gfV);
@@ -1998,7 +2003,16 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   float gfNbW = step(gfA - 0.015, f.x) * step(f.x, gfB + 0.015);
   float gfNbHas = step(0.12, fract(shopSeed * 11.3));
   float gfNb = step(gfLo, wy) * (1.0 - step(gfHi, wy)) * gfNbW * gfNbHas;
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.88, 0.84, 0.72), gfNb * 0.95);
+  // Painted, one colour per shop, the way a real board here is painted: hard green, red, blue, yellow.
+  // A street of identical pale boards is the last thing on this band that still reads as a drawing.
+  float nh = fract(shopSeed * 17.13);
+  vec3 nbCol = nh < 0.22 ? vec3(0.62, 0.10, 0.09)
+             : nh < 0.42 ? vec3(0.09, 0.20, 0.46)
+             : nh < 0.58 ? vec3(0.09, 0.34, 0.19)
+             : nh < 0.72 ? vec3(0.74, 0.44, 0.05)
+             : nh < 0.86 ? vec3(0.29, 0.11, 0.36)
+             : vec3(0.86, 0.79, 0.10);
+  diffuseColor.rgb = mix(diffuseColor.rgb, nbCol, gfNb * 0.97);
   float gfNbTop = step(gfHi - 0.06, wy) * (1.0 - step(gfHi, wy));
   diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.95, 0.88), gfNbTop * gfNb);
   float gfNbUnder = step(gfLo - 0.07, wy) * (1.0 - step(gfLo, wy));
