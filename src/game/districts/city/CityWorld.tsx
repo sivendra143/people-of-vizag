@@ -1907,7 +1907,10 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
     float lum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
     float pane = step(0.27, f.x) * step(f.x, 0.73) * step(0.31, f.y) * step(f.y, 0.80);
     float dark = 1.0 - smoothstep(0.10, 0.42, lum);
-    diffuseColor.rgb = mix(diffuseColor.rgb, skyCol, pane * dark * (0.30 + 0.55 * fres));
+    // Above the shop band only: the ground floor is a shutter or an interior, never a pane, and
+    // tinting it made dark interiors speckle with the plaster grain.
+    float glassUp = smoothstep(2.6, 3.2, wy);
+    diffuseColor.rgb = mix(diffuseColor.rgb, skyCol, pane * dark * glassUp * (0.30 + 0.55 * fres));
   }
   // Age. A wall is not one flat value: two long bands at wall scale, and a darker foot where dust
   // and water collect. Free, because it rides on the colour the merge already wrote.
