@@ -116,7 +116,7 @@ export function Portal({ pose }: { pose: Pose }) {
   // way a hand-typed list did: it still advertised five districts while thirteen were built.
   // Three names and a count stay legible on a 3.6 m board; the whole list is one tap away on the
   // district plate (CityList.tsx), which is where a visitor reads it anyway.
-  const elsewhere = DISTRICTS.filter((d) => d.built && d.id !== active.def.id)
+  const elsewhere = DISTRICTS.filter((d) => d.built && d.places && d.id !== active.def.id)
   const travelTo = `${elsewhere
     .slice(0, 3)
     .map((d) => d.name.toUpperCase())

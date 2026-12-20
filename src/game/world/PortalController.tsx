@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { useEffect, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { active } from '../districts/active'
+import { isOsmSlug } from '../districts/osmkit/all'
 import { bodies, player } from '../people/bodies'
 import { useGame } from '../store'
 
@@ -12,6 +13,14 @@ import { useGame } from '../store'
  * "WHERE TO?" picker only opens when you choose to.
  * If you were heading to the portal to reach someone (finder), you go straight through.
  */
+/**
+ * Where a portal mesh is actually rendered. The whole-city district carries a portal pose but its
+ * world draws no ring, so the prompt would offer WHERE TO at an invisible ring; a district that has
+ * no ring has no portal as far as a visitor is concerned.
+ */
+const RING_RENDERED = new Set(['rkbeach', 'hsr', 'koramangala'])
+const rendersRing = (id: string) => RING_RENDERED.has(id) || isOsmSlug(id)
+
 const NEAR = 3.2 // prompt appears inside this…
 const FAR = 3.9 // …and stays until you're past this (no flicker at the edge)
 
@@ -26,6 +35,7 @@ export function PortalController() {
 
   // the portal is a travel target for the auto-walk (not a person)
   useEffect(() => {
+    if (!rendersRing(district)) return
     const p = active.def.portal
     target.current.set(p.x, 0.15, p.z)
     bodies.set('portal', target.current)
@@ -45,6 +55,7 @@ export function PortalController() {
     const g = useGame.getState()
     const me = player.pos
     if (!me || g.phase !== 'play' || g.travel) return
+    if (!rendersRing(g.district)) return
     const p = active.def.portal
     const d = Math.hypot(me.x - p.x, me.z - p.z)
 
