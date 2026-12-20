@@ -881,6 +881,17 @@ export function Player() {
           if (!hits.length) break
           const near = hits.find((h) => h.distance < 4)
           if (near) {
+            // Pull the camera in front of what it is about to enter. Hiding the near object was the
+            // old answer and it is wrong whenever the object is a building the camera can stand
+            // inside: at MVP Colony's portal plaza the maroon shopfront filled the whole frame with a
+            // flat brown surface and the HUD sat on top of it. A boom that stops short of the wall
+            // shows the wall from the street, which is what a third-person camera is for. Only when
+            // there is no room at all to stand behind him does the old cull still apply.
+            const pull = near.distance - 0.3
+            if (pull >= 1.2 && pull < d - 0.05) {
+              d = pull
+              continue
+            }
             // The promenade edge is one assembly: wall body, cap, panels and railing. Hiding only the
             // mesh the ray happened to hit exposed the apron behind it and cut the player at the hip
             // instead of the thigh, so the whole named set goes together.
