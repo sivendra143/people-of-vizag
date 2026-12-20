@@ -27,21 +27,58 @@ export function sandTex() {
   return t
 }
 
+/**
+ * The facade: one 3.2 m room cell, drawn at 512 so a building does not read as a painted box.
+ *
+ * The window box is in the same place it has always been, because the night-lights shader masks it by
+ * normalised position (0.27 to 0.73 across, 0.31 to 0.80 up) and a texture that moved it would light
+ * the wall instead of the glass. Everything added here is detail inside that frame: a reveal, a sill
+ * with its own shadow, a glass gradient, a frame bead and a grain in the plaster.
+ */
 export function windowTex() {
+  const S = 512
   const c = document.createElement('canvas')
-  c.width = c.height = 128
+  c.width = c.height = S
   const g = c.getContext('2d')!
+  const px = (v: number) => v * S
   g.fillStyle = '#FFFFFF'
-  g.fillRect(0, 0, 128, 128)
+  g.fillRect(0, 0, S, S)
+  // plaster grain: a light tooth, so a wall at three metres is not one flat value
+  const r = rng(4471)
+  for (let i = 0; i < 26000; i++) {
+    g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.035)'
+    g.fillRect(r() * S, r() * S, 1.6, 1.6)
+  }
+  // floor band under the window
   g.fillStyle = 'rgba(0,0,0,0.10)'
-  g.fillRect(0, 118, 128, 10) // floor band
-  g.fillStyle = '#3B5568'
-  g.fillRect(34, 26, 60, 62) // window
-  g.fillStyle = 'rgba(255,255,255,0.35)'
-  g.fillRect(34, 26, 60, 14)
+  g.fillRect(0, px(0.922), S, px(0.078))
+  // the sill: a lit top edge and the shadow it throws down the wall
+  g.fillStyle = 'rgba(255,255,255,0.55)'
+  g.fillRect(px(0.234), px(0.676), px(0.532), px(0.012))
+  g.fillStyle = 'rgba(0,0,0,0.16)'
+  g.fillRect(px(0.234), px(0.688), px(0.532), px(0.018))
+  // chajja over the window, with its shadow beneath
   g.fillStyle = 'rgba(0,0,0,0.25)'
-  g.fillRect(30, 20, 68, 6) // chajja
-  g.fillRect(63, 26, 2, 62)
+  g.fillRect(px(0.234), px(0.156), px(0.532), px(0.047))
+  g.fillStyle = 'rgba(0,0,0,0.10)'
+  g.fillRect(px(0.234), px(0.203), px(0.532), px(0.014))
+  // the window reveal, then the glass inset inside it
+  g.fillStyle = '#D8DEE4'
+  g.fillRect(px(0.266), px(0.203), px(0.468), px(0.485))
+  g.fillStyle = '#3B5568'
+  g.fillRect(px(0.278), px(0.215), px(0.444), px(0.461))
+  // sky in the glass, stronger at the top, so the pane reads as a surface and not a hole
+  const grd = g.createLinearGradient(0, px(0.215), 0, px(0.676))
+  grd.addColorStop(0, 'rgba(190,214,232,0.62)')
+  grd.addColorStop(0.45, 'rgba(150,180,205,0.28)')
+  grd.addColorStop(1, 'rgba(60,80,100,0.05)')
+  g.fillStyle = grd
+  g.fillRect(px(0.278), px(0.215), px(0.444), px(0.461))
+  // frame bead and centre mullion
+  g.fillStyle = 'rgba(0,0,0,0.35)'
+  g.fillRect(px(0.266), px(0.203), px(0.468), px(0.010))
+  g.fillRect(px(0.266), px(0.203), px(0.010), px(0.485))
+  g.fillRect(px(0.492), px(0.215), px(0.016), px(0.461))
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace
   t.wrapS = t.wrapT = THREE.RepeatWrapping
