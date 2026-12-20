@@ -87,7 +87,7 @@ export function PortalPicker() {
                         {/* a count of zero on every row reads as "this place is empty", so the
                             count only appears once there is one to print */}
                         {(n > 0 || liveCounts?.[d.id]) && (
-                          <span className="find-place">{n} DESIGNER{n === 1 ? '' : 'S'}</span>
+                          <span className="find-place">{n} RESIDENT{n === 1 ? '' : 'S'}</span>
                         )}
                         <span className="find-dir">
                           {n > 0 || liveCounts?.[d.id] ? 'LIVE HERE' : 'OPEN TO VISIT'}

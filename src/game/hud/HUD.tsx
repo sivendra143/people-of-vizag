@@ -28,7 +28,7 @@ export function HUD() {
   // The chip names the place whose card is open when there is one, so the two never disagree.
   const cardPlace = useGame((s) => s.cardPlace)
   const locked = useGame((s) => s.pointerLocked)
-  const talking = useGame((s) => !!s.openId || s.searchOpen || s.paused || s.connectOpen || s.invitesOpen || s.profileOpen || !!s.business)
+  const talking = useGame((s) => !!s.openId || s.searchOpen || s.paused || s.connectOpen || s.invitesOpen || s.profileOpen || s.cityOpen || !!s.business)
   const district = useGame((s) => s.district)
   const info = districtInfo(district)
   // Vizag's time, the same clock the light runs on
@@ -76,12 +76,29 @@ export function HUD() {
       {phase === 'play' && <Places />}
       <Minimap />
       <div className="hud-location">
-        <div className="slant panel">
-          <div className="unslant">
-            <div className="hud-city">VIZAG</div>
-            <div className="hud-district">{info.title}</div>
+        {/* The plate is the district, and the district is now a door: tapping it opens THE CITY,
+            the same list the portal offers, without walking to a portal first. On a phone it is
+            the only place the whole city can be reached from, so it carries a caret to say so. */}
+        <button
+          className="hud-district-btn"
+          onClick={() => useGame.getState().setCityOpen(true)}
+          aria-label={`Districts of Vizag, now in ${info.name}. Open the city list`}
+        >
+          <div className="slant panel">
+            <div className="unslant">
+              {/* The caret rides on the city line, not beside the district name: at 390 a long
+                  district name already reaches the find chip, and a caret that widened the plate
+                  would put it further underneath. */}
+              <div className="hud-city">
+                VIZAG
+                <svg className="hud-district-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </div>
+              <div className="hud-district">{info.title}</div>
+            </div>
           </div>
-        </div>
+        </button>
         {/* The place chip is back, and it is the one that earns its duplication.
             The city and district title above tell you which district you are in; the chip names the
             place inside it, which the world prints once, on one sign, facing one way. Standing

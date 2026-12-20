@@ -1,0 +1,273 @@
+'use client'
+
+import { useEffect, useMemo, useState } from 'react'
+import { DISTRICTS, districtOfLocation, type DistrictId } from '../districts/registry'
+import { getPeople, useDirectory } from '../people/directory'
+import { requestLook } from '../player/input'
+import { useGame } from '../store'
+import { useNet } from '../net/useNet'
+import { isTouch } from '../device'
+
+/**
+ * THE CITY — every district in one screen.
+ *
+ * The portal picker already answers "where to?" once you have walked to a portal. That is the
+ * right way to travel inside the world and the wrong way to find out what the world contains:
+ * on a phone it means crossing the district to read a list, and a visitor who never walks to the
+ * portal never learns that eleven other districts exist. This is the same journey offered from
+ * where you already are: the district plate in the HUD, the pause menu, or G.
+ *
+ * It hands off to startTravel, so there is one travel transition (Travel.tsx), not a second one.
+ * Nothing here loads a world itself; setDistrict does that behind the wipe, exactly as the portal
+ * does, and a district that fails to load fails with the same toast.
+ */
+
+/** QA: ?city=1 opens the list on load, so the screen can be framed and fixed at 390. */
+const QA_CITY = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('city')
+
+/** A line icon per district, drawn here rather than borrowed: no emoji, no icon font. */
+type IconKind = 'waves' | 'hills' | 'temple' | 'shops' | 'factory' | 'road' | 'towers'
+
+const ICON: Partial<Record<DistrictId, IconKind>> = {
+  rkbeach: 'waves',
+  lawsonsbay: 'waves',
+  rushikonda: 'hills',
+  araku: 'hills',
+  simhachalam: 'temple',
+  jagadamba: 'shops',
+  dwarakanagar: 'shops',
+  mvpcolony: 'shops',
+  maddilapalem: 'shops',
+  gajuwaka: 'factory',
+  nad: 'road',
+  siripuram: 'towers',
+  cityvizag: 'towers',
+}
+
+function DistrictIcon({ kind }: { kind: IconKind }) {
+  return (
+    <svg className="city-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {kind === 'waves' && (
+        <>
+          <path d="M2.5 8.5c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0 4.4-2 6.6 0" />
+          <path d="M2.5 13.5c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0 4.4-2 6.6 0" />
+          <path d="M2.5 18.5c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0 4.4-2 6.6 0" />
+        </>
+      )}
+      {kind === 'hills' && (
+        <>
+          <path d="M2 19l6.4-9 4.2 5.6 2.7-3.3L22 19z" />
+          <path d="M2 19h20" />
+        </>
+      )}
+      {kind === 'temple' && (
+        <>
+          <path d="M12 2.5v2" />
+          <path d="M8.6 6.4 12 4.4l3.4 2" />
+          <path d="M8.6 6.4h6.8V20H8.6z" />
+          <path d="M10.6 20v-4.2h2.8V20" />
+          <path d="M3.5 20h17" />
+        </>
+      )}
+      {kind === 'shops' && (
+        <>
+          <path d="M4.6 9.4 6 4.6h12l1.4 4.8" />
+          <path d="M3 9.4h18" />
+          <path d="M4.6 9.4V20h14.8V9.4" />
+          <path d="M9.6 20v-5h4.8v5" />
+        </>
+      )}
+      {kind === 'factory' && (
+        <>
+          <path d="M3 20.5V11l4.6 2.9V11l4.6 2.9V8.4h2.4v12.1z" />
+          <path d="M14.6 8.4V4.2h2.8v4.2" />
+          <path d="M3 20.5h17.4" />
+        </>
+      )}
+      {kind === 'road' && (
+        <>
+          <path d="M4 20.5 8.2 3.5" />
+          <path d="M20 20.5 15.8 3.5" />
+          <path d="M12 6.2v2.6M12 11.4v2.6M12 16.6v2.6" />
+        </>
+      )}
+      {kind === 'towers' && (
+        <>
+          <path d="M3.5 20V8.6h6V20" />
+          <path d="M14 20V4h6.5v16" />
+          <path d="M3 20h18" />
+          <path d="M6.5 12h.01M6.5 15.6h.01M17.2 7.4h.01M17.2 11h.01M17.2 14.6h.01" />
+        </>
+      )}
+    </svg>
+  )
+}
+
+/** "The city" — every district, one screen, from anywhere. */
+export function CityList() {
+  const phase = useGame((s) => s.phase)
+  const open = useGame((s) => s.cityOpen)
+  const here = useGame((s) => s.district)
+  const setOpen = useGame((s) => s.setCityOpen)
+  const startTravel = useGame((s) => s.startTravel)
+  const me = useDirectory((s) => s.me)
+  const liveCounts = useNet((s) => (s.status === 'live' ? s.cityCounts : null))
+  const [sel, setSel] = useState(0)
+
+  // Everything you can travel to. The district you are standing in is not one of them.
+  const choices = useMemo(() => DISTRICTS.filter((d) => d.built && d.id !== here), [here])
+  const built = useMemo(() => DISTRICTS.filter((d) => d.built), [])
+
+  // Residents per district, counted once per open rather than per row.
+  const residents = useMemo(() => {
+    const n: Partial<Record<DistrictId, number>> = {}
+    for (const p of getPeople()) {
+      const id = districtOfLocation(p.location).id
+      n[id] = (n[id] ?? 0) + 1
+    }
+    return n
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
+  const close = () => {
+    setOpen(false)
+    requestLook()
+  }
+  const go = (id: DistrictId) => startTravel(id)
+
+  useEffect(() => {
+    if (!QA_CITY) return
+    const t = setTimeout(() => useGame.getState().setCityOpen(true), 1200)
+    return () => clearTimeout(t)
+  }, [])
+
+  // G opens and closes the list. It is not M (mute), T (view) or any key the HUD already spends.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code !== 'KeyG' || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return
+      const g = useGame.getState()
+      if (g.phase !== 'play' || g.travel) return
+      if (g.paused || g.searchOpen || g.openId || g.profileOpen || g.statusOpen || g.connectOpen || g.invitesOpen || g.portalOpen) return
+      const t = e.target as HTMLElement | null
+      if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return
+      e.preventDefault()
+      g.setCityOpen(!g.cityOpen)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    setSel(0)
+    const onKey = (e: KeyboardEvent) => {
+      // The grid is read in order, so every arrow is one step. Two columns on a phone and three
+      // on a desktop mean ±2 for up and down is wrong at one width or the other.
+      if (e.code === 'Escape') {
+        e.preventDefault()
+        return close()
+      }
+      if (e.code === 'ArrowDown' || e.code === 'ArrowRight' || e.code === 'KeyS' || e.code === 'KeyD') {
+        e.preventDefault()
+        setSel((s) => Math.min(choices.length - 1, s + 1))
+      }
+      if (e.code === 'ArrowUp' || e.code === 'ArrowLeft' || e.code === 'KeyW' || e.code === 'KeyA') {
+        e.preventDefault()
+        setSel((s) => Math.max(0, s - 1))
+      }
+      if (e.code === 'Enter' && choices[sel]) {
+        e.preventDefault()
+        go(choices[sel].id)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  })
+
+  if (phase !== 'play' || !open) return null
+
+  return (
+    <div
+      className="city"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Districts of Vizag"
+      onMouseDown={(e) => e.target === e.currentTarget && close()}
+    >
+      <div className="city-card">
+        <header className="city-bar">
+          <span className="city-tag">
+            <span className="warp-ring" /> THE CITY
+          </span>
+          <span className="city-count">{built.length} DISTRICTS</span>
+          <button className="find-esc" onClick={close} aria-label="Close the district list">
+            {isTouch ? <span className="city-x" aria-hidden>×</span> : <span className="keycap">ESC</span>}
+          </button>
+        </header>
+
+        {/* A guest is not a second-class visitor here: the whole city is open to them. The only
+            thing an account changes is whether anyone else can see them, so the copy says that
+            and nothing more. */}
+        {!me && (
+          <p className="city-guest">
+            <b>You are walking as a guest.</b> Every district below is open, and its residents are already in it.
+            Make yourself visible when you want people to see you.
+          </p>
+        )}
+
+        <div className="city-grid">
+          {DISTRICTS.map((d) => {
+            const isHere = d.id === here
+            const idx = choices.findIndex((c) => c.id === d.id)
+            const on = idx >= 0 && idx === sel
+            const n = residents[d.id] ?? 0
+            const online = liveCounts?.[d.id] ?? 0
+            return (
+              <button
+                key={d.id}
+                className={`city-tile${on ? ' city-tile--sel' : ''}${isHere ? ' city-tile--here' : ''}`}
+                style={{ ['--accent' as string]: d.accent }}
+                disabled={!d.built || isHere}
+                onMouseEnter={() => idx >= 0 && setSel(idx)}
+                onClick={() => go(d.id)}
+                aria-current={isHere ? 'true' : undefined}
+              >
+                <span className="city-tile-head">
+                  <DistrictIcon kind={ICON[d.id] ?? 'towers'} />
+                  <span className="city-tile-title">{d.title}</span>
+                </span>
+                <span className="city-tile-kn">{d.kn}</span>
+                <span className="city-tile-id">{d.identity}</span>
+                <span className="city-tile-foot">
+                  {isHere ? 'YOU ARE HERE' : n > 0 ? `${n} RESIDENT${n === 1 ? '' : 'S'}` : 'OPEN TO VISIT'}
+                  {!isHere && online > 0 && <b className="city-online">{online} ONLINE</b>}
+                  {!isHere && <span className="city-go">TRAVEL ▸</span>}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        <footer className="city-foot">
+          {isTouch ? (
+            <span>TAP A DISTRICT TO TRAVEL</span>
+          ) : (
+            <>
+              <span>
+                <span className="keycap">↑</span>
+                <span className="keycap">↓</span> CHOOSE
+              </span>
+              <span>
+                <span className="keycap keycap--wide">ENTER</span> TRAVEL
+              </span>
+              <span>
+                <span className="keycap keycap--wide">ESC</span> STAY HERE
+              </span>
+            </>
+          )}
+        </footer>
+      </div>
+    </div>
+  )
+}

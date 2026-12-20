@@ -73,7 +73,7 @@ export function Travel() {
         <div className="warp-card-kn">{d.kn}</div>
         <div className="warp-card-id">{d.identity}</div>
         <div className="warp-card-n">
-          <span className="np-dot" /> {n} DESIGNER{n === 1 ? '' : 'S'} LIVE HERE
+          <span className="np-dot" /> {n} RESIDENT{n === 1 ? '' : 'S'} LIVE HERE
         </div>
         <div className="warp-card-load" />
       </div>

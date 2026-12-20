@@ -8573,6 +8573,7 @@ html[data-places-open='1'] .beach-walk-chip {
   .pp--resident .pp-inner { height: auto; padding-bottom: 16px; }
 }
 
+
 /* Places rows: distance, direction and Go. The row keeps its own tap; Go sets a waypoint. */
 .places-item { display: flex; align-items: center; gap: 8px; }
 .places-item > .places-row { flex: 1 1 auto; min-width: 0; }
@@ -8598,4 +8599,5 @@ html[data-places-open='1'] .beach-walk-chip {
   font: 600 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.02em;
   pointer-events: none;
+}
 }

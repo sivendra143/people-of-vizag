@@ -5,7 +5,8 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { C } from '@/lib/palette'
 import { Box, Cyl, Sign } from './kit'
-import type { Pose } from '../districts/active'
+import { active, type Pose } from '../districts/active'
+import { DISTRICTS } from '../districts/registry'
 
 // The portal (design.md §14): clean, chunky, painted tech hardware in our
 // palette, with an animated warm energy surface. A real light source — the
@@ -111,6 +112,16 @@ export function Portal({ pose }: { pose: Pose }) {
     motes.current.instanceMatrix.needsUpdate = true
   })
 
+  // The board names where the ring actually goes, read from the registry so it cannot drift the
+  // way a hand-typed list did: it still advertised five districts while thirteen were built.
+  // Three names and a count stay legible on a 3.6 m board; the whole list is one tap away on the
+  // district plate (CityList.tsx), which is where a visitor reads it anyway.
+  const elsewhere = DISTRICTS.filter((d) => d.built && d.id !== active.def.id)
+  const travelTo = `${elsewhere
+    .slice(0, 3)
+    .map((d) => d.name.toUpperCase())
+    .join(' · ')}${elsewhere.length > 3 ? ` · +${elsewhere.length - 3} MORE` : ''}`
+
   const legs = [-1, 1]
   return (
     <group position={[pose.x, 0.15, pose.z]} rotation={[0, pose.face, 0]}>
@@ -174,7 +185,7 @@ export function Portal({ pose }: { pose: Pose }) {
         p={[0, RING_Y + RING_R + 0.95, 0]}
         w={3.6}
         h={0.95}
-        spec={{ title: 'TRAVEL', kn: 'ప్రయాణం', sub: 'JAGADAMBA · MVP COLONY · RUSHIKONDA · SIRIPURAM · BEACH', bg: '#2B2F45', fg: '#FFB020' }}
+        spec={{ title: 'TRAVEL', kn: 'ప్రయాణం', sub: travelTo, bg: '#2B2F45', fg: '#FFB020' }}
         frame={C.WALL_WHITE}
       />
     </group>

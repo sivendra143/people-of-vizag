@@ -26,6 +26,7 @@ function controlsFor(o: { member: boolean; hasProfile: boolean; signedIn: boolea
     [['MOUSE'], 'LOOK'],
     [['E'], 'TALK'],
     [['F'], 'FIND SOMEONE'],
+    [['G'], 'THE CITY'],
     [['C'], 'CONNECTIONS'],
     [['V'], o.hasProfile ? 'YOUR PROFILE' : 'BECOME VISIBLE'],
     ...(o.canStatus ? ([[['N'], 'STATUS']] as [string[], string][]) : []),
@@ -77,8 +78,8 @@ export function Pause() {
     // that just closed — they must not open Pause.
     let overlayClosedAt = -1e9
     const unsub = useGame.subscribe((s, p) => {
-      const was = p.portalOpen || p.searchOpen || p.statusOpen || p.connectOpen || p.invitesOpen || p.profileOpen || !!p.openId || !!p.business
-      const now = s.portalOpen || s.searchOpen || s.statusOpen || s.connectOpen || s.invitesOpen || s.profileOpen || !!s.openId || !!s.business
+      const was = p.portalOpen || p.cityOpen || p.searchOpen || p.statusOpen || p.connectOpen || p.invitesOpen || p.profileOpen || !!p.openId || !!p.business
+      const now = s.portalOpen || s.cityOpen || s.searchOpen || s.statusOpen || s.connectOpen || s.invitesOpen || s.profileOpen || !!s.openId || !!s.business
       if (was && !now) overlayClosedAt = performance.now()
     })
     const plain = () => {
@@ -89,7 +90,7 @@ export function Pause() {
       // paused game and Escape went to resume() instead of closing the card. That is how a shop
       // panel became impossible to dismiss.
       return (
-        g.phase === 'play' && !g.openId && !g.searchOpen && !g.statusOpen && !g.connectOpen && !g.invitesOpen && !g.profileOpen && !g.business && !g.landmarkCardOpen && !g.paused && !cinematic && !g.portalOpen && !g.travel && performance.now() - overlayClosedAt > 700
+        g.phase === 'play' && !g.openId && !g.searchOpen && !g.statusOpen && !g.connectOpen && !g.invitesOpen && !g.profileOpen && !g.business && !g.landmarkCardOpen && !g.paused && !cinematic && !g.portalOpen && !g.cityOpen && !g.travel && performance.now() - overlayClosedAt > 700
       )
     }
 
@@ -208,6 +209,7 @@ export function Pause() {
             <span className="keycap">V</span>
           </button>
 
+
           {/* The account entry lives here now, not in the dock: the dock carries one primary control
               (PLACES) and nothing that competes with it. Same flow as V, one place to keep it. */}
           {!me && (
@@ -221,6 +223,7 @@ export function Pause() {
               <span className="pause-label">ADD YOURSELF</span>
             </button>
           )}
+
 
           {/* The licence credits are a legal obligation, not a footnote: they get a home a
               visitor can actually read, not a line of 10px text behind the key strip. */}

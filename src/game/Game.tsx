@@ -11,7 +11,9 @@ import { Clouds, SkyDome } from './scene/Sky'
 import { Effects } from './scene/Effects'
 import { DistrictWorld } from './world/DistrictWorld'
 import { PortalController } from './world/PortalController'
+import { CityPortal } from './world/PortalEntry'
 import { PortalPicker } from './hud/PortalPicker'
+import { CityList } from './hud/CityList'
 import { Travel } from './hud/Travel'
 import { Player } from './player/Player'
 import { People } from './people/People'
@@ -1134,6 +1136,7 @@ export default function Game() {
           <Lighting />
           <DistrictWorld />
           <PortalController />
+          <CityPortal />
           <CameraRef />
           <GeoAuditHook />
         <PickHook />
@@ -1161,6 +1164,7 @@ export default function Game() {
       <Tracker />
       <WaypointHud />
       <Search />
+      <CityList />
       <PortalPicker />
       <Travel />
       <YouCard />

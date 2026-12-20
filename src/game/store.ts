@@ -64,6 +64,8 @@ type GameState = {
   districtEpoch: number
   /** Standing in the portal: the "WHERE TO?" picker is open. */
   portalOpen: boolean
+  /** The city list: every district, from anywhere, without walking to a portal (CityList.tsx). */
+  cityOpen: boolean
   /** Close enough to the portal to be offered the travel menu (it never opens by itself). */
   nearPortal: boolean
   travel: Travel
@@ -73,6 +75,7 @@ type GameState = {
   business: { id?: string; sign?: string; category?: string; unplaced?: boolean } | null
   setDistrict: (d: DistrictId) => Promise<boolean>
   setPortalOpen: (open: boolean) => void
+  setCityOpen: (open: boolean) => void
   setNearPortal: (near: boolean) => void
   /** Start a trip. `findId`: track this person on arrival. */
   startTravel: (to: DistrictId, findId?: string) => void
@@ -150,6 +153,7 @@ export const useGame = create<GameState>((set, get) => ({
   district: START_DISTRICT,
   districtEpoch: 0,
   portalOpen: false,
+  cityOpen: false,
   nearPortal: false,
   travel: null,
   portalFor: null,
@@ -176,8 +180,12 @@ export const useGame = create<GameState>((set, get) => ({
     if (portalOpen) releaseMouse()
     set({ portalOpen })
   },
+  setCityOpen: (cityOpen) => {
+    if (cityOpen) releaseMouse()
+    set(cityOpen ? { cityOpen, openId: null, searchOpen: false, statusOpen: false, connectOpen: false, invitesOpen: false, profileOpen: false, paused: false } : { cityOpen })
+  },
   setNearPortal: (nearPortal) => set({ nearPortal }),
-  startTravel: (to, findId) => set({ travel: { to, stage: 'cover', findId }, portalOpen: false, nearPortal: false, searchOpen: false, openId: null, portalFor: null, trackId: null, trackStage: null }),
+  startTravel: (to, findId) => set({ travel: { to, stage: 'cover', findId }, portalOpen: false, cityOpen: false, nearPortal: false, searchOpen: false, openId: null, portalFor: null, trackId: null, trackStage: null }),
   setTravelStage: (stage) => set((s) => ({ travel: stage && s.travel ? { ...s.travel, stage } : null })),
   setPortalFor: (portalFor) => set({ portalFor }),
   openBusiness: (business) => {
