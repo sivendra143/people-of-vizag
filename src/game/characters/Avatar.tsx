@@ -175,10 +175,15 @@ function mergeParts(root: THREE.Object3D) {
     const mat = (ref.material as THREE.MeshStandardMaterial).clone()
     mat.color.set('#ffffff')
     mat.vertexColors = true
+    // A person standing in the sun is not a black cut-out. The body carries its own small fill so it
+    // reads in any shadow the city puts it in, and it does not receive the shadow it casts itself:
+    // with the fill at 0.12 the self-shadow turned the whole figure into a silhouette, which is what
+    // a visitor saw on the beach.
+    mat.emissive = new THREE.Color('#242424')
     const merged = new THREE.SkinnedMesh(geo, mat)
     merged.name = 'merged-parts'
     merged.castShadow = true
-    merged.receiveShadow = true
+    merged.receiveShadow = false
     merged.frustumCulled = false
     merged.bind(ref.skeleton, new THREE.Matrix4())
     ref.parent!.add(merged)
@@ -194,7 +199,7 @@ function buildCharacter(source: THREE.Object3D, def: CharacterDef) {
     if (def.hide?.includes(o.name)) o.visible = false
     if (!m.isMesh) return
     m.castShadow = true
-    m.receiveShadow = true
+    m.receiveShadow = false
     m.frustumCulled = false // until setCullBounds() runs on the placed character
     const restyle = (src: THREE.Material): THREE.Material => {
       if (def.glass?.includes(src.name)) return glassMaterial()
