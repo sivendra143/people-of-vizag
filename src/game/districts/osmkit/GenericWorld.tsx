@@ -970,16 +970,37 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
   // The opening: gfU across the bay, gfV up it, 0 to 1 inside the reveal. Bay width, opening height
   // and board height all move with the building's variant, so a row of shops is not a row of identical
   // bays; the bay count follows the cell size each building already carries.
-  float gfA = 0.20 + vVar * 0.03;
-  float gfB = 0.80 - vVar * 0.03;
-  float gfTop = 2.42 + vVar * 0.10;
+  vec2 shopCell = floor(vMapUv * 4.0);
+  float shopSeed = fract(sin(dot(shopCell + vVar * 13.7, vec2(12.9898, 78.233))) * 43758.5453);
+  // Widths differ from shop to shop: the opening takes between about 46 and 84 percent of the bay, so
+  // the piers between shops are never the same width twice along a row.
+  float gfA = 0.12 + shopSeed * 0.10 + vVar * 0.02;
+  float gfB = 1.0 - (0.12 + fract(shopSeed * 7.31) * 0.10 + vVar * 0.02);
+  float gfTop = 2.38 + vVar * 0.10 + fract(shopSeed * 3.7) * 0.14;
   float gfU = (f.x - gfA) / (gfB - gfA);
   float gfV = (wy - 0.10) / (gfTop - 0.10);
   float gfOpen = step(0.0, gfU) * step(gfU, 1.0) * step(0.0, gfV) * step(gfV, 1.0);
-  // Rolling shutter: slats about 9 cm apart with a darker gap. No geometry.
+  // Three kinds of shop, chosen per bay: shutter down about one in four, open and lit, open and dark.
+  // A street where every bay is a closed grey shutter is the most artificial thing in the frame.
   float gfSlat = step(0.45, fract(wy / 0.09));
-  vec3 gfShut = vec3(0.17, 0.18, 0.19) * (0.80 + 0.20 * gfSlat);
-  diffuseColor.rgb = mix(diffuseColor.rgb, gfShut, gfOpen);
+  float gfShut = step(0.75, shopSeed);
+  float gfLit = step(0.45, shopSeed) * (1.0 - gfShut);
+  vec3 gfShutCol = vec3(0.17, 0.18, 0.19) * (0.80 + 0.20 * gfSlat);
+  // Open shop: a dark interior that deepens toward the floor, a lit back wall, a counter at about a
+  // metre, and the shutter rolled up under the head as a band of slats.
+  vec3 gfInner = vec3(0.10, 0.09, 0.08) * (0.7 + 0.5 * gfV);
+  gfInner = mix(gfInner, vec3(0.26, 0.21, 0.15), smoothstep(0.45, 0.95, gfV) * 0.55);
+  gfInner = mix(gfInner, vec3(0.42, 0.30, 0.20), gfLit * 0.85);
+  float gfCounter = step(0.42, gfV) * step(gfV, 0.50);
+  gfInner = mix(gfInner, vec3(0.20, 0.16, 0.13), gfCounter * 0.8);
+  float gfRoll = step(0.88, gfV);
+  gfInner = mix(gfInner, vec3(0.15, 0.16, 0.17) * (0.8 + 0.2 * gfSlat), gfRoll);
+  vec3 gfFill = mix(gfInner, gfShutCol, gfShut);
+  diffuseColor.rgb = mix(diffuseColor.rgb, gfFill, gfOpen);
+  // A step at the threshold: a 12 cm tread lighter than the plinth, with its shadow on the riser above.
+  float gfStep = step(0.10, wy) * (1.0 - step(0.22, wy)) * gfOpen;
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.52, 0.50, 0.46), gfStep * 0.75);
+  diffuseColor.rgb *= 1.0 - (step(0.22, wy) * (1.0 - step(0.27, wy)) * gfOpen) * 0.35;
   // Reveal bead round the opening and the shadow across its head: the cue that makes a shutter read as
   // set back rather than painted on.
   float gfBead = gfOpen * min(step(gfU, 0.055) + step(0.945, gfU) + step(0.955, gfV), 1.0);
