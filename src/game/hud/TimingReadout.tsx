@@ -24,10 +24,24 @@ export function TimingReadout() {
       const t = ((window as unknown as Record<string, unknown>).__t as Record<string, number> | undefined) || {}
       if (t.firstFrame && t.enter) {
         const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+        // Bytes actually transferred for this load. transferSize is 0 for anything the browser had
+        // cached, so encodedBodySize stands in there: the total is what came down the wire, cache
+        // included, and the readout says which it is.
+        let bytes = (nav?.transferSize ?? 0) || (nav?.encodedBodySize ?? 0)
+        let cached = 0
+        for (const e of performance.getEntriesByType('resource') as PerformanceResourceTiming[]) {
+          const n = e.transferSize || 0
+          if (n) bytes += n
+          else if (e.encodedBodySize) {
+            bytes += e.encodedBodySize
+            cached += 1
+          }
+        }
         setLines([
           `ready ${Math.round(nav?.domContentLoadedEventEnd ?? 0)} ms`,
           `world ${Math.round(t.firstFrame)} ms`,
           `press to play ${Math.round(t.enter - (t.press || t.enter))} ms`,
+          `${Math.round(bytes / 1024)} KB${cached ? ` (${cached} cached)` : ''}`,
         ])
         return
       }
