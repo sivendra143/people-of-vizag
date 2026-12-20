@@ -21,7 +21,7 @@ export function palmTrunkGeo() {
 /** Crown: nine fronds of three segments each, drooping, plus a hub where they meet. */
 export function palmCrownGeo() {
   const pos: number[] = []
-  const FRONDS = 9
+  const FRONDS = 11
   for (let f = 0; f < FRONDS; f++) {
     const ang = (f / FRONDS) * Math.PI * 2 + (f % 2 ? 0.18 : -0.12)
     const L = 2.55 + (f % 3) * 0.22
@@ -38,8 +38,8 @@ export function palmCrownGeo() {
       // droop: nearly flat at the crown, falling away at the tip
       const y0 = -0.16 * t0 * t0 * L
       const y1 = -0.16 * t1 * t1 * L
-      const w0 = 0.40 * (1 - 0.72 * t0)
-      const w1 = 0.40 * (1 - 0.72 * t1)
+      const w0 = 0.46 * (1 - 0.70 * t0)
+      const w1 = 0.46 * (1 - 0.70 * t1)
       const a = [dx * r0 + px * w0, y0, dz * r0 + pz * w0]
       const b = [dx * r0 - px * w0, y0, dz * r0 - pz * w0]
       const c = [dx * r1 + px * w1, y1, dz * r1 + pz * w1]
@@ -53,19 +53,35 @@ export function palmCrownGeo() {
   return g
 }
 
-/** Broadleaf canopy: an icosahedron with every vertex pushed in or out, so no tree is a sphere. */
+/**
+ * Broadleaf canopy: three lumps, not one. Each is an icosahedron with every vertex pushed in or out,
+ * and they overlap, so the silhouette is ragged the way a canopy is. One lump on a stick still reads
+ * as a blob however many facets it has.
+ */
 export function canopyGeo() {
-  const g = new THREE.IcosahedronGeometry(1.6, 1)
-  const p = g.getAttribute('position') as THREE.BufferAttribute
-  const v = new THREE.Vector3()
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i)
-    const h = Math.abs(Math.sin(v.x * 12.9898 + v.y * 78.233 + v.z * 37.719)) % 1
-    v.multiplyScalar(0.82 + h * 0.36)
-    p.setXYZ(i, v.x, v.y * 0.86, v.z)
+  const lumps: [number, number, number, number][] = [
+    [0, 0, 0, 1.15],
+    [0.75, -0.35, 0.45, 0.95],
+    [-0.62, -0.28, -0.5, 0.9],
+    [0.1, 0.45, -0.35, 0.8],
+  ]
+  const pos: number[] = []
+  for (const [ox, oy, oz, r] of lumps) {
+    const g = new THREE.IcosahedronGeometry(r, 1).toNonIndexed()
+    const p = g.getAttribute('position') as THREE.BufferAttribute
+    const v = new THREE.Vector3()
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i)
+      const h = Math.abs(Math.sin(v.x * 12.9898 + v.y * 78.233 + v.z * 37.719)) % 1
+      v.multiplyScalar(0.84 + h * 0.32)
+      pos.push(v.x + ox, v.y * 0.88 + oy, v.z + oz)
+    }
+    g.dispose()
   }
-  g.computeVertexNormals()
-  return g
+  const out = new THREE.BufferGeometry()
+  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  out.computeVertexNormals()
+  return out
 }
 
 export const PALM_H = 7.4
