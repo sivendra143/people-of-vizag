@@ -1950,9 +1950,13 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
   vec3 gfShutCol = vec3(0.17, 0.18, 0.19) * (0.80 + 0.20 * gfSlat);
   // Open shop: a dark interior that deepens toward the floor, a lit back wall, a counter at about a
   // metre, and the shutter rolled up under the head as a band of slats.
-  vec3 gfInner = vec3(0.10, 0.09, 0.08) * (0.7 + 0.5 * gfV);
-  gfInner = mix(gfInner, vec3(0.26, 0.21, 0.15), smoothstep(0.45, 0.95, gfV) * 0.55);
-  gfInner = mix(gfInner, vec3(0.42, 0.30, 0.20), gfLit * 0.85);
+  // A dim shop, not a black one. The dark variant used to sit at about 0.09, where the renderer's
+  // dither stops averaging out and isolated bright pixels appear on black. Nothing at street level is
+  // that dark anyway: a shop with its shutter up in daylight shows a floor and a back wall at low
+  // light, and being able to see into it is more convincing than a hole.
+  vec3 gfInner = vec3(0.21, 0.19, 0.17) * (0.82 + 0.30 * gfV);
+  gfInner = mix(gfInner, vec3(0.31, 0.26, 0.20), smoothstep(0.45, 0.95, gfV) * 0.55);
+  gfInner = mix(gfInner, vec3(0.46, 0.34, 0.23), gfLit * 0.85);
   float gfCounter = step(0.42, gfV) * step(gfV, 0.50);
   gfInner = mix(gfInner, vec3(0.20, 0.16, 0.13), gfCounter * 0.8);
   float gfRoll = step(0.88, gfV);
