@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { useEffect, useRef, useState } from 'react'
 import { useGame } from '../store'
+import { getDistrict } from '../districts/active'
 import { handleWorldTap, isTap, registerPlacePick } from './tapWorld'
 import { isTouch } from '../device'
 import { camRef, isTyping, look } from '../player/input'
@@ -246,6 +247,15 @@ function Listed({ b, onClose }: { b: Business; onClose: () => void }) {
 /** A shopfront the dataset has no row for: the board's own words, and an honest "not listed". */
 function Signboard({ name, category, unplaced, onClose }: { name: string; category: string; unplaced?: boolean; onClose: () => void }) {
   const minH = useGame((s) => s.businessMinH)
+  // The district's own name, so a place with no position can say where it is instead of only saying
+  // that it is nowhere.
+  const areaName = (() => {
+    try {
+      return getDistrict(useGame.getState().district).area ?? ''
+    } catch {
+      return ''
+    }
+  })()
   return (
     <aside className="pp biz" style={{ ['--accent' as string]: 'var(--saffron)', minHeight: minH || undefined }}>
       <div className="pp-inner">
@@ -258,10 +268,10 @@ function Signboard({ name, category, unplaced, onClose }: { name: string; catego
         <h2 className="pp-name biz-name">{name}</h2>
         <div className="pp-role biz-role">{category}</div>
         <section className="pp-section">
-          <h3>{unplaced ? 'NOT ON THE MAP YET' : 'NO LISTING YET'}</h3>
+          <h3>{unplaced ? `NOT PLACED IN ${(areaName || 'this district').toUpperCase()} YET` : 'NO LISTING YET'}</h3>
           <p>
             {unplaced
-              ? 'This place was confirmed for the area by research, but it has no coordinates, so there is no frontage to walk to and no pin to put on the map. It is listed so the directory is complete, not so you can visit it from here.'
+              ? `This place is on the list for ${areaName || 'this district'} but it has no coordinates yet, so there is no frontage to walk to and no pin to put on the map. It is listed so the directory is complete, not so you can visit it from here.`
               : 'The name is the one on this shop’s board in OpenStreetMap. No phone, menu or opening hours have been checked for it, so there is nothing to call from here and nothing is guessed to fill the gap.'}
           </p>
         </section>

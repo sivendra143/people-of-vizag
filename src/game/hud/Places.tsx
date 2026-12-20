@@ -1111,7 +1111,7 @@ export function Places() {
                 >
                   {row.n}
                   {!walkHere && (
-                    <span className="places-tag">{row.rec && !row.rec.has_coords ? 'listed only' : 'not on the map'}</span>
+                    <span className="places-tag">{row.rec && !row.rec.has_coords ? 'listed only' : 'not placed yet'}</span>
                   )}
                 </button>
               )
