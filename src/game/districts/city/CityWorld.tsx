@@ -30,19 +30,27 @@ function mergedColored(geoms: THREE.BufferGeometry[]) {
   const nor = new Float32Array(n * 3)
   const col = new Float32Array(n * 3)
   const uv = new Float32Array(n * 2)
+  // Per-building variant index, carried through the merge so the wall shader can give a building a
+  // painted band or leave it plain. One float per vertex, and the merge is the only place that has
+  // the building in its hand.
+  const av = new Float32Array(n)
   let o = 0
   for (const g of nonIdx) {
+    const cnt = g.getAttribute('position').count
     pos.set(g.getAttribute('position').array as Float32Array, o * 3)
     nor.set(g.getAttribute('normal').array as Float32Array, o * 3)
     col.set(g.getAttribute('color').array as Float32Array, o * 3)
     uv.set(g.getAttribute('uv').array as Float32Array, o * 2)
-    o += g.getAttribute('position').count
+    const a = g.getAttribute('aVar')
+    if (a) av.set(a.array as Float32Array, o)
+    o += cnt
   }
   const out = new THREE.BufferGeometry()
   out.setAttribute('position', new THREE.BufferAttribute(pos, 3))
   out.setAttribute('normal', new THREE.BufferAttribute(nor, 3))
   out.setAttribute('color', new THREE.BufferAttribute(col, 3))
   out.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
+  out.setAttribute('aVar', new THREE.BufferAttribute(av, 1))
   return out
 }
 
@@ -97,7 +105,13 @@ function buildTileGeometry(d: TileJson) {
     if (!h) h = b.t === 'kiosk' ? 3 : b.t === 'house' ? 6.4 : b.t === 'apartments' ? 3.2 * (5 + Math.floor(r * 4)) : 3.2 * (2 + Math.floor(r * 3))
     const palette = (b.s && WALLS_BY_SUB[b.s]) || WALLS
     const wc = new THREE.Color(palette[Math.floor(hash(i + 77) * palette.length)])
-    const f = 0.82 + hash(i * 3 + 5) * 0.28
+    // Tone spread widened from 0.82-1.10 to 0.70-1.14: two neighbours should not be the same wall.
+    const f = 0.70 + hash(i * 3 + 5) * 0.44
+    // Window rhythm: the wall texture is one room per 3.2 m cell, so scaling a building's UVs moves
+    // its floor height and window spacing. Three rhythms, chosen per building, so a row of shops does
+    // not read as one repeated building.
+    const cell = [2.8, 3.2, 3.6][Math.floor(hash(i * 5 + 9) * 3)]
+    const varI = Math.floor(hash(i * 11 + 2) * 3)
     const col = new THREE.Color(Math.min(1, wc.r * f), Math.min(1, wc.g * f), Math.min(1, wc.b * f))
     const ROOFS = ['#9A9890', '#A8654A', '#7E8590', '#B7B2A6', '#8C6F5A', '#6F8A74']
     const roofBase = (b.s && SUB_ROOF[b.s]) || ROOFS[Math.floor(hash(i + 31) * ROOFS.length)]
@@ -120,6 +134,12 @@ function buildTileGeometry(d: TileJson) {
       const cols = new Float32Array(grp.count * 3)
       for (let k = 0; k < grp.count; k++) cols.set([c.r, c.g, c.b], k * 3)
       part.setAttribute('color', new THREE.BufferAttribute(cols, 3))
+      if (grp.materialIndex !== 0) {
+        const uvs = part.getAttribute('uv') as THREE.BufferAttribute
+        for (let k = 0; k < uvs.count; k++) uvs.setXY(k, uvs.getX(k) * (3.2 / cell), uvs.getY(k) * (3.2 / cell))
+        const av = new Float32Array(grp.count).fill(varI)
+        part.setAttribute('aVar', new THREE.BufferAttribute(av, 1))
+      }
       ;(grp.materialIndex === 0 ? roofG : sideG).push(part)
     }
     e.dispose()
@@ -1829,8 +1849,37 @@ const sideMat = wallPlaster(new THREE.MeshStandardMaterial({ map: windowTex(), v
     prev(sh as never, r)
     sh.uniforms.uLights = lights
     sh.uniforms.uLitShare = litShare
+    // Per-building variation rides on two numbers the merge already writes: the vertex colour (tone)
+    // and aVar, the building's variant index. The wall's own height comes from world position, so the
+    // plinth and the painted band sit at the same height on every building without any extra geometry
+    // and without another draw call.
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float aVar;\nvarying float vVar;\nvarying vec3 vWPos;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvVar = aVar;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;')
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform float uLights;\nuniform float uLitShare;')
+      .replace('#include <common>', '#include <common>\nuniform float uLights;\nuniform float uLitShare;\nvarying float vVar;\nvarying vec3 vWPos;')
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+{
+  float wy = vWPos.y;
+  // Age. A wall is not one flat value: two long bands at wall scale, and a darker foot where dust
+  // and water collect. Free, because it rides on the colour the merge already wrote.
+  float mot = sin(vWPos.x * 0.19 + vWPos.z * 0.23) * sin(wy * 0.31 + 1.7);
+  diffuseColor.rgb *= 1.0 + mot * 0.055;
+  float foot = 1.0 - smoothstep(0.0, 2.4, wy);
+  diffuseColor.rgb *= 1.0 - foot * 0.15;
+  // Plinth course: the first 0.9 m darker, with a lit cap on top of it.
+  float plinth = 1.0 - smoothstep(0.86, 0.92, wy);
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.84, plinth);
+  float cap = smoothstep(0.88, 0.92, wy) * (1.0 - smoothstep(0.92, 0.98, wy));
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.14, cap);
+  // Painted band at first-floor height on one building in three, in one of two colours.
+  float bandOn = step(1.5, vVar) * step(3.0, wy) * (1.0 - step(3.45, wy));
+  vec3 bandCol = vVar > 2.5 ? vec3(0.20, 0.30, 0.44) : vec3(0.55, 0.20, 0.16);
+  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.35 + bandCol * 0.55, bandOn * 0.85);
+}`,
+      )
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 {
   // vMapUv is already in texture space (windowTex repeat 1/3.2 is applied in the vertex

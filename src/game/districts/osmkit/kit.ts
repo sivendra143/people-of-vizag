@@ -56,6 +56,10 @@ export function windowTex(S = 1024) {
     g.fillStyle = r() > 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.035)'
     g.fillRect(r() * S, r() * S, dot, dot)
   }
+  // Panel joint: one faint line on the tile edge, which is every 3.2 m of wall, so a long facade
+  // reads as built panels rather than one poured sheet. Wraps with the tile, so it lands on both edges.
+  g.fillStyle = 'rgba(0,0,0,0.07)'
+  g.fillRect(0, 0, Math.max(1, Math.round(S / 512)), S)
   // floor band under the window
   g.fillStyle = 'rgba(0,0,0,0.10)'
   g.fillRect(0, px(0.922), S, px(0.078))
