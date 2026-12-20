@@ -316,6 +316,7 @@ export function Places() {
   // district that was opened. Nothing is requested on page load, the answer is cached for the session,
   // and the rows that are already local draw first: this fills in behind them, so a slow fetch can
   // never hold the panel shut.
+  const QA_GEN = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('overturgen')
   const [genTick, setGenTick] = useState(0)
   useEffect(() => {
     if (!open || !district) return
@@ -578,7 +579,10 @@ export function Places() {
       if (!k || known.has(k)) continue
       // No stand, no row. A place on the panel that a visitor cannot walk to is the thing this panel
       // is trying to stop doing, and a generated stand counts exactly as far as a hand-placed one.
-      if (!standFor(district, n)) continue
+      // ?overturgen=1 is the one exception, and it is QA only: the stand generator has to see the
+      // district's places before any of them has a stand, or the first run for a district can never
+      // produce one.
+      if (!QA_GEN && !standFor(district, n)) continue
       known.add(k)
       rows.push({ n, c, lm: { x, z, r: 6 } })
     }
