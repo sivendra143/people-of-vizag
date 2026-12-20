@@ -301,7 +301,7 @@ export function CityList() {
                 key={d.id}
                 className={`city-tile${on ? ' city-tile--sel' : ''}${isHere ? ' city-tile--here' : ''}${thin ? ' city-tile--thin' : ''}`}
                 style={{ ['--accent' as string]: d.accent }}
-                disabled={!d.built || isHere}
+                disabled={!d.built || isHere || thin}
                 onMouseEnter={() => {
                   if (idx < 0) return
                   setSel(idx)
@@ -310,7 +310,7 @@ export function CityList() {
                 onFocus={() => idx >= 0 && prefetchWhenIdle(d.id)}
                 onClick={() => go(d.id)}
                 aria-current={isHere ? 'true' : undefined}
-                aria-label={`${d.title}. ${d.identity}. ${known ? `${count} place${count === 1 ? '' : 's'}` : 'place count loading'}${n > 0 ? `, ${n} resident${n === 1 ? '' : 's'}` : ''}. ${isHere ? 'You are here.' : thin ? 'Visit anyway.' : 'Travel here.'}`}
+                aria-label={`${d.title}. ${d.identity}. ${known ? `${count} place${count === 1 ? '' : 's'}` : 'place count loading'}${n > 0 ? `, ${n} resident${n === 1 ? '' : 's'}` : ''}. ${isHere ? 'You are here.' : thin ? 'Not open to visitors yet.' : 'Travel here.'}`}
               >
                 <span className="city-tile-head">
                   <DistrictIcon kind={ICON[d.id] ?? 'towers'} />
@@ -327,7 +327,7 @@ export function CityList() {
                         ? 'NO PLACES YET'
                         : `${count} PLACE${count === 1 ? '' : 'S'}`}
                   {!isHere && online > 0 && <b className="city-online">{online} ONLINE</b>}
-                  {!isHere && <span className="city-go">{thin ? 'VISIT ▸' : 'TRAVEL ▸'}</span>}
+                  {!isHere && !thin && <span className="city-go">TRAVEL ▸</span>}
                 </span>
               </button>
             )
