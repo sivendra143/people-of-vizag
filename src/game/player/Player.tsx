@@ -173,6 +173,10 @@ export function Player() {
   const blob = useRef<THREE.Mesh>(null)
   const frameN = useRef(0)
   const clear = useRef(99)
+  // How far the boom can go before it meets drawn geometry, from a ray cast along the boom itself.
+  // The collider set is for things a visitor walks into; a portal arch, a railing or an awning is drawn
+  // and not solid, so the boom has to ask the scene, not the collision set.
+  const boomClear = useRef(99)
   const culled = useRef<THREE.Object3D[]>([])
   const occ = useRef<{ n: number; d: number | null; name: string; posY?: number; groundY?: number; camY?: number }>({ n: 0, d: null, name: '' })
   const rc = useMemo(() => new THREE.Raycaster(), [])
@@ -856,6 +860,15 @@ export function Player() {
         // his feet is clear, and keep the height natural so the horizon and the sea stay in frame.
         // Measured against the scene every fifteenth frame, because a whole-scene raycast per frame
         // is not something to run on a phone.
+        // The boom's own ray: from the head along the direction the camera sits in. This is the ray the
+        // third-person camera needs and did not have - the one below only asks whether the camera can
+        // see the visitor's feet, which misses an arch beside him entirely.
+        {
+          rc.set(v.head, v.dir)
+          rc.far = want + 0.4
+          const bh = rc.intersectObjects(scene.children, true).filter((h) => !self(h.object))
+          boomClear.current = bh.length ? Math.max(0.35, bh[0].distance - 0.25) : want + 0.4
+        }
         const foot = v.target.set(s.pos.x, s.pos.y + 0.05, s.pos.z)
         const self = (o: THREE.Object3D) => {
           for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === avatarHide.current || q === blob.current) return true
@@ -933,7 +946,7 @@ export function Player() {
           })
         }
       }
-      if (!firstPerson) dist = Math.min(dist, clear.current)
+      if (!firstPerson) dist = Math.min(dist, clear.current, boomClear.current)
       v.goal.copy(v.head).addScaledVector(v.dir, dist)
       // Third person rides a little higher than the head-plus-pitch line. The sea-wall parapet here is
       // a real 0.70 m wall about 1.3 m behind the spawn, and from a 1.85 m camera the sightline to the
