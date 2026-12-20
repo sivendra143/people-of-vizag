@@ -1918,20 +1918,42 @@ function OsmBuildings() {
         roofG.push(box)
       }
     }
+    // Normals at 8 bits and colours at 8 bits. These two attributes were 36 MB of the live scene's
+    // vertex buffers and both quantise with no visible change: a unit normal holds to half a degree
+    // at eight bits, and a building tint does not need more than 255 steps. Positions and uvs stay
+    // float32, so nothing can move.
     const join = (arr: THREE.BufferGeometry[]) => {
       let n = 0
       for (const g of arr) n += g.getAttribute('position').count
       const out = new THREE.BufferGeometry()
-      for (const [name, size] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]] as const) {
-        const buf = new Float32Array(n * size)
-        let o = 0
-        for (const g of arr) {
-          const a = g.getAttribute(name).array as Float32Array
-          buf.set(a, o)
-          o += a.length
+      const pos = new Float32Array(n * 3)
+      const nor = new Int8Array(n * 3)
+      const uv = new Float32Array(n * 2)
+      const col = new Uint8Array(n * 3)
+      let o3 = 0
+      let o2 = 0
+      for (const g of arr) {
+        const p = g.getAttribute('position').array as Float32Array
+        pos.set(p, o3)
+        const nn = g.getAttribute('normal').array as Float32Array
+        for (let i = 0; i < nn.length; i++) {
+          const v = Math.round(nn[i] * 127)
+          nor[o3 + i] = v > 127 ? 127 : v < -127 ? -127 : v
         }
-        out.setAttribute(name, new THREE.BufferAttribute(buf, size))
+        const u = g.getAttribute('uv').array as Float32Array
+        uv.set(u, o2)
+        const c = g.getAttribute('color').array as Float32Array
+        for (let i = 0; i < c.length; i++) {
+          const v = Math.round(c[i] * 255)
+          col[o3 + i] = v > 255 ? 255 : v < 0 ? 0 : v
+        }
+        o3 += p.length
+        o2 += u.length
       }
+      out.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+      out.setAttribute('normal', new THREE.BufferAttribute(nor, 3, true))
+      out.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
+      out.setAttribute('color', new THREE.BufferAttribute(col, 3, true))
       return out
     }
     return {
