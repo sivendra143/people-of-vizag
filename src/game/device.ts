@@ -82,7 +82,12 @@ export const useQuality = create<QualityState>((set, get) => ({
 }))
 
 export function profile(level: Level) {
-  if (useQuality.getState().emergency) return { dpr: 0.72, ao: null }
+  // Emergency used to render at 0.72 of a CSS pixel and let the browser upscale it, which is exactly
+  // what a visitor sees as pixelated blocks: the frame is smaller than the screen and every edge is
+  // resampled. Quality is the one thing emergency may not take, because it is what the visitor judges
+  // the whole city by. Everything else in the emergency path (shadows, clouds, effects, AO) still
+  // gives back the frame time.
+  if (useQuality.getState().emergency) return { dpr: Math.max(1, Math.min(deviceDpr, 1.5)), ao: null }
   const p = PROFILE[level]
   const css = hasWindow ? window.innerWidth * window.innerHeight : 1
   const budget = Math.sqrt(p.pixels / css)
