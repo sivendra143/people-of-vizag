@@ -312,15 +312,15 @@ export function Places() {
   // A failed load used to be a dead end: the dock said PLACES DATA FAILED and the only way forward was
   // to reload the whole page blind. This retries the same fetch, with the label saying it is trying.
   const [retrying, setRetrying] = useState(false)
-  // QA ONLY, behind ?overturgen=1: the district's Overture places are loaded and merged so the stand
-  // generator can be run over them. Without the flag the panel is exactly as it was, so a visitor
-  // never sees these rows and nothing about the page changes.
-  const GEN = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('overturgen')
+  // The district's other places are fetched the first time the panel is opened, and only for the
+  // district that was opened. Nothing is requested on page load, the answer is cached for the session,
+  // and the rows that are already local draw first: this fills in behind them, so a slow fetch can
+  // never hold the panel shut.
   const [genTick, setGenTick] = useState(0)
   useEffect(() => {
-    if (!GEN || !district) return
+    if (!open || !district) return
     ensureExtraPlaces(district, () => setGenTick((v) => v + 1))
-  }, [GEN, district])
+  }, [open, district])
   void genTick
   const retryPlaces = () => {
     if (retrying) return
@@ -569,9 +569,9 @@ export function Places() {
       rows.push({ n: rec.name, c: rec.kind, rec, lm: rp && !/panel out/i.test(rec.verdict) ? { x: rp.x, z: rp.z, r: 6 } : undefined })
     }
   }
-  // QA only: the Overture rows, so __genStands has something to work on. A row keeps the source's own
-  // position and nothing else: no stand, no business record, no invented distance.
-  if (GEN) {
+  // The district's other places. A row keeps the source's own position and nothing else: no invented
+  // distance, no business record it does not have.
+  {
     const known = new Set(rows.map((r) => foldKey(r.n)))
     for (const [n, c, x, z] of extraPlaces(district)) {
       const k = foldKey(n)
