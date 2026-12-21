@@ -754,12 +754,11 @@ function TileShopfronts({ list }: { list: Front[] }) {
     that same grid or it drifts off the board. Names come only from the business data: a bay with no
     business within reach stays blank, because an invented shop is worse than an empty board. */
 type Biz = { name: string; nameTe?: string; x: number; z: number }
-let bizCache: Promise<Biz[]> | null = null
-const loadBiz = () =>
-  (bizCache ??= fetch(withBasePath('/businesses.json'))
-    .then((r) => (r.ok ? r.json() : { rows: [] }))
-    .then((j: { rows?: Biz[] }) => j.rows ?? [])
-    .catch(() => [] as Biz[]))
+// Names come from the district's own places: the streamed city's tiles carry no shop names, and the
+// business rows are the Beach Road corridor in another frame (see businesses.ts CORRIDOR_DISTRICTS),
+// so they cannot speak for this district. placeIndex holds the district's real named places in its own
+// metres, which is the only source that is both real and in the right place.
+import { ensureExtraPlaces, extraPlaces } from '../../placeIndex'
 
 type FasciaBay = { x: number; z: number; a: number; nx: number; nz: number; w: number; y: number; h: number; name: string; nameTe?: string }
 const fract1 = (x: number) => x - Math.floor(x)
@@ -806,7 +805,13 @@ function fasciaBays(list: Front[], rows: Biz[]): FasciaBay[] {
 
 function FasciaNames({ list }: { list: Front[] }) {
   const [rows, setRows] = useState<Biz[]>([])
-  useEffect(() => { loadBiz().then(setRows) }, [])
+  useEffect(() => {
+    const id = (active.def as { id?: string } | null)?.id
+    if (!id) return
+    const take = () => setRows(extraPlaces(id).map((r) => ({ name: r[0], x: r[2], z: r[3] })))
+    take()
+    ensureExtraPlaces(id, take)
+  }, [])
   const built = useMemo(() => {
     if (!rows.length || !list.length || typeof document === 'undefined') return null
     const bays = fasciaBays(list, rows)
