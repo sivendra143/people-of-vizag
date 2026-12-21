@@ -1,7 +1,7 @@
 'use client'
 
 import * as THREE from 'three'
-import { Suspense, lazy, useEffect, useMemo, useRef } from 'react'
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Portal } from '../../world/Portal'
 import { plane } from '../../geometry'
@@ -400,6 +400,174 @@ function ZoneBusShelter({ s }: { s: ZoneShelter }) {
   )
 }
 
+/** Real shop names on the fascia boards of the generic OSM buildings.
+    The wall shader paints one board per bay on a world-anchored 3.2 m grid, so the text is laid on the
+    same grid from the same seed: a name that does not sit on its own board reads as a sticker. The name
+    comes from the business rows, and a bay only takes one when the business really belongs to it: inside
+    this building's own footprint first, and failing that within 12 m. Blank beats wrong on a street the
+    client knows. */
+type GBiz = { name: string; nameTe?: string; x: number; z: number }
+let gBizCache: Promise<GBiz[]> | null = null
+const loadGBiz = () =>
+  (gBizCache ??= fetch(withBasePath('/businesses.json'))
+    .then((r) => (r.ok ? r.json() : { rows: [] }))
+    .then((j: { rows?: GBiz[] }) => j.rows ?? [])
+    .catch(() => [] as GBiz[]))
+
+type GBuilding = { p: number[][]; h: number }
+type GQuad = { pos: number[]; uv: number[]; nrm: number[] }
+
+function gFascia(buildings: GBuilding[], rows: GBiz[]) {
+  const out: GBiz[] = []
+  const quads: GQuad[] = []
+  const used = new Set<number>()
+  const fr = (x: number) => x - Math.floor(x)
+  for (const b of buildings) {
+    if (b.h < 3.4) continue
+    let bi = 0
+    let bl = 0
+    for (let k = 0; k < b.p.length; k++) {
+      const q = b.p[k]
+      const w = b.p[(k + 1) % b.p.length]
+      const L = Math.hypot(w[0] - q[0], w[1] - q[1])
+      if (L > bl) { bl = L; bi = k }
+    }
+    if (bl < 4) continue
+    const q = b.p[bi]
+    const w = b.p[(bi + 1) % b.p.length]
+    const cx = b.p.reduce((s, p2) => s + p2[0], 0) / b.p.length
+    const cz = b.p.reduce((s, p2) => s + p2[1], 0) / b.p.length
+    let nx = -(w[1] - q[1]) / bl
+    let nz = (w[0] - q[0]) / bl
+    const mx = (q[0] + w[0]) / 2
+    const mz = (q[1] + w[1]) / 2
+    let flipped = false
+    if ((mx - cx) * nx + (mz - cz) * nz < 0) { nx = -nx; nz = -nz; flipped = true }
+    const uxE = (w[0] - q[0]) / bl
+    const uzE = (w[1] - q[1]) / bl
+    const alongZ = Math.abs(nx) >= Math.abs(nz)
+    const duAt = (x: number, z: number) => (alongZ ? z : x)
+    const du0 = duAt(q[0], q[1])
+    const du1 = duAt(w[0], w[1])
+    const dSpan = du1 - du0
+    if (Math.abs(dSpan) < 0.01) continue
+    const lo = Math.min(du0, du1)
+    const hi = Math.max(du0, du1)
+    let bwB = 0
+    for (const qq of b.p) bwB = Math.max(bwB, Math.abs(qq[0] - b.p[0][0]) + Math.abs(qq[1] - b.p[0][1]))
+    const hshB = Math.abs(Math.sin(b.p[0][0] * 12.9898 + b.p[0][1] * 78.233)) % 1
+    const vvB = bwB >= 12 ? 2 : Math.floor(((hshB * 7) % 1) * 2)
+    for (let bxi = Math.floor(lo / 3.2); bxi <= Math.floor(hi / 3.2); bxi++) {
+      const sd = fr(Math.sin((bxi + vvB * 13.7) * 12.9898 + (-1 + vvB * 13.7) * 78.233) * 43758.5453)
+      if (fr(sd * 11.3) < 0.12) continue
+      const gfA = 0.12 + sd * 0.10 + vvB * 0.02
+      const gfB = 1.0 - (0.12 + fr(sd * 7.31) * 0.10 + vvB * 0.02)
+      const gfTop = 2.30 + vvB * 0.08 + fr(sd * 3.7) * 0.36
+      const dA = Math.max(lo, bxi * 3.2 + gfA * 3.2 + 0.12)
+      const dB = Math.min(hi, bxi * 3.2 + gfB * 3.2 - 0.12)
+      if (dB - dA < 0.5) continue
+      const tm = ((dA + dB) / 2 - du0) / dSpan
+      const bx = q[0] + uxE * bl * tm
+      const bz = q[1] + uzE * bl * tm
+      // Footprint first, distance second, blank third.
+      let pick = -1
+      let bd = 1e9
+      for (let i = 0; i < rows.length; i++) {
+        if (used.has(i)) continue
+        if (!inPoly(rows[i].x, rows[i].z, b.p as unknown as V2[])) continue
+        const dd = Math.hypot(rows[i].x - bx, rows[i].z - bz)
+        if (dd < bd) { bd = dd; pick = i }
+      }
+      if (pick < 0) {
+        bd = 12
+        for (let i = 0; i < rows.length; i++) {
+          if (used.has(i)) continue
+          const dd = Math.hypot(rows[i].x - bx, rows[i].z - bz)
+          if (dd < bd) { bd = dd; pick = i }
+        }
+      }
+      if (pick < 0) continue
+      used.add(pick)
+      if (out.length >= 160) break
+      const cell = out.length
+      out.push(rows[pick])
+      const t0 = (dA - du0) / dSpan
+      const t1 = (dB - du0) / dSpan
+      const yA = gfTop + 0.15
+      const hg = 0.42
+      let ax = q[0] + uxE * bl * t0
+      let az = q[1] + uzE * bl * t0
+      let bx2 = q[0] + uxE * bl * t1
+      let bz2 = q[1] + uzE * bl * t1
+      if (flipped) { const sx = ax, sz = az; ax = bx2; az = bz2; bx2 = sx; bz2 = sz }
+      const off = 0.06
+      const ax3 = ax + nx * off
+      const az3 = az + nz * off
+      const bx3 = bx2 + nx * off
+      const bz3 = bz2 + nz * off
+      const u0 = (cell % 4) / 4
+      const v0 = 1 - (Math.floor(cell / 4) + 1) / 24
+      quads.push({
+        pos: [ax3, yA, az3, bx3, yA, bz3, bx3, yA + hg, bz3, ax3, yA, az3, bx3, yA + hg, bz3, ax3, yA + hg, az3],
+        uv: [u0, v0, u0 + 0.25, v0, u0 + 0.25, v0 + 1 / 24, u0, v0, u0 + 0.25, v0 + 1 / 24, u0, v0 + 1 / 24],
+        nrm: [nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz],
+      })
+    }
+  }
+  return { names: out, quads }
+}
+
+function GenericFascia({ buildings }: { buildings: GBuilding[] }) {
+  const [rows, setRows] = useState<GBiz[]>([])
+  useEffect(() => { loadGBiz().then(setRows) }, [])
+  const built = useMemo(() => {
+    if (!rows.length || !buildings.length || typeof document === 'undefined') return null
+    const { names, quads } = gFascia(buildings, rows)
+    if (!names.length) return null
+    const COLS = 4
+    const CW = 512
+    const CH = 112
+    const cv = document.createElement('canvas')
+    cv.width = COLS * CW
+    cv.height = 24 * CH
+    const g = cv.getContext('2d')!
+    g.clearRect(0, 0, cv.width, cv.height)
+    g.textAlign = 'center'
+    g.textBaseline = 'middle'
+    g.lineWidth = 9
+    g.strokeStyle = 'rgba(0,0,0,0.55)'
+    g.fillStyle = '#FFFFFF'
+    names.forEach((nm, i) => {
+      const x = (i % COLS) * CW
+      const yy = Math.floor(i / COLS) * CH
+      const te = (nm.nameTe ?? '').trim()
+      if (te) {
+        g.font = 'bold 40px sans-serif'
+        g.strokeText(te, x + CW / 2, yy + CH * 0.33, CW - 24)
+        g.fillText(te, x + CW / 2, yy + CH * 0.33, CW - 24)
+        g.font = 'bold 44px sans-serif'
+        g.strokeText(nm.name.toUpperCase(), x + CW / 2, yy + CH * 0.72, CW - 24)
+        g.fillText(nm.name.toUpperCase(), x + CW / 2, yy + CH * 0.72, CW - 24)
+      } else {
+        g.font = 'bold 62px sans-serif'
+        g.strokeText(nm.name.toUpperCase(), x + CW / 2, yy + CH / 2, CW - 24)
+        g.fillText(nm.name.toUpperCase(), x + CW / 2, yy + CH / 2, CW - 24)
+      }
+    })
+    const tex = new THREE.CanvasTexture(cv)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 8
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(quads.flatMap((q) => q.pos)), 3))
+    geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(quads.flatMap((q) => q.nrm)), 3))
+    geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(quads.flatMap((q) => q.uv)), 2))
+    const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, alphaTest: 0.4, roughness: 0.85, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })
+    return { geo, mat, count: names.length }
+  }, [rows, buildings])
+  if (!built) return null
+  return <mesh geometry={built.geo} material={built.mat} />
+}
+
 export function GenericWorld({ data, portal, zone }: { data: DistrictData; portal: { x: number; z: number; face: number }; zone?: Zone }) {
   // QA: ?qaosm=1 exposes the lights and the materials of an OSM district, because the black
   // facades show here and ?comp=1 only exists in RK Beach. Read-only except paint() and hemi(),
@@ -708,44 +876,75 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         let flipped = false
         if (((q[0] + w[0]) / 2 - cx) * nx + ((q[1] + w[1]) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz; flipped = true }
         const y = Math.max(2.95, Math.min(3.5, b.h - 0.7))
-        const names = b.shops.slice(0, 2)
-        for (let si = 0; si < names.length; si++) {
-          if (boardNames.length >= 96) break
-          const wd = Math.min(bl * 0.8, 3.8)
-          const hg = wd * 0.22
-          const t0 = names.length > 1 ? (si === 0 ? 0.08 : 0.5) : 0.5 - wd / bl / 2
-          let ax = q[0] + ((w[0] - q[0]) / bl) * wd * 0 + (w[0] - q[0]) * t0
-          let az = q[1] + (w[1] - q[1]) * t0
-          let bx = ax + ((w[0] - q[0]) / bl) * wd
-          let bz = az + ((w[1] - q[1]) / bl) * wd
-          // The quad is laid along the raw footprint edge, but the normal above may have been flipped
-          // toward the centroid. When it was, the edge still runs the other way, so the triangles wind
-          // against the normal they declare and the board reads mirrored from the street (SABARI MESS
-          // showed as SSEM IRABAS). Order the quad along the tangent of the final normal instead:
-          // with the edge swapped, A->B follows t = (nz, -nx), and cross(t, up) = n again.
-          if (flipped) { const sx = ax, sz = az; ax = bx; az = bz; bx = sx; bz = sz }
-          const off = 0.17
-          const ax2 = ax + nx * off
-          const az2 = az + nz * off
-          const bx2 = bx + nx * off
-          const bz2 = bz + nz * off
-          const cell = boardNames.length
-          const u0 = (cell % 4) / 4
-          const v0 = 1 - (Math.floor(cell / 4) + 1) / 24
-          const quad = new THREE.BufferGeometry()
-          quad.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
-            ax2, y, az2, bx2, y, bz2, bx2, y + hg, bz2,
-            ax2, y, az2, bx2, y + hg, bz2, ax2, y + hg, az2,
-          ]), 3))
-          quad.setAttribute('normal', new THREE.BufferAttribute(new Float32Array([nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz]), 3))
-          quad.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([
-            u0, v0, u0 + 0.25, v0, u0 + 0.25, v0 + 1 / 24,
-            u0, v0, u0 + 0.25, v0 + 1 / 24, u0, v0 + 1 / 24,
-          ]), 2))
-          const white = new Float32Array(18).fill(1)
-          quad.setAttribute('color', new THREE.BufferAttribute(white, 3))
-          boardG.push(quad)
-          boardNames.push(names[si])
+        // ONE NAME PER BAY, on that bay's own fascia board. The board is drawn by the wall shader on a
+        // world-anchored 3.2 m grid, so the text is laid on the same grid from the same seed: a name
+        // that does not sit on its own board reads as a sticker floating on the wall. A bay whose
+        // building maps no business stays blank; an invented shop is worse than an empty board.
+        if (b.shops.length) {
+          const uxE = (w[0] - q[0]) / bl
+          const uzE = (w[1] - q[1]) / bl
+          const alongZ = Math.abs(nx) >= Math.abs(nz)
+          const duAt = (x: number, z: number) => (alongZ ? z : x)
+          const du0 = duAt(q[0], q[1])
+          const du1 = duAt(w[0], w[1])
+          const dSpan = du1 - du0
+          if (Math.abs(dSpan) > 0.01) {
+            const lo = Math.min(du0, du1)
+            const hi = Math.max(du0, du1)
+            let bwB = 0
+            for (const qq of b.p) bwB = Math.max(bwB, Math.abs(qq[0] - b.p[0][0]) + Math.abs(qq[1] - b.p[0][1]))
+            const hshB = Math.abs(Math.sin(b.p[0][0] * 12.9898 + b.p[0][1] * 78.233)) % 1
+            const vvB = bwB >= 12 ? 2 : Math.floor(((hshB * 7) % 1) * 2)
+            const fr = (x: number) => x - Math.floor(x)
+            let si = 0
+            for (let bxi = Math.floor(lo / 3.2); bxi <= Math.floor(hi / 3.2); bxi++) {
+              const sd = fr(Math.sin((bxi + vvB * 13.7) * 12.9898 + (-1 + vvB * 13.7) * 78.233) * 43758.5453)
+              if (fr(sd * 11.3) < 0.12) continue
+              const gfA = 0.12 + sd * 0.10 + vvB * 0.02
+              const gfB = 1.0 - (0.12 + fr(sd * 7.31) * 0.10 + vvB * 0.02)
+              const gfTop = 2.30 + vvB * 0.08 + fr(sd * 3.7) * 0.36
+              const dA = Math.max(lo, bxi * 3.2 + gfA * 3.2 + 0.12)
+              const dB = Math.min(hi, bxi * 3.2 + gfB * 3.2 - 0.12)
+              if (dB - dA < 0.5) continue
+              if (boardNames.length >= 96) break
+              const nm = b.shops[si % b.shops.length]
+              si++
+              let cell = boardNames.indexOf(nm)
+              if (cell < 0) {
+                if (boardNames.length >= 96) break
+                cell = boardNames.length
+                boardNames.push(nm)
+              }
+              const t0 = (dA - du0) / dSpan
+              const t1 = (dB - du0) / dSpan
+              const yA = gfTop + 0.15
+              const hg = 0.42
+              let ax = q[0] + uxE * bl * t0
+              let az = q[1] + uzE * bl * t0
+              let bx2 = q[0] + uxE * bl * t1
+              let bz2 = q[1] + uzE * bl * t1
+              if (flipped) { const sx = ax, sz = az; ax = bx2; az = bz2; bx2 = sx; bz2 = sz }
+              const off = 0.05
+              const ax3 = ax + nx * off
+              const az3 = az + nz * off
+              const bx3 = bx2 + nx * off
+              const bz3 = bz2 + nz * off
+              const u0 = (cell % 4) / 4
+              const v0 = 1 - (Math.floor(cell / 4) + 1) / 24
+              const quad = new THREE.BufferGeometry()
+              quad.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
+                ax3, yA, az3, bx3, yA, bz3, bx3, yA + hg, bz3,
+                ax3, yA, az3, bx3, yA + hg, bz3, ax3, yA + hg, az3,
+              ]), 3))
+              quad.setAttribute('normal', new THREE.BufferAttribute(new Float32Array([nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz]), 3))
+              quad.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([
+                u0, v0, u0 + 0.25, v0, u0 + 0.25, v0 + 1 / 24,
+                u0, v0, u0 + 0.25, v0 + 1 / 24, u0, v0 + 1 / 24,
+              ]), 2))
+              quad.setAttribute('color', new THREE.BufferAttribute(new Float32Array(18).fill(1), 3))
+              boardG.push(quad)
+            }
+          }
         }
       }
     }
@@ -759,19 +958,21 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       cv.width = COLS * CW
       cv.height = ROWS * CH
       const cx2 = cv.getContext('2d')!
-      const BAR = ['#F5B82E', '#E0574A', '#3FA2C4', '#5FBF8A', '#B07AC8']
+      // Text only, on a transparent cell: the board behind it is painted by the wall shader in the
+      // shop's own colour, so the name sits on that board instead of on a dark plate over it.
+      cx2.clearRect(0, 0, cv.width, cv.height)
       boardNames.forEach((nm, i) => {
         const x = (i % COLS) * CW
         const yy = Math.floor(i / COLS) * CH
-        cx2.fillStyle = '#0F1A2B'
-        cx2.fillRect(x, yy, CW, CH)
-        cx2.fillStyle = BAR[i % BAR.length]
-        cx2.fillRect(x, yy + CH - 9, CW, 9)
-        cx2.fillStyle = '#FFFFFF'
-        cx2.font = 'bold 58px sans-serif'
         cx2.textAlign = 'center'
         cx2.textBaseline = 'middle'
-        cx2.fillText(nm.toUpperCase(), x + CW / 2, yy + CH / 2 - 3, CW - 26)
+        cx2.lineWidth = 9
+        cx2.strokeStyle = 'rgba(0,0,0,0.55)'
+        cx2.fillStyle = '#FFFFFF'
+        cx2.font = 'bold 68px sans-serif'
+        const t = nm.toUpperCase()
+        cx2.strokeText(t, x + CW / 2, yy + CH / 2, CW - 24)
+        cx2.fillText(t, x + CW / 2, yy + CH / 2, CW - 24)
       })
       const tex = new THREE.CanvasTexture(cv)
       tex.colorSpace = THREE.SRGBColorSpace
@@ -926,7 +1127,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       shops: join(shopG),
       shopMat: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }),
       boards: join(boardG),
-      boardMat: new THREE.MeshStandardMaterial({ map: boardAtlas, vertexColors: true, roughness: 0.8, side: THREE.DoubleSide }),
+      boardMat: new THREE.MeshStandardMaterial({ map: boardAtlas, vertexColors: true, roughness: 0.8, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }),
       tanks: merged(tankG),
       tankMat: new THREE.MeshStandardMaterial({ color: '#2B2B33', roughness: 0.7 }),
       paras: merged(paraG),
@@ -1142,6 +1343,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       <mesh geometry={g.shops} material={g.shopMat} />
       {/* QA bisect: boards off to test whether the shop-board atlas is the speckle in the open bays. */}
       {g.boards && !BOARDS_OFF && <mesh geometry={g.boards} material={g.boardMat} />}
+      {!BOARDS_OFF && <GenericFascia buildings={data.BUILDINGS as unknown as GBuilding[]} />}
       <mesh geometry={g.tanks} material={g.tankMat} castShadow />
       <mesh geometry={g.paras} material={g.paraMat} castShadow />
       <Portal pose={portal} />
