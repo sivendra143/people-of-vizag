@@ -348,7 +348,7 @@ function landuseGeo(d: TileJson) {
 /** Ground-floor shopfronts on the road-facing wall of every retail/commercial building
     (JAGADAMBA-2). Shutter + awning along the nearest edge, so a shop row reads as shops from
     the street instead of a painted box. */
-type Front = { x: number; z: number; a: number; len: number; nx: number; nz: number; v: number }
+type Front = { x: number; z: number; a: number; len: number; nx: number; nz: number; v: number; poly: number[][] }
 function shopfrontList(d: TileJson): Front[] {
   const out: Front[] = []
   const roadPts: V2[] = []
@@ -386,8 +386,8 @@ function shopfrontList(d: TileJson): Front[] {
     let bwid = 0
     for (const q of b.p) bwid = Math.max(bwid, Math.abs(q[0] - b.p[0][0]) + Math.abs(q[1] - b.p[0][1]))
     const varI = bwid >= 12 ? 2 : Math.floor(hash(bi * 11 + 2) * 2)
-    out.push({ x: best.x, z: best.z, a: best.a, len: best.len, nx: nx0 / nl, nz: nz0 / nl, v: varI })
-    if (hash(bi * 17 + 5) < 0.25) out.push({ x: best.x, z: best.z, a: best.a, len: best.len, nx: nx0 / nl, nz: nz0 / nl, v: varI })
+    out.push({ x: best.x, z: best.z, a: best.a, len: best.len, nx: nx0 / nl, nz: nz0 / nl, v: varI, poly: b.p })
+    if (hash(bi * 17 + 5) < 0.25) out.push({ x: best.x, z: best.z, a: best.a, len: best.len, nx: nx0 / nl, nz: nz0 / nl, v: varI, poly: b.p })
   })
   return out.slice(0, 90)
 }
@@ -728,7 +728,7 @@ function TileShopfronts({ list }: { list: Front[] }) {
         const bx = p.x + ux * t
         const bz = p.z + uz * t
         const sd = Math.abs(Math.sin(bx * 12.9898 + bz * 78.233)) % 1
-        out.push({ x: bx, z: bz, a: p.a, len: w * (0.52 + 0.34 * sd), nx: p.nx, nz: p.nz, v: p.v })
+        out.push({ x: bx, z: bz, a: p.a, len: w * (0.52 + 0.34 * sd), nx: p.nx, nz: p.nz, v: p.v, poly: p.poly })
       }
     }
     return out
@@ -754,14 +754,44 @@ function TileShopfronts({ list }: { list: Front[] }) {
     that same grid or it drifts off the board. Names come only from the business data: a bay with no
     business within reach stays blank, because an invented shop is worse than an empty board. */
 type Biz = { name: string; nameTe?: string; x: number; z: number }
-// Names come from the district's own places: the streamed city's tiles carry no shop names, and the
-// business rows are the Beach Road corridor in another frame (see businesses.ts CORRIDOR_DISTRICTS),
-// so they cannot speak for this district. placeIndex holds the district's real named places in its own
-// metres, which is the only source that is both real and in the right place.
-import { ensureExtraPlaces, extraPlaces } from '../../placeIndex'
+// Names come from the district place files, which are written in their own district's metres and, for
+// Dwaraka at least, land in the streamed city's own frame: sorting dwarakanagar.json by distance from the
+// frontage pose puts a real furniture store 16.7 m away and a Honda dealer 43.9 m away, no conversion.
+// There is no places file named after the streamed city, so every district file is loaded once and the
+// match is made by position, footprint first. A bay with nothing inside its own building and nothing
+// within 12 m stays blank.
+const PLACE_DISTRICTS = ['dwarakanagar', 'jagadamba', 'gajuwaka', 'nad', 'siripuram', 'maddilapalem', 'mvpcolony', 'lawsonsbay', 'rkbeach', 'rushikonda', 'araku', 'simhachalam']
+let placeCache: Promise<Biz[]> | null = null
+const loadPlaces = () =>
+  (placeCache ??= Promise.all(
+    PLACE_DISTRICTS.map((d) => fetch(withBasePath(`/places/${d}.json`)).then((r) => (r.ok ? r.json() : [])).catch(() => [])),
+  ).then((files) => {
+    const out: Biz[] = []
+    for (const f of files) {
+      if (!Array.isArray(f)) continue
+      for (const r of f as unknown[]) {
+        if (!Array.isArray(r) || r.length < 4) continue
+        const x = Number(r[2])
+        const z = Number(r[3])
+        if (!Number.isFinite(x) || !Number.isFinite(z)) continue
+        out.push({ name: String(r[0]), x, z })
+      }
+    }
+    return out
+  }))
 
 type FasciaBay = { x: number; z: number; a: number; nx: number; nz: number; w: number; y: number; h: number; name: string; nameTe?: string }
 const fract1 = (x: number) => x - Math.floor(x)
+/** Point in polygon, the same test the district data uses. */
+const inPoly = (x: number, z: number, p: [number, number][]) => {
+  let c = false
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [xi, zi] = p[i]
+    const [xj, zj] = p[j]
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) c = !c
+  }
+  return c
+}
 
 function fasciaBays(list: Front[], rows: Biz[]): FasciaBay[] {
   const out: FasciaBay[] = []
@@ -788,12 +818,24 @@ function fasciaBays(list: Front[], rows: Biz[]): FasciaBay[] {
       const tm = ((dA + dB) / 2 - du0) / dSpan
       const cx2 = p.x - ux * p.len / 2 + ux * p.len * tm
       const cz2 = p.z - uz * p.len / 2 + uz * p.len * tm
+      // Footprint first: a place whose own coordinates fall inside this building. Distance second, and
+      // only within 12 m. A bay with neither stays blank, because a wrong name on a street the client
+      // knows reads as a mistake, and blank does not.
       let best = -1
-      let bd = 16
+      let bd = 1e9
       for (let i = 0; i < rows.length; i++) {
         if (used.has(i)) continue
+        if (!inPoly(rows[i].x, rows[i].z, p.poly as unknown as [number, number][])) continue
         const dd = Math.hypot(rows[i].x - cx2, rows[i].z - cz2)
         if (dd < bd) { bd = dd; best = i }
+      }
+      if (best < 0) {
+        bd = 12
+        for (let i = 0; i < rows.length; i++) {
+          if (used.has(i)) continue
+          const dd = Math.hypot(rows[i].x - cx2, rows[i].z - cz2)
+          if (dd < bd) { bd = dd; best = i }
+        }
       }
       if (best < 0) continue
       used.add(best)
@@ -805,13 +847,7 @@ function fasciaBays(list: Front[], rows: Biz[]): FasciaBay[] {
 
 function FasciaNames({ list }: { list: Front[] }) {
   const [rows, setRows] = useState<Biz[]>([])
-  useEffect(() => {
-    const id = (active.def as { id?: string } | null)?.id
-    if (!id) return
-    const take = () => setRows(extraPlaces(id).map((r) => ({ name: r[0], x: r[2], z: r[3] })))
-    take()
-    ensureExtraPlaces(id, take)
-  }, [])
+  useEffect(() => { loadPlaces().then(setRows) }, [])
   const built = useMemo(() => {
     if (!rows.length || !list.length || typeof document === 'undefined') return null
     const bays = fasciaBays(list, rows)
