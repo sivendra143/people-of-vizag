@@ -407,13 +407,6 @@ function ZoneBusShelter({ s }: { s: ZoneShelter }) {
     this building's own footprint first, and failing that within 12 m. Blank beats wrong on a street the
     client knows. */
 type GBiz = { name: string; nameTe?: string; x: number; z: number }
-let gBizCache: Promise<GBiz[]> | null = null
-const loadGBiz = () =>
-  (gBizCache ??= fetch(withBasePath('/businesses.json'))
-    .then((r) => (r.ok ? r.json() : { rows: [] }))
-    .then((j: { rows?: GBiz[] }) => j.rows ?? [])
-    .catch(() => [] as GBiz[]))
-
 type GBuilding = { p: number[][]; h: number }
 type GQuad = { pos: number[]; uv: number[]; nrm: number[] }
 
@@ -517,9 +510,8 @@ function gFascia(buildings: GBuilding[], rows: GBiz[]) {
   return { names: out, quads }
 }
 
-function GenericFascia({ buildings }: { buildings: GBuilding[] }) {
-  const [rows, setRows] = useState<GBiz[]>([])
-  useEffect(() => { loadGBiz().then(setRows) }, [])
+function GenericFascia({ buildings, pois }: { buildings: GBuilding[]; pois: { n: string; x: number; z: number; te?: string }[] }) {
+  const rows = useMemo<GBiz[]>(() => pois.map((p) => ({ name: p.n, nameTe: p.te, x: p.x, z: p.z })), [pois])
   const built = useMemo(() => {
     if (!rows.length || !buildings.length || typeof document === 'undefined') return null
     const { names, quads } = gFascia(buildings, rows)
@@ -1343,7 +1335,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       <mesh geometry={g.shops} material={g.shopMat} />
       {/* QA bisect: boards off to test whether the shop-board atlas is the speckle in the open bays. */}
       {g.boards && !BOARDS_OFF && <mesh geometry={g.boards} material={g.boardMat} />}
-      {!BOARDS_OFF && <GenericFascia buildings={data.BUILDINGS as unknown as GBuilding[]} />}
+      {!BOARDS_OFF && zone?.pois?.length ? <GenericFascia buildings={data.BUILDINGS as unknown as GBuilding[]} pois={zone.pois} /> : null}
       <mesh geometry={g.tanks} material={g.tankMat} castShadow />
       <mesh geometry={g.paras} material={g.paraMat} castShadow />
       <Portal pose={portal} />
