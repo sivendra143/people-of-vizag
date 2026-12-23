@@ -39,14 +39,20 @@
       <div class="sample-chip" id="t-chip" hidden>Sample</div>
     </div>
     <p class="shotcap" id="t-shotcap">Photo: ours, shot when we meet them</p>
-    <div class="story" id="t-story"></div>
     <blockquote class="quote" id="t-quote" hidden><span id="t-quote-text"></span><cite id="t-quote-cite"></cite></blockquote>
+    <div class="story" id="t-story"></div>
+    
     <p class="samplenote" id="t-note" hidden>These first stories are samples, written to show the shape of a page. They are not real people. The first real story goes up as soon as one is written and approved.</p>
   </article>
 
   <section id="earlier" hidden>
     <h2>Earlier <span class="count" id="earlier-count"></span></h2>
     <div class="list" id="earlier-list"></div>
+  </section>
+
+  <section id="index" hidden>
+    <h2>Everyone <span class="count" id="index-count"></span></h2>
+    <div class="az" id="az"></div>
   </section>
 
   <section class="submit" id="submit">
@@ -230,15 +236,26 @@
     var rest = all.filter(function (s) { return s !== t; });
     $("earlier").hidden = rest.length === 0;
     $("earlier-count").textContent = rest.length;
-    $("earlier-list").innerHTML = rest.map(function (s) {
+    $("earlier-list").innerHTML = rest.slice(0, 10).map(function (s) {
       return '<a class="row" href="#today" data-i="' + all.indexOf(s) + '">' +
         '<span class="row-date">' + shortDate(s.date) + '</span>' +
         '<span><span class="row-name">' + s.name + '</span>' +
         '<span class="row-sub">' + s.role + " \u00b7 " + s.area + '</span></span></a>';
+    }).join("") + (rest.length > 10
+      ? '<a class="row" href="#index"><span class="row-date">A\u2013Z</span>' +
+        '<span><span class="row-name">' + (rest.length - 10) + ' more</span>' +
+        '<span class="row-sub">everyone we have met, by name</span></span></a>'
+      : "");
+
+    var sorted = all.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    $("index").hidden = sorted.length === 0;
+    $("index-count").textContent = sorted.length;
+    $("az").innerHTML = sorted.map(function (s) {
+      return '<a href="#today" data-i="' + all.indexOf(s) + '">' + s.name + '</a>';
     }).join("");
   }
 
-  $("earlier-list").addEventListener("click", function (ev) {
+  document.addEventListener("click", function (ev) {
     var a = ev.target.closest(".row");
     if (!a) return;
     ev.preventDefault();
