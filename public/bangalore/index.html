@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>People of Bangalore — one story a day</title>
+<meta name="description" content="One person from Bengaluru every day. Their street, their work, in their own words. Send us a name and a number and we will do the rest." />
+<meta name="theme-color" content="#1c1f2b" />
+<meta property="og:title" content="People of Bangalore — one story a day" />
+<meta property="og:description" content="One person from Visakhapatnam every day. Send us a name and a number and we will do the rest." />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://sivendra143.github.io/people-of-vizag/bangalore/" />
+<!-- The theme is one file, shared by every city page (../people/theme.css). This file is the Bangalore instance:
+     change CITY below and the same page serves another city. Relative paths so it works at the
+     domain root and under the /people-of-vizag base path alike. -->
+<link rel="preload" href="../fonts/barlow-cond-800.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../fonts/barlow-cond-600.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../people/theme.css" />
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="wordmark"><span class="dot" aria-hidden="true"></span><span id="c-name">People of Vizag</span></div>
+    <a class="walk" id="c-walk" href="../">Walk the beach &rarr;</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="hero" id="today" aria-live="polite">
+    <div class="kicker"><span id="kicker-date">TODAY</span><span class="line"></span><span>STORY <span id="kicker-n">1</span></span></div>
+    <h1 id="t-name">Loading</h1>
+    <div class="meta"><b id="t-role">—</b> · <span id="t-area">—</span></div>
+    <div class="portrait">
+      <div class="initials" id="t-initials" aria-hidden="true"></div>
+      <img id="t-photo" alt="" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+      <div class="area" id="t-area-badge">VIZAG</div>
+      <div class="sample-chip" id="t-chip" hidden>Sample</div>
+    </div>
+    <p class="shotcap" id="t-shotcap">Photo: ours, shot when we meet them</p>
+    <div class="story" id="t-story"></div>
+    <blockquote class="quote" id="t-quote" hidden><span id="t-quote-text"></span><cite id="t-quote-cite"></cite></blockquote>
+    <p class="samplenote" id="t-note" hidden>These first stories are samples, written to show the shape of a page. They are not real people. The first real story goes up as soon as one is written and approved.</p>
+  </article>
+
+  <section id="earlier" hidden>
+    <h2>Earlier <span class="count" id="earlier-count"></span></h2>
+    <div class="list" id="earlier-list"></div>
+  </section>
+
+  <section class="submit" id="submit">
+    <h2>Know someone?</h2>
+    <p class="lede">Send us <b>a name and a number</b>. We call them, we sit with them, we write it. They read it before it goes up, and so do we.</p>
+    <form id="form" novalidate>
+      <div class="field">
+        <label for="who">Their name</label>
+        <input id="who" name="who" type="text" placeholder="e.g. Lakshmi, flower seller" autocomplete="off" enterkeyhint="next" />
+      </div>
+      <div class="field">
+        <label for="num">Their number</label>
+        <input id="num" name="num" type="tel" inputmode="tel" placeholder="10-digit mobile number" autocomplete="off" enterkeyhint="send" />
+      </div>
+      <button class="send" type="submit">Send on WhatsApp</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+    <p class="or">Or call us on <a id="c-tel" href="tel:+919515575706">+91 95155 75706</a></p>
+  </section>
+
+  <footer>
+    <p id="c-foot">People of Vizag is one story a day from Visakhapatnam: the fisher at Lawsons Bay, the welder at the shipyard, the dosa master at Siripuram.</p>
+    <p>Built on <a href="https://github.com/peopleofcity" rel="noopener">People of City</a> · <a id="c-walk2" href="../">walk the beach</a></p>
+  </footer>
+</main>
+
+<!-- One object per story. Newest first is not required, the page sorts by date.
+     Add a person: paste an object above the last one. Nothing else to touch.
+     photo is optional and must be ours (or sent to us by the person); leave it out for a plain block.
+     Every story goes in here only after she has read and approved it. -->
+<script type="application/json" id="stories">
+[
+  {
+    "date": "2026-12-23",
+    "name": "Lakshmamma H",
+    "role": "Flower seller",
+    "area": "KR Market",
+    "story": "Lakshmamma has bought flowers at the KR Market auction before dawn for twenty-six years, then sat with them outside a temple on 8th Cross until the last string goes. She buys kanakambara and mallige by the bundle and strings them herself, sitting on the same stone step.\n\nTwo of her daughters string with her now. The stall keeps no phone number and takes no bookings; people find her because she has always been there.",
+    "quote": "The market price changes every morning. My customers do not want to hear about it.",
+    "sample": true
+  },
+  {
+    "date": "2026-12-22",
+    "name": "Yellappa N",
+    "role": "Idli cart",
+    "area": "Jayanagar 4th Block",
+    "story": "Yellappa has pushed the same idli cart to the same corner of Jayanagar 4th Block for thirty-one years. The batter is ground at home the night before, steamed at four, and the cart is open from half past six until it runs out, usually by nine.\n\nHe serves two things: idli and chutney. Regulars leave their tiffin boxes on the cart and collect them on the way home.",
+    "quote": "Thirty years and the same corner. If I move, they will not find me.",
+    "sample": true
+  },
+  {
+    "date": "2026-12-21",
+    "name": "Fatima Bi",
+    "role": "Tailor",
+    "area": "Shivajinagar",
+    "story": "Fatima Bi has run a one-machine tailoring shop off Shivajinagar for twenty-two years, doing alterations and wedding blouses that people bring her because the fit has to be exact. She works from ten until the light goes, and takes no work she cannot finish in four days.\n\nHer machine is the one she was apprenticed on at seventeen. She has never advertised.",
+    "quote": "A blouse is not cloth. It is how the person stands in it.",
+    "sample": true
+  },
+  {
+    "date": "2026-12-20",
+    "name": "Manjunath S",
+    "role": "Auto driver",
+    "area": "Malleshwaram",
+    "story": "Manjunath has driven the same auto in Malleshwaram for nineteen years, most of it on the school run between 7th Cross and a school near Sankey Tank. He knows which lanes flood, which gate is open at what hour, and which shop will let a child wait inside.\n\nHe bought the auto on a loan that took five years to close, and still has the payment book.",
+    "quote": "The children who sat behind me are now sending their own children with me.",
+    "sample": true
+  },
+  {
+    "date": "2026-12-19",
+    "name": "Sharada Rao",
+    "role": "Sanskrit teacher",
+    "area": "Basavanagudi",
+    "story": "Sharada Rao teaches Sanskrit and slokas to schoolchildren in a room behind a temple in Basavanagudi, six evenings a week, forty children across four batches. Most come because a grandparent asked them to.\n\nShe writes her own exercises on the back of printed sheets and has never charged a fee, though parents leave what they like in an envelope.",
+    "quote": "They come for the marks. They stay for the sound of it.",
+    "sample": true
+  },
+  {
+    "date": "2026-12-18",
+    "name": "Ramesh Kumbara",
+    "role": "Potter",
+    "area": "Yelahanka",
+    "story": "Ramesh is the third potter in his family to work the wheel in Yelahanka, and the last. The clay comes from a tank bed he has been digging since he was twelve, and the kiln is the one his grandfather built and he has rebuilt twice.\n\nHis pots go to two flower markets and to people who come to the shed on weekends to watch.",
+    "quote": "The clay decides the pot. I only take the credit.",
+    "sample": true
+  },
+  {
+    "date": "2026-12-17",
+    "name": "Deepa Srinivas",
+    "role": "Coffee roaster",
+    "area": "Indiranagar",
+    "story": "Deepa roasts coffee in a shed behind her house in Indiranagar, forty kilos a week, for about sixty households who order by phone and collect on Saturdays. She buys green beans from two estates in Chikmagalur and roasts to order.\n\nShe started because she could not find the coffee she grew up drinking, and has never supplied a cafe.",
+    "quote": "Sixty families drink what I roast. That is enough to be careful about.",
+    "sample": true
+  }
+]
+</script>
+
+<script>
+(function () {
+  // ── the city this page is for. Change these six lines and the page serves another city. ──
+  var CITY = {
+    name: "People of Bangalore",
+    city: "BENGALURU",
+    walkLabel: "",
+    walkHref: "",
+    contact: "919515575706",                       // where submissions land, digits only
+    contactLabel: "+91 95155 75706",
+    footer: "People of Bangalore is one story a day from Bengaluru: the flower seller at KR Market, the idli cart in Jayanagar, the potter in Yelahanka."
+  };
+
+  var all = [];
+  try { all = JSON.parse(document.getElementById("stories").textContent); } catch (e) {}
+  all.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+
+  var now = new Date();
+  var todayISO = now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function shortDate(iso) {
+    var p = iso.split("-");
+    return Number(p[2]) + " " + MON[Number(p[1]) - 1];
+  }
+  function initials(name) {
+    return name.trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("");
+  }
+  function paragraphs(text) {
+    return text.split("\n\n").map(function (t) {
+      var el = document.createElement("p"); el.textContent = t; return el.outerHTML;
+    }).join("");
+  }
+  var $ = function (id) { return document.getElementById(id); };
+
+  // chrome
+  $("c-name").textContent = CITY.name;
+  $("c-walk").textContent = CITY.walkLabel + " \u2192";
+  $("c-walk").href = CITY.walkHref;
+  $("c-walk2").textContent = CITY.walkLabel.toLowerCase();
+  $("c-walk2").href = CITY.walkHref;
+  $("c-tel").textContent = CITY.contactLabel;
+  $("c-tel").href = "tel:+" + CITY.contact;
+  $("c-foot").textContent = CITY.footer;
+  if (!CITY.walkHref) {
+    $("c-walk").hidden = true;
+    $("c-walk2").parentNode.hidden = true;
+  }
+  document.title = CITY.name + " \u2014 one story a day";
+
+  var current = Math.max(0, all.findIndex(function (s) { return s.date <= todayISO; }));
+
+  function renderAll() {
+    var t = all[current];
+    if (!t) return;
+
+    $("kicker-date").textContent = shortDate(t.date);
+    $("kicker-n").textContent = all.length - current;
+    $("t-name").textContent = t.name;
+    $("t-role").textContent = t.role;
+    $("t-area").textContent = t.area;
+    $("t-initials").textContent = initials(t.name);
+    $("t-area-badge").textContent = t.area;
+    $("t-chip").hidden = !t.sample;
+
+    var photo = $("t-photo");
+    if (t.photo) {
+      photo.src = t.photo; photo.alt = t.name + ", " + t.area; photo.hidden = false;
+      $("t-initials").hidden = true; $("t-shotcap").hidden = true;
+    } else {
+      photo.hidden = true; $("t-initials").hidden = false; $("t-shotcap").hidden = false;
+    }
+
+    $("t-story").innerHTML = paragraphs(t.story);
+
+    if (t.quote) {
+      $("t-quote-text").textContent = "\u201c" + t.quote + "\u201d";
+      $("t-quote-cite").textContent = "\u2014 " + t.name + ", " + t.area;
+      $("t-quote").hidden = false;
+    } else {
+      $("t-quote").hidden = true;
+    }
+    $("t-note").hidden = !all.some(function (s) { return s.sample; });
+
+    var rest = all.filter(function (s) { return s !== t; });
+    $("earlier").hidden = rest.length === 0;
+    $("earlier-count").textContent = rest.length;
+    $("earlier-list").innerHTML = rest.map(function (s) {
+      return '<a class="row" href="#today" data-i="' + all.indexOf(s) + '">' +
+        '<span class="row-date">' + shortDate(s.date) + '</span>' +
+        '<span><span class="row-name">' + s.name + '</span>' +
+        '<span class="row-sub">' + s.role + " \u00b7 " + s.area + '</span></span></a>';
+    }).join("");
+  }
+
+  $("earlier-list").addEventListener("click", function (ev) {
+    var a = ev.target.closest(".row");
+    if (!a) return;
+    ev.preventDefault();
+    current = Number(a.getAttribute("data-i"));
+    renderAll();
+    $("today").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // Submission: a name and a number, straight to WhatsApp. No backend, nothing stored.
+  var form = $("form"), who = $("who"), num = $("num"), err = $("err");
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var name = who.value.trim();
+    var digits = num.value.replace(/\D/g, "");
+    err.textContent = "";
+
+    if (name.length < 2) {
+      who.setAttribute("aria-invalid", "true"); who.focus();
+      err.textContent = "Give us a name, even a first name is fine.";
+      return;
+    }
+    who.removeAttribute("aria-invalid");
+
+    if (digits.length === 10) digits = "91" + digits;
+    else if (digits.length === 11 && digits[0] === "0") digits = "91" + digits.slice(1);
+    else if (!(digits.length === 12 && digits.slice(0, 2) === "91")) {
+      num.setAttribute("aria-invalid", "true"); num.focus();
+      err.textContent = "That number does not look right. Ten digits, or +91 and ten.";
+      return;
+    }
+    num.removeAttribute("aria-invalid");
+
+    var text = "New person for " + CITY.name + "\n\nName: " + name + "\nNumber: +" + digits;
+    window.open("https://wa.me/" + CITY.contact + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    err.textContent = "Opening WhatsApp \u2014 press send there and it reaches us.";
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
