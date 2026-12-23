@@ -214,6 +214,26 @@
 
   var current = Math.max(0, all.findIndex(function (s) { return s.date <= todayISO; }));
 
+
+  // A name that leaves one letter alone on the last line looks like a mistake. Shrink the title
+  // until the last line carries at least three characters, or until it stops helping.
+  function fitTitle() {
+    var h = $("t-name");
+    h.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(h).fontSize);
+    for (var i = 0; i < 6; i++) {
+      var lh = parseFloat(getComputedStyle(h).lineHeight) || size;
+      if (h.scrollHeight < lh * 1.5) return;           // one line: nothing to fix
+      var lines = Math.round(h.scrollHeight / lh);
+      var words = h.textContent.trim().split(/\s+/);
+      var last = words[words.length - 1] || "";
+      if (last.length >= 3 || lines < 2) return;        // the last line is a real word
+      size = size * 0.94;
+      h.style.fontSize = size.toFixed(1) + "px";
+      if (size < 28) return;
+    }
+  }
+
   function renderAll() {
     var t = all[current];
     if (!t) return;
@@ -251,6 +271,7 @@
     var rest = all.filter(function (s) { return s !== t; });
     $("earlier").hidden = rest.length === 0;
     $("earlier-count").textContent = rest.length;
+    fitTitle();
     $("earlier-list").innerHTML = rest.slice(0, 10).map(function (s) {
       return '<a class="row" href="#today" data-i="' + all.indexOf(s) + '">' +
         '<span class="row-date">' + shortDate(s.date) + '</span>' +
