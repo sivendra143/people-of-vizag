@@ -17,6 +17,7 @@ Open `index.html`, find the `stories` block near the bottom, paste one object ab
   "story": "Two short paragraphs.\n\nBlank line between them.",
   "quote": "One line in their own words.",
   "photo": "/people/photos/name.jpg",
+  "consent": "2026-12-24, in person, name and photo, Instagram and WhatsApp allowed",
   "sample": false
 }
 ```
@@ -24,7 +25,8 @@ Open `index.html`, find the `stories` block near the bottom, paste one object ab
 Nothing else to touch. The page sorts by date, shows the newest one dated today or earlier as the
 story of the day, and moves on by itself each morning. `photo` is optional: leave it out and the
 page shows a plain block with their initials, which is the correct choice until we have a picture
-we are allowed to use. `sample` must be left out or `false` for a real person.
+we are allowed to use. `sample` must be left out or `false` for a real person. `consent` records what they agreed to and
+when, in their words if possible. No story goes in without one.
 
 ## Rules (hers, standing)
 
@@ -35,6 +37,37 @@ we are allowed to use. `sample` must be left out or `false` for a real person.
   map image. Where we have nothing licensed, use a plain block.
 - No image on the page is lifted from another site.
 - Only real people who agreed to be on it. Sample stories stay marked `"sample": true`.
+
+## Portraits
+
+Every reference that works is portrait-led: Humans of New York, NOLABeings, Islington Faces,
+Profiles:NYC. One good portrait is worth more than any feature on this page, so the photo is part
+of the story, not decoration.
+
+**The ask**, sent from her own WhatsApp:
+
+> Namaste, I'm Sarswathi from Vizag Updates. We're starting a page called People of Vizag, one
+> person from the city every day. We'd like to sit with you for twenty minutes, take two photos,
+> and write your story. You read it before it goes up. Would this week suit?
+
+**How it is shot**, on any phone, in two minutes:
+
+- Back camera, landscape, waist-up, one arm's length away, at their eye level.
+- Open shade or a window. No flash, no filter, no zoom.
+- Two frames: one looking at the lens, one where they go back to their work and ignore us. The
+  second one is usually the story.
+- Keep the originals. Do not crop in the phone; the page crops to 16:10.
+
+**The permission line**, said out loud and repeated in writing on WhatsApp so there is a record:
+
+> May we use your name, these photos and these words on People of Vizag, and on our Instagram and
+> WhatsApp? You can ask us to take it down any time and we will.
+
+Record the yes and its date in the story's `consent` field. If they say no to the photo, the
+monogram block stays and the story still runs.
+
+Photos go in `public/people/photos/`, 1600px on the long edge, quality 80, location data stripped
+before they are committed.
 
 ## The twenty minutes
 
