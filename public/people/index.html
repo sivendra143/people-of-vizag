@@ -38,6 +38,8 @@
       <div class="area" id="t-area-badge">VIZAG</div>
       <div class="sample-chip" id="t-chip" hidden>Sample</div>
     </div>
+    <button class="mapbtn" id="t-map" type="button" hidden>See this street</button>
+    <div class="mapbox" id="t-mapbox" hidden></div>
     <p class="shotcap" id="t-shotcap">Photo: ours, shot when we meet them</p>
     <blockquote class="quote" id="t-quote" hidden><span id="t-quote-text"></span><cite id="t-quote-cite"></cite></blockquote>
     <div class="story" id="t-story"></div>
@@ -164,6 +166,8 @@
     footer: "People of Vizag is one story a day from Visakhapatnam: the fisher at Lawsons Bay, the welder at the shipyard, the dosa master at Siripuram."
   };
 
+  var SPOTS = {"RK Beach":[17.7145,83.3230],"Jagadamba Junction":[17.7100,83.3010],"Lawsons Bay":[17.7230,83.3230],"MVP Colony":[17.7420,83.3330],"Siripuram":[17.7180,83.3150],"Hindustan Shipyard":[17.6940,83.2740],"Rushikonda":[17.7830,83.3830],"Simhachalam":[17.7660,83.2500]};
+
   var all = [];
   try { all = JSON.parse(document.getElementById("stories").textContent); } catch (e) {}
   all.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
@@ -232,6 +236,8 @@
       $("t-quote").hidden = true;
     }
     $("t-note").hidden = !all.some(function (s) { return s.sample; });
+    $("t-mapbox").hidden = true; $("t-mapbox").innerHTML = "";
+    $("t-map").hidden = !SPOTS[t.area];
 
     var rest = all.filter(function (s) { return s !== t; });
     $("earlier").hidden = rest.length === 0;
@@ -292,6 +298,22 @@
     var text = "New person for " + CITY.name + "\n\nName: " + name + "\nNumber: +" + digits;
     window.open("https://wa.me/" + CITY.contact + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     err.textContent = "Opening WhatsApp \u2014 press send there and it reaches us.";
+  });
+
+
+  // The street, on tap only: Google's keyless embed for the map, and Street View one tap away.
+  // Nothing loads until the reader asks for it, so the page still paints instantly.
+  var mapBtn = $("t-map"), mapBox = $("t-mapbox");
+  mapBtn.addEventListener("click", function () {
+    var t = all[current]; var spot = SPOTS[t.area];
+    if (!spot) return;
+    var lat = spot[0], lon = spot[1];
+    mapBox.innerHTML = '<iframe title="Map of ' + t.area + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" ' +
+      'src="https://www.google.com/maps?q=' + lat + ',' + lon + '&z=17&output=embed"></iframe>' +
+      '<a class="svlink" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' +
+      lat + ',' + lon + '">Open in Street View \u2197</a>';
+    mapBox.hidden = false;
+    mapBtn.hidden = true;
   });
 
   renderAll();
