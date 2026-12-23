@@ -10,138 +10,20 @@
 <meta property="og:description" content="One person from Visakhapatnam every day. Send us a name and a number and we will do the rest." />
 <meta property="og:type" content="website" />
 <link rel="canonical" href="https://sivendra143.github.io/people-of-vizag/people/" />
-<!-- Same faces and tokens as the city (src/app/globals.css, public/fonts). Relative paths so the
-     page works at the domain root and under the /people-of-vizag base path alike. -->
+<!-- The theme is one file, shared by every city page (theme.css). This file is the Vizag instance:
+     change CITY below and the same page serves another city. Relative paths so it works at the
+     domain root and under the /people-of-vizag base path alike. -->
 <link rel="preload" href="../fonts/barlow-cond-800.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../fonts/barlow-cond-600.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="../fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin />
-<style>
-  @font-face{font-family:'Barlow Condensed';src:url('../fonts/barlow-cond-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
-  @font-face{font-family:'Barlow Condensed';src:url('../fonts/barlow-cond-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-  @font-face{font-family:'Barlow Condensed';src:url('../fonts/barlow-cond-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
-  @font-face{font-family:'Barlow';src:url('../fonts/barlow-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
-  @font-face{font-family:'Barlow';src:url('../fonts/barlow-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
-  @font-face{font-family:'Barlow';src:url('../fonts/barlow-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-
-  :root{
-    --ink:#1c1f2b; --ink-soft:#2a2f40; --cream:#fff6e5; --saffron:#ffb020;
-    --action:#ff5a36; --open:#3ddc84; --skew:-8deg;
-    --hard:0 4px 0 rgba(12,14,22,.55);
-    --field:#13151e; --field-line:rgba(255,246,229,.16); --field-hint:rgba(255,246,229,.42);
-    --gutter:20px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--ink);color:var(--cream)}
-  body{
-    font-family:'Barlow',system-ui,sans-serif;font-weight:500;line-height:1.5;
-    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-    overflow-x:hidden;
-  }
-  img{max-width:100%;display:block}
-  a{color:inherit}
-  .wrap{width:100%;max-width:680px;margin:0 auto;padding:0 var(--gutter)}
-
-  /* ── top bar ─────────────────────────────────────────────── */
-  .bar{position:sticky;top:0;z-index:20;background:rgba(28,31,43,.94);backdrop-filter:blur(6px);
-       border-bottom:1px solid rgba(255,246,229,.10)}
-  .bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;
-          padding:12px 0;padding-top:calc(12px + env(safe-area-inset-top,0px))}
-  .wordmark{font-family:'Barlow Condensed';font-weight:800;font-size:22px;letter-spacing:.16em;
-            text-transform:uppercase;line-height:1;display:flex;align-items:center;gap:8px}
-  .wordmark .dot{width:7px;height:7px;background:var(--saffron);transform:skewX(var(--skew))}
-  .walk{font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:.12em;
-        text-transform:uppercase;text-decoration:none;color:var(--saffron);white-space:nowrap}
-  .walk:hover{color:var(--cream)}
-
-  /* ── hero: today's story ─────────────────────────────────── */
-  .hero{padding:26px 0 8px}
-  .kicker{font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:.2em;
-          text-transform:uppercase;color:var(--saffron);display:flex;align-items:center;gap:10px}
-  .kicker .line{flex:1;height:2px;background:rgba(255,176,32,.35)}
-  h1{font-family:'Barlow Condensed';font-weight:800;font-size:clamp(40px,13vw,64px);line-height:.92;
-     letter-spacing:.01em;text-transform:uppercase;margin:14px 0 10px;transform:skewX(-3deg);
-     transform-origin:left}
-  .meta{font-family:'Barlow Condensed';font-weight:600;font-size:15px;letter-spacing:.1em;
-        text-transform:uppercase;color:rgba(255,246,229,.62)}
-  .meta b{color:var(--cream);font-weight:700}
-
-  .portrait{position:relative;margin:18px 0 0;aspect-ratio:16/10;overflow:hidden;
-            border:2px solid rgba(255,246,229,.14);box-shadow:var(--hard);
-            background:linear-gradient(150deg,#2f3a4f 0%,#232a3a 55%,#3a2f24 100%)}
-  .portrait .initials{position:absolute;inset:0;display:grid;place-items:center;
-            font-family:'Barlow Condensed';font-weight:800;font-size:clamp(64px,26vw,120px);
-            letter-spacing:.02em;color:rgba(255,246,229,.16)}
-  .portrait .area{position:absolute;left:0;bottom:0;background:var(--saffron);color:#1c1f2b;
-            font-family:'Barlow Condensed';font-weight:800;font-size:13px;letter-spacing:.14em;
-            text-transform:uppercase;padding:6px 12px;transform:skewX(var(--skew))}
-  .sample-chip{position:absolute;right:10px;top:10px;background:rgba(28,31,43,.85);
-            border:1px solid var(--saffron);color:var(--saffron);
-            font-family:'Barlow Condensed';font-weight:700;font-size:11px;letter-spacing:.18em;
-            text-transform:uppercase;padding:4px 9px}
-
-  .story{margin:20px 0 0;font-size:17px;line-height:1.62;color:rgba(255,246,229,.92)}
-  .story p+p{margin-top:14px}
-  .quote{margin:18px 0 0;padding:14px 16px;border-left:4px solid var(--saffron);
-         background:rgba(255,246,229,.05);font-size:16px;font-style:italic;color:var(--cream)}
-  .quote cite{display:block;margin-top:8px;font-style:normal;font-family:'Barlow Condensed';
-         font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron)}
-  .shotcap{margin:8px 0 0;font-family:'Barlow Condensed';font-weight:600;font-size:12px;
-        letter-spacing:.14em;text-transform:uppercase;color:rgba(255,246,229,.38)}
-  .samplenote{margin:16px 0 0;font-size:13px;line-height:1.45;color:rgba(255,246,229,.45)}
-
-  /* ── earlier ─────────────────────────────────────────────── */
-  section{margin-top:40px}
-  h2{font-family:'Barlow Condensed';font-weight:800;font-size:clamp(26px,7vw,34px);line-height:1;
-     text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:baseline;gap:10px}
-  h2 .count{font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--saffron)}
-  .list{margin-top:16px;display:flex;flex-direction:column;gap:2px}
-  .row{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:baseline;
-       padding:14px 0;border-top:1px solid rgba(255,246,229,.10);text-decoration:none}
-  .row:last-child{border-bottom:1px solid rgba(255,246,229,.10)}
-  .row:hover .row-name{color:var(--saffron)}
-  .row-date{font-family:'Barlow Condensed';font-weight:700;font-size:12px;letter-spacing:.12em;
-            text-transform:uppercase;color:rgba(255,246,229,.45)}
-  .row-name{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:.03em;
-            text-transform:uppercase;line-height:1.15;transition:color .15s}
-  .row-sub{display:block;font-size:14px;color:rgba(255,246,229,.55);margin-top:3px}
-
-  /* ── submit ──────────────────────────────────────────────── */
-  .submit{margin-top:44px;background:var(--ink-soft);border:2px solid rgba(255,246,229,.12);
-          box-shadow:var(--hard);padding:22px 18px}
-  .submit h2{margin-bottom:8px}
-  .submit .lede{font-size:16px;color:rgba(255,246,229,.8);margin-bottom:18px}
-  .submit .lede b{color:var(--cream)}
-  label{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:12px;
-        letter-spacing:.18em;text-transform:uppercase;color:rgba(255,246,229,.55);margin-bottom:6px}
-  .field{margin-bottom:14px}
-  input{width:100%;background:var(--field);border:1px solid var(--field-line);border-bottom:3px solid var(--field-line);
-        color:var(--cream);font-family:'Barlow';font-weight:600;font-size:17px;padding:14px 14px;
-        border-radius:0;outline:none;-webkit-appearance:none}
-  input::placeholder{color:var(--field-hint);font-weight:500}
-  input:focus{border-bottom-color:var(--saffron)}
-  input[aria-invalid="true"]{border-bottom-color:var(--action)}
-  .send{width:calc(100% - 18px);margin:6px 9px 0;background:var(--saffron);color:#1c1f2b;border:0;
-        font-family:'Barlow Condensed';font-weight:800;font-size:19px;letter-spacing:.14em;
-        text-transform:uppercase;padding:16px 18px;cursor:pointer;transform:skewX(var(--skew));
-        box-shadow:var(--hard)}
-  .send:active{transform:skewX(var(--skew)) translateY(2px);box-shadow:0 2px 0 rgba(12,14,22,.55)}
-  .err{margin-top:10px;font-size:14px;color:var(--action);min-height:20px}
-  .or{margin-top:16px;font-size:14px;color:rgba(255,246,229,.55);text-align:center}
-  .or a{color:var(--cream);text-decoration:underline;text-decoration-color:rgba(255,246,229,.35)}
-
-  /* ── footer ──────────────────────────────────────────────── */
-  footer{margin:48px 0 0;padding:22px 0 calc(30px + env(safe-area-inset-bottom,0px));
-         border-top:1px solid rgba(255,246,229,.10);font-size:13px;color:rgba(255,246,229,.45)}
-  footer a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(255,246,229,.25)}
-  footer p+p{margin-top:8px}
-</style>
+<link rel="stylesheet" href="theme.css" />
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap bar-in">
-    <div class="wordmark"><span class="dot" aria-hidden="true"></span>People of Vizag</div>
-    <a class="walk" href="../">Walk the beach &rarr;</a>
+    <div class="wordmark"><span class="dot" aria-hidden="true"></span><span id="c-name">People of Vizag</span></div>
+    <a class="walk" id="c-walk" href="../">Walk the beach &rarr;</a>
   </div>
 </header>
 
@@ -152,11 +34,11 @@
     <div class="meta"><b id="t-role">—</b> · <span id="t-area">—</span></div>
     <div class="portrait">
       <div class="initials" id="t-initials" aria-hidden="true"></div>
-      <div class="area" id="t-area-badge">VIZAG</div>
       <img id="t-photo" alt="" hidden style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+      <div class="area" id="t-area-badge">VIZAG</div>
       <div class="sample-chip" id="t-chip" hidden>Sample</div>
     </div>
-    <p class="shotcap" id="t-shotcap">Photo: we shoot it when we meet them</p>
+    <p class="shotcap" id="t-shotcap">Photo: ours, shot when we meet them</p>
     <div class="story" id="t-story"></div>
     <blockquote class="quote" id="t-quote" hidden><span id="t-quote-text"></span><cite id="t-quote-cite"></cite></blockquote>
     <p class="samplenote" id="t-note" hidden>These first stories are samples, written to show the shape of a page. They are not real people. The first real story goes up as soon as one is written and approved.</p>
@@ -169,7 +51,7 @@
 
   <section class="submit" id="submit">
     <h2>Know someone?</h2>
-    <p class="lede">Send us <b>a name and a number</b>. We call them, we sit with them, we write it. They read it before it goes up.</p>
+    <p class="lede">Send us <b>a name and a number</b>. We call them, we sit with them, we write it. They read it before it goes up, and so do we.</p>
     <form id="form" novalidate>
       <div class="field">
         <label for="who">Their name</label>
@@ -182,15 +64,19 @@
       <button class="send" type="submit">Send on WhatsApp</button>
       <div class="err" id="err" role="alert"></div>
     </form>
-    <p class="or">Or call us on <a href="tel:+919515575706">+91 95155 75706</a></p>
+    <p class="or">Or call us on <a id="c-tel" href="tel:+919515575706">+91 95155 75706</a></p>
   </section>
 
   <footer>
-    <p>People of Vizag is one story a day from Visakhapatnam: the fisher at Lawsons Bay, the welder at the shipyard, the dosa master at Siripuram.</p>
-    <p>Built on <a href="https://github.com/peopleofcity" rel="noopener">People of City</a> · <a href="../">walk the beach</a></p>
+    <p id="c-foot">People of Vizag is one story a day from Visakhapatnam: the fisher at Lawsons Bay, the welder at the shipyard, the dosa master at Siripuram.</p>
+    <p>Built on <a href="https://github.com/peopleofcity" rel="noopener">People of City</a> · <a id="c-walk2" href="../">walk the beach</a></p>
   </footer>
 </main>
 
+<!-- One object per story. Newest first is not required, the page sorts by date.
+     Add a person: paste an object above the last one. Nothing else to touch.
+     photo is optional and must be ours (or sent to us by the person); leave it out for a plain block.
+     Every story goes in here only after she has read and approved it. -->
 <script type="application/json" id="stories">
 [
   {
@@ -261,7 +147,16 @@
 
 <script>
 (function () {
-  var CONTACT = "919515575706"; // Vizag Updates line. Change here only.
+  // ── the city this page is for. Change these six lines and the page serves another city. ──
+  var CITY = {
+    name: "People of Vizag",
+    city: "VIZAG",
+    walkLabel: "Walk the beach",
+    walkHref: "../",
+    contact: "919515575706",                       // where submissions land, digits only
+    contactLabel: "+91 95155 75706",
+    footer: "People of Vizag is one story a day from Visakhapatnam: the fisher at Lawsons Bay, the welder at the shipyard, the dosa master at Siripuram."
+  };
 
   var all = [];
   try { all = JSON.parse(document.getElementById("stories").textContent); } catch (e) {}
@@ -285,8 +180,19 @@
       var el = document.createElement("p"); el.textContent = t; return el.outerHTML;
     }).join("");
   }
-
   var $ = function (id) { return document.getElementById(id); };
+
+  // chrome
+  $("c-name").textContent = CITY.name;
+  $("c-walk").textContent = CITY.walkLabel + " \u2192";
+  $("c-walk").href = CITY.walkHref;
+  $("c-walk2").textContent = CITY.walkLabel.toLowerCase();
+  $("c-walk2").href = CITY.walkHref;
+  $("c-tel").textContent = CITY.contactLabel;
+  $("c-tel").href = "tel:+" + CITY.contact;
+  $("c-foot").textContent = CITY.footer;
+  document.title = CITY.name + " \u2014 one story a day";
+
   var current = Math.max(0, all.findIndex(function (s) { return s.date <= todayISO; }));
 
   function renderAll() {
@@ -301,6 +207,7 @@
     $("t-initials").textContent = initials(t.name);
     $("t-area-badge").textContent = t.area;
     $("t-chip").hidden = !t.sample;
+
     var photo = $("t-photo");
     if (t.photo) {
       photo.src = t.photo; photo.alt = t.name + ", " + t.area; photo.hidden = false;
@@ -308,6 +215,7 @@
     } else {
       photo.hidden = true; $("t-initials").hidden = false; $("t-shotcap").hidden = false;
     }
+
     $("t-story").innerHTML = paragraphs(t.story);
 
     if (t.quote) {
@@ -320,12 +228,10 @@
     $("t-note").hidden = !all.some(function (s) { return s.sample; });
 
     var rest = all.filter(function (s) { return s !== t; });
-    var section = $("earlier");
-    section.hidden = rest.length === 0;
+    $("earlier").hidden = rest.length === 0;
     $("earlier-count").textContent = rest.length;
     $("earlier-list").innerHTML = rest.map(function (s) {
-      var idx = all.indexOf(s);
-      return '<a class="row" href="#today" data-i="' + idx + '">' +
+      return '<a class="row" href="#today" data-i="' + all.indexOf(s) + '">' +
         '<span class="row-date">' + shortDate(s.date) + '</span>' +
         '<span><span class="row-name">' + s.name + '</span>' +
         '<span class="row-sub">' + s.role + " \u00b7 " + s.area + '</span></span></a>';
@@ -341,7 +247,7 @@
     $("today").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  // Submission: name + number, straight to WhatsApp. No backend, nothing stored.
+  // Submission: a name and a number, straight to WhatsApp. No backend, nothing stored.
   var form = $("form"), who = $("who"), num = $("num"), err = $("err");
 
   form.addEventListener("submit", function (ev) {
@@ -366,8 +272,8 @@
     }
     num.removeAttribute("aria-invalid");
 
-    var text = "New person for People of Vizag\n\nName: " + name + "\nNumber: +" + digits;
-    window.open("https://wa.me/" + CONTACT + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+    var text = "New person for " + CITY.name + "\n\nName: " + name + "\nNumber: +" + digits;
+    window.open("https://wa.me/" + CITY.contact + "?text=" + encodeURIComponent(text), "_blank", "noopener");
     err.textContent = "Opening WhatsApp \u2014 press send there and it reaches us.";
   });
 

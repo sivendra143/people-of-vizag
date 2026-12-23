@@ -1,0 +1,131 @@
+/* People of Vizag / People of Bangalore — the one theme for a city's people pages.
+ *
+ * Same tokens and faces as the city itself (src/app/globals.css, public/fonts): ink, cream and
+ * saffron, Barlow Condensed display over Barlow body, skewed accents, hard shadows.
+ * Bold, tactile, slanted. No glass, no thin borders.
+ *
+ * Standing rules for anything built with this theme (Sarswathi, 2026-12-23):
+ *   - Locations use the licensed Google Street View / Maps embed. Never a screenshot, never a
+ *     copied map image. Where we have nothing licensed, use a plain block like .portrait.
+ *   - No image on the page is lifted from another site.
+ *   - Every story is read and approved by her before it goes into the page.
+ */
+
+@font-face{font-family:'Barlow Condensed';src:url('../fonts/barlow-cond-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('../fonts/barlow-cond-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url('../fonts/barlow-cond-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url('../fonts/barlow-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url('../fonts/barlow-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Barlow';src:url('../fonts/barlow-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --ink:#1c1f2b; --ink-soft:#2a2f40; --cream:#fff6e5; --saffron:#ffb020;
+  --action:#ff5a36; --open:#3ddc84; --skew:-8deg;
+  --hard:0 4px 0 rgba(12,14,22,.55);
+  --field:#13151e; --field-line:rgba(255,246,229,.16); --field-hint:rgba(255,246,229,.42);
+  --gutter:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:var(--cream)}
+body{
+  font-family:'Barlow',system-ui,sans-serif;font-weight:500;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding:0 var(--gutter)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(28,31,43,.94);backdrop-filter:blur(6px);
+     border-bottom:1px solid rgba(255,246,229,.10)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;
+        padding:12px 0;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.wordmark{font-family:'Barlow Condensed';font-weight:800;font-size:22px;letter-spacing:.16em;
+          text-transform:uppercase;line-height:1;display:flex;align-items:center;gap:8px}
+.wordmark .dot{width:7px;height:7px;background:var(--saffron);transform:skewX(var(--skew))}
+.walk{font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:.12em;
+      text-transform:uppercase;text-decoration:none;color:var(--saffron);white-space:nowrap}
+.walk:hover{color:var(--cream)}
+
+/* today's story */
+.hero{padding:26px 0 8px}
+.kicker{font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:.2em;
+        text-transform:uppercase;color:var(--saffron);display:flex;align-items:center;gap:10px}
+.kicker .line{flex:1;height:2px;background:rgba(255,176,32,.35)}
+h1{font-family:'Barlow Condensed';font-weight:800;font-size:clamp(40px,13vw,64px);line-height:.92;
+   letter-spacing:.01em;text-transform:uppercase;margin:14px 0 10px;transform:skewX(-3deg);
+   transform-origin:left}
+.meta{font-family:'Barlow Condensed';font-weight:600;font-size:15px;letter-spacing:.1em;
+      text-transform:uppercase;color:rgba(255,246,229,.62)}
+.meta b{color:var(--cream);font-weight:700}
+
+.portrait{position:relative;margin:18px 0 0;aspect-ratio:16/10;overflow:hidden;
+          border:2px solid rgba(255,246,229,.14);box-shadow:var(--hard);
+          background:linear-gradient(150deg,#2f3a4f 0%,#232a3a 55%,#3a2f24 100%)}
+.portrait .initials{position:absolute;inset:0;display:grid;place-items:center;
+          font-family:'Barlow Condensed';font-weight:800;font-size:clamp(64px,26vw,120px);
+          letter-spacing:.02em;color:rgba(255,246,229,.16)}
+.portrait .area{position:absolute;left:0;bottom:0;background:var(--saffron);color:#1c1f2b;
+          font-family:'Barlow Condensed';font-weight:800;font-size:13px;letter-spacing:.14em;
+          text-transform:uppercase;padding:6px 12px;transform:skewX(var(--skew))}
+.sample-chip{position:absolute;right:10px;top:10px;background:rgba(28,31,43,.85);
+          border:1px solid var(--saffron);color:var(--saffron);
+          font-family:'Barlow Condensed';font-weight:700;font-size:11px;letter-spacing:.18em;
+          text-transform:uppercase;padding:4px 9px}
+.shotcap{margin:8px 0 0;font-family:'Barlow Condensed';font-weight:600;font-size:12px;
+      letter-spacing:.14em;text-transform:uppercase;color:rgba(255,246,229,.38)}
+
+.story{margin:20px 0 0;font-size:17px;line-height:1.62;color:rgba(255,246,229,.92)}
+.story p+p{margin-top:14px}
+.quote{margin:18px 0 0;padding:14px 16px;border-left:4px solid var(--saffron);
+       background:rgba(255,246,229,.05);font-size:16px;font-style:italic;color:var(--cream)}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-family:'Barlow Condensed';
+       font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron)}
+.samplenote{margin:16px 0 0;font-size:13px;line-height:1.45;color:rgba(255,246,229,.45)}
+
+/* earlier */
+section{margin-top:40px}
+h2{font-family:'Barlow Condensed';font-weight:800;font-size:clamp(26px,7vw,34px);line-height:1;
+   text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:baseline;gap:10px}
+h2 .count{font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--saffron)}
+.list{margin-top:16px;display:flex;flex-direction:column;gap:2px}
+.row{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:baseline;
+     padding:14px 0;border-top:1px solid rgba(255,246,229,.10);text-decoration:none}
+.row:last-child{border-bottom:1px solid rgba(255,246,229,.10)}
+.row:hover .row-name{color:var(--saffron)}
+.row-date{font-family:'Barlow Condensed';font-weight:700;font-size:12px;letter-spacing:.12em;
+          text-transform:uppercase;color:rgba(255,246,229,.45)}
+.row-name{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:.03em;
+          text-transform:uppercase;line-height:1.15;transition:color .15s}
+.row-sub{display:block;font-size:14px;color:rgba(255,246,229,.55);margin-top:3px}
+
+/* submission */
+.submit{margin-top:44px;background:var(--ink-soft);border:2px solid rgba(255,246,229,.12);
+        box-shadow:var(--hard);padding:22px 18px}
+.submit h2{margin-bottom:8px}
+.submit .lede{font-size:16px;color:rgba(255,246,229,.8);margin-bottom:18px}
+.submit .lede b{color:var(--cream)}
+label{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:12px;
+      letter-spacing:.18em;text-transform:uppercase;color:rgba(255,246,229,.55);margin-bottom:6px}
+.field{margin-bottom:14px}
+input{width:100%;background:var(--field);border:1px solid var(--field-line);border-bottom:3px solid var(--field-line);
+      color:var(--cream);font-family:'Barlow';font-weight:600;font-size:17px;padding:14px 14px;
+      border-radius:0;outline:none;-webkit-appearance:none}
+input::placeholder{color:var(--field-hint);font-weight:500}
+input:focus{border-bottom-color:var(--saffron)}
+input[aria-invalid="true"]{border-bottom-color:var(--action)}
+.send{width:calc(100% - 18px);margin:6px 9px 0;background:var(--saffron);color:#1c1f2b;border:0;
+      font-family:'Barlow Condensed';font-weight:800;font-size:19px;letter-spacing:.14em;
+      text-transform:uppercase;padding:16px 18px;cursor:pointer;transform:skewX(var(--skew));
+      box-shadow:var(--hard)}
+.send:active{transform:skewX(var(--skew)) translateY(2px);box-shadow:0 2px 0 rgba(12,14,22,.55)}
+.err{margin-top:10px;font-size:14px;color:var(--action);min-height:20px}
+.or{margin-top:16px;font-size:14px;color:rgba(255,246,229,.55);text-align:center}
+.or a{color:var(--cream);text-decoration:underline;text-decoration-color:rgba(255,246,229,.35)}
+
+/* footer */
+footer{margin:48px 0 0;padding:22px 0 calc(30px + env(safe-area-inset-bottom,0px));
+       border-top:1px solid rgba(255,246,229,.10);font-size:13px;color:rgba(255,246,229,.45)}
+footer a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(255,246,229,.25)}
+footer p+p{margin-top:8px}
