@@ -100,6 +100,13 @@ h2 .count{font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--saffro
           text-transform:uppercase;line-height:1.15;transition:color .15s}
 .row-sub{display:block;font-size:14px;color:rgba(255,246,229,.55);margin-top:3px}
 
+/* everyone, A to Z */
+.az{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.az a{font-family:'Barlow Condensed';font-weight:700;font-size:15px;letter-spacing:.08em;
+      text-transform:uppercase;text-decoration:none;color:rgba(255,246,229,.72);
+      border-bottom:1px solid rgba(255,246,229,.18);padding-bottom:2px}
+.az a:hover{color:var(--saffron);border-bottom-color:var(--saffron)}
+
 /* submission */
 .submit{margin-top:44px;background:var(--ink-soft);border:2px solid rgba(255,246,229,.12);
         box-shadow:var(--hard);padding:22px 18px}
