@@ -69,8 +69,12 @@ of the story, not decoration.
 Record the yes and its date in the story's `consent` field. If they say no to the photo, the
 monogram block stays and the story still runs.
 
-Photos go in `public/people/photos/`, 1600px on the long edge, quality 80, location data stripped
-before they are committed.
+**The drop-in, proven.** Photos go in `public/people/photos/` and the story points at them with a
+relative path, `"photo": "photos/padma-kolli.jpg"`. 1600x1000 (16:10), JPEG quality 80, location
+data stripped before it is committed. The page crops with `object-fit: cover`, so a slightly
+different ratio still fills the slot without distorting; it hides the monogram and the "photo ours"
+caption automatically. Tested by dropping a 1600x1000 file in and loading the page at 390 and 1280:
+the slot fills, the badge and the sample chip still sit on top, nothing else moves.
 
 ## The twenty minutes
 
