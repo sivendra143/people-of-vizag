@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>First three calls — People of Vizag</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1c1f2b" />
+<link rel="stylesheet" href="../theme.css" />
+<style>
+  .head{padding:22px 0 0}
+  .head h1{font-size:clamp(40px,11vw,64px);margin:8px 0 8px}
+  .sub{font-size:15px;line-height:1.5;color:rgba(255,246,229,.66)}
+  .who{margin-top:20px;background:var(--ink-soft);border:2px solid rgba(255,246,229,.12);
+       box-shadow:var(--hard);padding:16px 14px}
+  .who h2{font-size:24px;margin-bottom:2px}
+  .role{font-family:'Barlow';font-weight:600;font-size:15px;color:rgba(255,246,229,.66)}
+  .why{margin-top:10px;font-size:15px;line-height:1.5;color:rgba(255,246,229,.86)}
+  .tel{display:block;margin-top:10px;font-family:'Barlow Condensed';font-weight:800;font-style:italic;
+       font-size:16px;letter-spacing:.06em;color:var(--saffron);text-decoration:none}
+  .go{display:block;margin-top:12px;text-align:center;background:var(--saffron);color:#1c1f2b;
+      font-family:'Barlow Condensed';font-weight:800;font-size:16px;letter-spacing:.1em;
+      text-transform:uppercase;padding:14px;text-decoration:none;transform:skewX(var(--skew));
+      box-shadow:var(--hard)}
+  .warn{margin-top:12px;font-size:13px;line-height:1.45;color:rgba(255,246,229,.66);
+        border-left:3px solid var(--action);padding-left:10px}
+  .note{margin-top:22px;font-size:13px;line-height:1.5;color:rgba(255,246,229,.66)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="wordmark"><span class="dot" aria-hidden="true"></span>First three calls</div>
+    <a class="walk" href="../">The page &rarr;</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div class="kicker"><span>People of Vizag</span><span class="line"></span><span>Shortlist</span></div>
+    <h1>Three real people</h1>
+    <p class="sub">Picked from the 1,092 real businesses we already hold along the Beach Road corridor: small, one owner, a trade worth twenty minutes. Tap to open WhatsApp with the ask already written. You send it, not us.</p>
+  </div>
+
+  <section class="who">
+    <h2>Jagan Car Wash</h2>
+    <div class="role">Sector 12 &middot; car wash, one man and a hose</div>
+    <p class="why">A car wash is a person standing in water for ten hours. Nobody has ever asked him what the day looks like.</p>
+    <a class="tel" href="tel:+919866044149">+91 98660 44149</a>
+    <a class="go" id="wa1" href="#">Send the ask on WhatsApp</a>
+  </section>
+
+  <section class="who">
+    <h2>Book Magic Library</h2>
+    <div class="role">Lawsons Bay Colony &middot; lending library</div>
+    <p class="why">A lending library in 2026 is somebody's stubbornness made physical. Ask who reads what, and who has been coming for years.</p>
+    <a class="tel" href="tel:+918520005444">+91 85200 05444</a>
+    <a class="go" id="wa2" href="#">Send the ask on WhatsApp</a>
+  </section>
+
+  <section class="who">
+    <h2>Book Mark</h2>
+    <div class="role">Pandurangapuram &middot; bookshop</div>
+    <p class="why">A bookshop owner knows what the city reads better than any publisher. That is a story and a map of Vizag at once.</p>
+    <a class="tel" href="tel:+918919687937">+91 89196 87937</a>
+    <a class="go" id="wa3" href="#">Send the ask on WhatsApp</a>
+  </section>
+
+  <p class="warn">These numbers come from the map data in our own repo, not from a call we have made. Check the number before sending; if it is dead or the place has closed, drop it and take the next one. Do not send the same ask twice.</p>
+
+  <p class="note">The ask, in the message: who we are, one line on what the page is, twenty minutes and two photos, and that they read it before it goes up. If they say yes, open the visit checklist on the phone and follow it in order.</p>
+</main>
+
+<script>
+(function () {
+  var ask = "Namaste, I'm Sarswathi from Vizag Updates. We're starting a page called People of Vizag, one person from the city every day. We'd like to sit with you for twenty minutes, take two photos, and write your story. You read it before it goes up. Would this week suit?";
+  ["wa1:+919866044149", "wa2:+918520005444", "wa3:+918919687937"].forEach(function (pair) {
+    var p = pair.split(":");
+    var el = document.getElementById(p[0]);
+    el.href = "https://wa.me/" + p[1].replace(/\D/g, "") + "?text=" + encodeURIComponent(ask);
+    el.target = "_blank"; el.rel = "noopener";
+  });
+})();
+</script>
+</body>
+</html>
