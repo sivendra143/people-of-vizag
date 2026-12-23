@@ -71,6 +71,11 @@ before they are committed.
 
 ## The twenty minutes
 
+On the day, open `/people/checklist/` on the phone. It is the ask, the eight questions, the
+photo spec, the permission line with a copy button, and the six things to check before leaving.
+
+## The twenty minutes
+
 Ask, in this order, and write down their words, not yours:
 
 1. What do you do, and how long have you been doing it here?
