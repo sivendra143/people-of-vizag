@@ -309,7 +309,7 @@
     if (!spot) return;
     var lat = spot[0], lon = spot[1];
     mapBox.innerHTML = '<iframe title="Map of ' + t.area + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" ' +
-      'src="https://www.google.com/maps?q=' + lat + ',' + lon + '&z=17&output=embed"></iframe>' +
+      'src="https://maps.google.com/maps?q=' + lat + ',' + lon + '&z=17&output=embed"></iframe>' +
       '<a class="svlink" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' +
       lat + ',' + lon + '">Open in Street View \u2197</a>';
     mapBox.hidden = false;
