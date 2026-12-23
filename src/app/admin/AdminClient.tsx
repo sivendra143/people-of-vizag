@@ -9,8 +9,9 @@ import { gameOrigin } from '@/lib/site'
 import { placeLabel } from '@/game/districts/registry'
 
 // THE REVIEW QUEUE (CLAUDE.md 5E-B). Admins only (public.admins).
-// ACCEPT → /api/admin/approve: approve_application() (profile goes live, invite codes issued) + the email.
-// REJECT + REFUND → /api/admin/reject (Dodo refund from the server).
+// ACCEPT → approve_application() (profile goes live, invite codes issued). Called straight from the
+// browser with the publishable key: the function checks is_admin() itself, so no server route is needed.
+// REJECT → reject_application() (same guard). Paid applications are refused here and refunded by hand.
 // REPORTS (5G): what a member reported from a chat → RESOLVE, or HIDE MEMBER (they leave the city).
 // INVITES (5D): founder codes — make them in batches, track who joined with each, revoke (InvitesAdmin.tsx).
 
@@ -403,15 +404,13 @@ function Card({ a, member, onDone, onError }: { a: App; member: boolean; onDone:
 
   const accept = async () => {
     setBusy(true)
-    const t = await token()
-    const res = await fetch('/api/admin/approve', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: a.id }),
-    })
+    // No server route in this build. approve_application() checks is_admin() itself and is
+    // granted to authenticated users, so the browser calls it directly with the publishable key.
+    const { data, error } = await supabase!.rpc('approve_application', { p_id: a.id, p_note: null })
     setBusy(false)
-    const r = (await res.json().catch(() => ({}))) as { ok?: boolean; state?: string; error?: string }
-    if (!r.ok) return onError(`Couldn’t approve (${r.state ?? r.error ?? res.status}).`)
+    const r = ((data ?? {}) as { ok?: boolean; state?: string; error?: string })
+    if (error) return onError(`Couldn’t approve (${error.message}).`)
+    if (!r.ok) return onError(`Couldn’t approve (${r.state ?? r.error ?? 'error'}).`)
     onDone()
   }
 
@@ -420,15 +419,12 @@ function Card({ a, member, onDone, onError }: { a: App; member: boolean; onDone:
 
   const reject = async () => {
     setBusy(true)
-    const t = await token()
-    const res = await fetch('/api/admin/reject', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${t}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: a.id, reason }),
-    })
+    // Same shape as accept: reject_application() is a database function guarded by is_admin().
+    const { data, error } = await supabase!.rpc('reject_application', { p_id: a.id, p_reason: reason })
     setBusy(false)
-    const r = (await res.json().catch(() => ({}))) as { ok?: boolean; status?: string; error?: string }
-    if (!r.ok) onError(r.status === 'refund_failed' ? 'Rejected, but the refund failed — retry it from REFUND FAILED.' : `Couldn’t reject (${r.error ?? res.status}).`)
+    const r = ((data ?? {}) as { ok?: boolean; status?: string; error?: string })
+    if (error) onError(`Couldn’t reject (${error.message}).`)
+    if (!r.ok) onError(r.status === 'needs_refund' ? 'Rejected, but this one was paid — refund it from the payments dashboard.' : `Couldn’t reject (${r.error ?? 'error'}).`)
     setMode('idle')
     onDone()
   }
