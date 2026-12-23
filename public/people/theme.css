@@ -9,6 +9,11 @@
  *     copied map image. Where we have nothing licensed, use a plain block like .portrait.
  *   - No image on the page is lifted from another site.
  *   - Every story is read and approved by her before it goes into the page.
+ *   - When she gives a reference, the job is an exact reproduction of it with only the data
+ *     replaced: same grid, same type sizes, same positions, same spacing, same treatment. Swap the
+ *     brand, the content and the links and change nothing else. Do not improve, rebalance or add.
+ *     If an exact match is impossible somewhere, say where and why rather than redesigning quietly.
+ *     Her words, 2026-12-23: "i want like this style everything just data will replace".
  */
 
 @font-face{font-family:'Barlow Condensed';src:url('../fonts/barlow-cond-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}

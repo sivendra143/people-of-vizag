@@ -31,6 +31,9 @@ when, in their words if possible. No story goes in without one.
 ## Rules (hers, standing)
 
 - Every story is read and approved by her before it goes into this file. Nothing publishes itself.
+- When she gives a reference, reproduce it exactly and replace only the data: same grid, same type
+  sizes, same positions, same spacing. No improving, no rebalancing, no additions. If an exact
+  match is impossible somewhere, say where and why instead of redesigning.
 - Photos are ours, shot when we meet the person. Anything the person sends is a backup, used only
   with their permission.
 - Locations use the licensed Google Street View or Maps embed. Never a screenshot, never a copied
