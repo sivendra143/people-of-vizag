@@ -3,7 +3,7 @@ import { C } from '../../lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem'
+export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony'
 export type DistrictInfo = {
   id: DistrictId
   /** Matches a profile's `location`. */
@@ -44,6 +44,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'bheemunipatnam', name: 'Bheemunipatnam', title: 'BHEEMUNIPATNAM', kn: 'భీమునిపట్నం', identity: 'Coast north · Old Dutch town and beach', accent: '#2E7EA6', built: true, places: true },
   { id: 'madhavadhara', name: 'Madhavadhara', title: 'MADHAVADHARA', kn: 'మాధవధార', identity: 'North city · Temple and residential colony', accent: '#4A6FA5', built: true, places: true },
   { id: 'marripalem', name: 'Marripalem', title: 'MARRIPALEM', kn: 'మర్రిపాలెం', identity: 'North-west · VUDA layout and workshops', accent: '#7A5C2E', built: true, places: true },
+  { id: 'hbcolony', name: 'HB Colony', title: 'HB COLONY', kn: 'హెచ్‌బీ కాలనీ', identity: 'Central · Housing board colony', accent: '#2E7EA6', built: true, places: true },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!
