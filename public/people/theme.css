@@ -93,6 +93,8 @@ h1{font-family:'Barlow Condensed';font-weight:800;font-style:italic;
        background:rgba(255,246,229,.05);font-size:16px;font-style:italic;color:var(--cream)}
 .quote cite{display:block;margin-top:8px;font-style:normal;font-family:'Barlow Condensed';
        font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron)}
+.srcline{margin:16px 0 0;font-size:13px;line-height:1.45;color:rgba(255,246,229,.66)}
+.srcline a{color:rgba(255,246,229,.86);text-decoration:underline;text-decoration-color:rgba(255,246,229,.35)}
 .samplenote{margin:16px 0 0;font-size:13px;line-height:1.45;color:rgba(255,246,229,.62)}
 
 /* earlier */
