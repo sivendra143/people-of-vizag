@@ -6,6 +6,10 @@ const BASE = STATIC ? '/people-of-vizag' : ''
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // The type check runs in scripts/build.sh, where it can be given the heap the city's data needs.
+  // Next's own check spawns its own process with a fixed heap and ran out of memory at twenty-odd
+  // districts; that failure looked like a type error and hid the real one.
+  typescript: { ignoreBuildErrors: true },
   devIndicators: false,
   ...(STATIC ? { output: 'export' as const, basePath: BASE, images: { unoptimized: true } } : {}),
   // Only these two are sent to the browser. The publishable key is safe to ship (row-level
