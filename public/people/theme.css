@@ -66,7 +66,7 @@ a{color:inherit}
 h1{font-family:'Barlow Condensed';font-weight:800;font-style:italic;
    font-size:clamp(72px,12vw,168px);line-height:.9;letter-spacing:.005em;
    text-transform:uppercase;margin:0 0 10px;transform:none;transform-origin:left;
-   text-wrap:balance;overflow-wrap:break-word}
+   text-wrap:balance;overflow-wrap:normal}
 .meta{font-family:'Barlow';font-weight:600;font-size:19px;letter-spacing:normal;
       text-transform:uppercase;color:rgba(255,246,229,.62)}
 .meta b{color:var(--cream);font-weight:700}

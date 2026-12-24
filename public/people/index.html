@@ -262,6 +262,30 @@
     var p = iso.split("-");
     return Number(p[2]) + " " + MON[Number(p[1]) - 1];
   }
+  // A name must break between words, never inside one. At display sizes the longest single word can
+  // be wider than the column, so the headline steps down until it fits instead of splitting a name.
+  function fitName() {
+    var el = $("t-name");
+    if (!el) return;
+    el.style.fontSize = "";
+    var words = (el.textContent || "").trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return;
+    var longest = words.reduce(function (a, b) { return b.length > a.length ? b : a; });
+    var probe = document.createElement("span");
+    probe.textContent = longest;
+    var cs = getComputedStyle(el);
+    probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-family:" + cs.fontFamily +
+      ";font-weight:" + cs.fontWeight + ";font-style:" + cs.fontStyle + ";letter-spacing:" + cs.letterSpacing +
+      ";font-size:" + cs.fontSize;
+    document.body.appendChild(probe);
+    var room = el.clientWidth || el.parentNode.clientWidth;
+    var w = probe.getBoundingClientRect().width;
+    document.body.removeChild(probe);
+    if (w > room && room > 0) {
+      el.style.fontSize = (parseFloat(cs.fontSize) * (room / w) * 0.98) + "px";
+    }
+  }
+  window.addEventListener("resize", fitName);
   function initials(name) {
     return name.trim().split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("");
   }
@@ -292,6 +316,7 @@
     $("kicker-date").textContent = shortDate(t.date);
     $("kicker-n").textContent = all.length - current;
     $("t-name").textContent = t.name;
+    fitName();
     $("t-role").textContent = t.role;
     $("t-area").textContent = t.area;
     $("t-initials").textContent = initials(t.name);
