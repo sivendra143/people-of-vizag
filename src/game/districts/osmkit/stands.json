@@ -47637,5 +47637,4827 @@
     "build": "8a7cad5"
    }
   }
+ },
+ "seethammadhara": {
+  "ganapathitemple": {
+   "x": -1589.0,
+   "z": 1963.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "samsungservicecentre": {
+   "x": -503.9,
+   "z": 1898.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "nikithahospital": {
+   "x": -799.3,
+   "z": 808.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "statebankofindia": {
+   "x": -802.3,
+   "z": 832.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vipscollege": {
+   "x": 592.0,
+   "z": 419.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kailasgiriviewpoint": {
+   "x": 1320.5,
+   "z": -284.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srisairamtiffinsmeals": {
+   "x": -98.8,
+   "z": 1569.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mvpdepartmentalstores": {
+   "x": 1756.4,
+   "z": 840.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "divyabakery": {
+   "x": 1759.6,
+   "z": 826.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "jamifunctionhall": {
+   "x": 1537.2,
+   "z": 707.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "reliancefresh": {
+   "x": 1639.0,
+   "z": 734.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bakerszone": {
+   "x": 1656.9,
+   "z": 738.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bankofbaroda": {
+   "x": 1734.5,
+   "z": 759.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "appolopharmacy": {
+   "x": 1404.3,
+   "z": 736.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "indianoil": {
+   "x": -903.9,
+   "z": 1072.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "more": {
+   "x": -601.7,
+   "z": 712.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "foodland": {
+   "x": -550.9,
+   "z": 723.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "padmajahospitalseethammadhara": {
+   "x": -795.1,
+   "z": 705.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "saibabatemple": {
+   "x": -989.7,
+   "z": 731.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "alluriseetharamarajustatue": {
+   "x": -801.3,
+   "z": 713.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "pydahdrivingschool": {
+   "x": -538.8,
+   "z": 365.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "idea": {
+   "x": 696.1,
+   "z": 797.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "jyothinursinghome": {
+   "x": 101.9,
+   "z": 1218.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "postoffice": {
+   "x": 1783.7,
+   "z": 1816.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "aparnaelectronics": {
+   "x": 1579.1,
+   "z": 718.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "coffeeday": {
+   "x": 1076.6,
+   "z": 1753.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "indianoverseasbank": {
+   "x": 1053.7,
+   "z": 1768.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "laddugopalcafe": {
+   "x": 1205.6,
+   "z": 945.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ramahospitals": {
+   "x": -1594.1,
+   "z": 1378.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "punjabnationalbank": {
+   "x": 1121.2,
+   "z": 923.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "corporationbank": {
+   "x": 984.0,
+   "z": 866.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "icicibank": {
+   "x": 661.5,
+   "z": 799.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "axisbank": {
+   "x": 738.9,
+   "z": 808.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "cafecoffeeday": {
+   "x": 760.8,
+   "z": 814.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "heromotocorp": {
+   "x": 719.2,
+   "z": 803.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mastersmediawebsiteandappdesigersinvizag": {
+   "x": 135.2,
+   "z": 1319.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kiransfitnesscentre": {
+   "x": 1112.5,
+   "z": 1676.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "djclinic": {
+   "x": 1424.7,
+   "z": 659.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "caredentalhospital": {
+   "x": -1551.1,
+   "z": 1512.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mgrhospital": {
+   "x": 968.2,
+   "z": 1933.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "goodhealthnewcentralhospital": {
+   "x": -1764.0,
+   "z": 1328.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "liondist324ccancertreatmentandresearchcenter": {
+   "x": -1440.1,
+   "z": 619.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "amghospital": {
+   "x": -786.7,
+   "z": 1294.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sunitanursinghome": {
+   "x": -1121.4,
+   "z": 1517.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "waltairmulticarehospital": {
+   "x": 1231.7,
+   "z": 1996.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "tirumalavijayahospital": {
+   "x": 1405.7,
+   "z": 674.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "dnr": {
+   "x": 662.0,
+   "z": 394.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "indian": {
+   "x": 955.8,
+   "z": 859.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kalingafunctionhall": {
+   "x": -649.9,
+   "z": 742.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "gayatrihealthcare": {
+   "x": 1498.8,
+   "z": 518.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sanjivihospital": {
+   "x": 695.7,
+   "z": 663.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ammahospital": {
+   "x": 920.5,
+   "z": 334.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sandhyaeyehospitals": {
+   "x": -528.5,
+   "z": 1970.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srikrishnahospitalandmrudulakidneycentre": {
+   "x": 1690.6,
+   "z": 1112.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "drravichildclinic": {
+   "x": -899.7,
+   "z": 1324.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "raphahhospital": {
+   "x": -1029.4,
+   "z": 1590.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "esidispensary": {
+   "x": -1643.2,
+   "z": 1273.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "governmententhospital": {
+   "x": -835.6,
+   "z": 458.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "padmavathihospital": {
+   "x": -1528.3,
+   "z": 933.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "shanthimaternityandinfertilityclinic": {
+   "x": 1040.0,
+   "z": 455.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hcgcancercentre": {
+   "x": -1743.7,
+   "z": -1539.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "gjhospitalsandtraumacentre": {
+   "x": 1097.2,
+   "z": 1798.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "smbangaloreiyangarbakery": {
+   "x": 1773.7,
+   "z": -526.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "pranathifancygeneralstore": {
+   "x": -1540.5,
+   "z": 934.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "btreats": {
+   "x": -1593.6,
+   "z": 893.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "apglic": {
+   "x": 1818.7,
+   "z": 981.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "spencers": {
+   "x": 1448.3,
+   "z": 1465.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "apsrtcbusstandmaddilapalem": {
+   "x": -176.0,
+   "z": 1506.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "gurudwara": {
+   "x": -1514.1,
+   "z": 1491.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 1.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "indusdentalspecialities": {
+   "x": -1528.8,
+   "z": 1523.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "thenovaskinclinic": {
+   "x": -1519.7,
+   "z": 1553.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srichaitanyatechnoschool": {
+   "x": 724.1,
+   "z": 774.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "babaibiryani": {
+   "x": -1572.3,
+   "z": 1543.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "foodex": {
+   "x": -1801.5,
+   "z": 919.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "4thtownpolicestation": {
+   "x": -1762.6,
+   "z": 1318.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "medplus": {
+   "x": -1739.7,
+   "z": 1162.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "coffeeandkitchen": {
+   "x": -1688.6,
+   "z": 904.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "abhiruchitiffincenter": {
+   "x": -1709.1,
+   "z": 907.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "nanakbakerysweets": {
+   "x": -1464.7,
+   "z": 1418.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srivenkateswaraclasses": {
+   "x": -1381.2,
+   "z": 1375.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srivenkateswaraclassesnewbuilding": {
+   "x": -1339.7,
+   "z": 1424.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "karurvysyabank": {
+   "x": -1332.6,
+   "z": 1369.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "wontonmomos": {
+   "x": -1392.1,
+   "z": 1377.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "glamourstore": {
+   "x": -1467.6,
+   "z": 1385.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "dominos": {
+   "x": -1475.5,
+   "z": 1319.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "abhayaanjenayaswamytemple": {
+   "x": -1483.1,
+   "z": 763.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sathamanamsilks": {
+   "x": -1474.6,
+   "z": 852.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "beyousalon": {
+   "x": -1643.7,
+   "z": 898.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "chaatindia": {
+   "x": -1554.7,
+   "z": 889.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "juicecafe": {
+   "x": -1509.0,
+   "z": 983.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kotakmahindrabank": {
+   "x": -1507.6,
+   "z": 999.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "raitubazaar": {
+   "x": -849.5,
+   "z": 1148.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "wheatrichbakery": {
+   "x": -919.9,
+   "z": 1281.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sarvanisweets": {
+   "x": -918.6,
+   "z": 1266.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "apollopharmacy": {
+   "x": -958.7,
+   "z": 1280.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srilakshmihomefoods": {
+   "x": -959.6,
+   "z": 1295.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "fivestarchicken": {
+   "x": -976.4,
+   "z": 1313.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kameswarijewellry": {
+   "x": -1008.7,
+   "z": 1301.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "dayaramsweetshop": {
+   "x": -1008.2,
+   "z": 1305.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "havmor": {
+   "x": -1136.1,
+   "z": 1337.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "jockey": {
+   "x": -1188.0,
+   "z": 1328.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "laddugopal": {
+   "x": -1233.8,
+   "z": 1334.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "redpepper": {
+   "x": -955.0,
+   "z": 1675.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "visakhadiary": {
+   "x": -1012.7,
+   "z": 1688.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bharatpetroleum": {
+   "x": 1269.5,
+   "z": -1293.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "medicoverhospitals": {
+   "x": 1038.5,
+   "z": 237.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hotelmuntaj": {
+   "x": 613.5,
+   "z": 676.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "suzuki": {
+   "x": 662.5,
+   "z": 731.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "tvs": {
+   "x": 652.9,
+   "z": 766.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "royalenfield": {
+   "x": 104.2,
+   "z": 1371.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hdfcbank": {
+   "x": -148.2,
+   "z": 1620.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "unionbankofindia": {
+   "x": -177.1,
+   "z": 1669.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lenskart": {
+   "x": 666.3,
+   "z": 800.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "thewonderbakes": {
+   "x": -835.4,
+   "z": -1168.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "burgerking": {
+   "x": -360.1,
+   "z": 1779.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "apsrtcbusstationmvpcolony": {
+   "x": 1515.5,
+   "z": 1056.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "opticalpoint": {
+   "x": 1321.1,
+   "z": 1544.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bavikaredvelvet": {
+   "x": 1291.2,
+   "z": 1553.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hirawats": {
+   "x": 1266.8,
+   "z": 1575.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "pizzahut": {
+   "x": -352.5,
+   "z": 1748.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "generalstore": {
+   "x": 929.4,
+   "z": -1499.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srikrishnagrammarschool": {
+   "x": 808.1,
+   "z": -1535.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "breakfastfoodcourt": {
+   "x": 901.6,
+   "z": -1524.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sreearunodayaschool": {
+   "x": 942.9,
+   "z": -1468.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "currypoint": {
+   "x": 943.8,
+   "z": -1469.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ammavaaritemple": {
+   "x": 1241.1,
+   "z": -1226.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ssdigitalstudio": {
+   "x": 958.9,
+   "z": -1477.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "canarabank": {
+   "x": 185.5,
+   "z": -1647.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ramalyamtemple": {
+   "x": 237.7,
+   "z": -1646.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sreekrishnagrammarschool": {
+   "x": 796.4,
+   "z": -1538.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vijayadurgammatemple": {
+   "x": 1451.1,
+   "z": 1980.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sriabayaanjaneyaswamitemple": {
+   "x": -1140.0,
+   "z": -1660.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "rrenterprises": {
+   "x": -518.6,
+   "z": 1960.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "metrofurniture": {
+   "x": -530.7,
+   "z": 1973.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sagnikhairbeauty": {
+   "x": -541.6,
+   "z": 1984.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "samsung": {
+   "x": -556.8,
+   "z": 1983.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "aptronix": {
+   "x": -501.8,
+   "z": 1899.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "raymond": {
+   "x": -492.8,
+   "z": 1899.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sairishikinteriors": {
+   "x": -489.7,
+   "z": 1899.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "tirupurexportgarments": {
+   "x": -444.9,
+   "z": 1883.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "rakceramics": {
+   "x": -447.4,
+   "z": 1886.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "headliner": {
+   "x": -451.8,
+   "z": 1890.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "crazyupdate": {
+   "x": -451.1,
+   "z": 1889.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bathhouse": {
+   "x": -458.0,
+   "z": 1896.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "familydentalclinic": {
+   "x": -438.4,
+   "z": 1877.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vizagsports": {
+   "x": -414.0,
+   "z": 1853.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "visakhabhuniafastfoods": {
+   "x": -381.4,
+   "z": 1820.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "benelli": {
+   "x": -391.7,
+   "z": 1830.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kushirestaurantbar": {
+   "x": 590.4,
+   "z": 897.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "arabiannights": {
+   "x": 122.8,
+   "z": 1269.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "waltairspice": {
+   "x": 1493.9,
+   "z": 1475.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "nailandbeuty": {
+   "x": 1781.2,
+   "z": 1827.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "abayanjaneyatemple": {
+   "x": 1080.3,
+   "z": -502.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "coconutjuice": {
+   "x": 1866.7,
+   "z": 1558.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "autobahn": {
+   "x": 1686.1,
+   "z": 1523.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vishnuhonda": {
+   "x": -1710.6,
+   "z": 1369.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "eyeneeds": {
+   "x": -951.0,
+   "z": 1694.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "yaseentyrepuncherworks": {
+   "x": -1006.9,
+   "z": 1694.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "karthikdental": {
+   "x": -954.3,
+   "z": 1679.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "statue": {
+   "x": 1705.8,
+   "z": 1050.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hanumanwines": {
+   "x": 1078.4,
+   "z": -470.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hotelamrutham": {
+   "x": -85.4,
+   "z": 1499.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "waltairgrills": {
+   "x": 1747.7,
+   "z": 1983.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kotakmahindraatm": {
+   "x": -951.9,
+   "z": 1691.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kanakadurgamambatemple": {
+   "x": 550.4,
+   "z": 1037.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "manappuramgoldloan": {
+   "x": 575.9,
+   "z": 853.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vanithavastrayalayam": {
+   "x": 599.0,
+   "z": 802.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lordhanumanstatue": {
+   "x": 1008.4,
+   "z": -585.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "chq": {
+   "x": 1811.6,
+   "z": 1556.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srisrisrivijayadurgadevitemple": {
+   "x": -1570.4,
+   "z": -1311.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "rinisfamilysaloon": {
+   "x": 120.0,
+   "z": 1267.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "criczone": {
+   "x": 122.4,
+   "z": 1268.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "zeeshanrestaurant": {
+   "x": 130.0,
+   "z": 1271.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "rajkumargranitestiles": {
+   "x": 180.5,
+   "z": 1264.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "manhattan": {
+   "x": 347.8,
+   "z": 1132.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srisailakshmityreworld": {
+   "x": 347.7,
+   "z": 1132.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sspowersytems": {
+   "x": 469.8,
+   "z": 1075.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "eeshapackerscargomoversllp": {
+   "x": 469.7,
+   "z": 1071.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "teatree": {
+   "x": 469.8,
+   "z": 1074.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "cera": {
+   "x": 469.0,
+   "z": 1053.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "detailingdaddy": {
+   "x": 469.2,
+   "z": 1057.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ather": {
+   "x": 469.2,
+   "z": 1057.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ssrshoemart": {
+   "x": 585.2,
+   "z": 944.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "guesthouse": {
+   "x": 566.0,
+   "z": 912.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srilaxmiautomobilesbikeworks": {
+   "x": 581.6,
+   "z": 853.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "nimbeshwarihardwareplywood": {
+   "x": 579.8,
+   "z": 853.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "shivamhardwareplywood": {
+   "x": 577.8,
+   "z": 828.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "aashapuraelectricalsplumbing": {
+   "x": 593.6,
+   "z": 802.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "denimbrandedstore": {
+   "x": 648.5,
+   "z": 642.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "coloursexpressmatchings": {
+   "x": 648.1,
+   "z": 646.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "marutipanshop": {
+   "x": 725.7,
+   "z": 340.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "murthienterprises": {
+   "x": 729.7,
+   "z": 338.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sribalajifurniture": {
+   "x": 749.3,
+   "z": 320.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "chinniladiestailors": {
+   "x": 766.4,
+   "z": 318.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "raghavendrapanshop": {
+   "x": 766.4,
+   "z": 318.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "teatime": {
+   "x": 766.2,
+   "z": 317.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srimathafootwear": {
+   "x": 765.9,
+   "z": 315.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lifepharmacy": {
+   "x": 776.2,
+   "z": 320.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ssmpanmahal": {
+   "x": 780.8,
+   "z": 313.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "udayabhanufurniture": {
+   "x": 780.8,
+   "z": 312.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "maheshminimart": {
+   "x": 799.8,
+   "z": 311.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "omsrisairampanshop": {
+   "x": 816.5,
+   "z": 311.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 1.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srigruhafoods": {
+   "x": 821.6,
+   "z": 312.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "swathimattressgallery": {
+   "x": 828.4,
+   "z": 311.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "luckypetneeds": {
+   "x": 841.2,
+   "z": 304.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srisampathsaifurniture": {
+   "x": 867.0,
+   "z": 306.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "devireddypankiranashop": {
+   "x": 876.7,
+   "z": 298.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "simhadrisaloon": {
+   "x": 890.5,
+   "z": 295.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "snstailors": {
+   "x": 884.9,
+   "z": 302.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "gdfurniture": {
+   "x": 909.9,
+   "z": 284.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "coolcubes": {
+   "x": 931.1,
+   "z": 271.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "a1juicecenter": {
+   "x": 932.9,
+   "z": 274.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srinivasachickens": {
+   "x": 933.3,
+   "z": 274.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srilakshmipanshop": {
+   "x": 942.3,
+   "z": 274.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lakshyapharmacy": {
+   "x": 944.4,
+   "z": 272.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srinookambikafurniture": {
+   "x": 948.9,
+   "z": 269.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sreesairamcurrypoint": {
+   "x": 960.7,
+   "z": 251.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "pujyafoodjunction": {
+   "x": 969.4,
+   "z": 240.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sridurgamalleswarityreworks": {
+   "x": 969.0,
+   "z": 239.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sriaryanvarahipoojasamagristore": {
+   "x": 968.9,
+   "z": 239.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "arvindfurniture": {
+   "x": 984.9,
+   "z": 235.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "realfeelartificalflowers": {
+   "x": 987.3,
+   "z": 223.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mvp4amfoodcourt": {
+   "x": 1507.1,
+   "z": 1021.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 0.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "matrusristationery": {
+   "x": 1494.6,
+   "z": 1018.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 0.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bsnl": {
+   "x": 1383.1,
+   "z": 991.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bandhanbank": {
+   "x": 1289.6,
+   "z": 945.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vvluxurysalonsspa": {
+   "x": 1292.3,
+   "z": 946.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "prajahomeopathiccuric": {
+   "x": 1303.5,
+   "z": 949.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ibaco": {
+   "x": 1229.9,
+   "z": 930.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "tumbledry": {
+   "x": 1223.0,
+   "z": 915.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "theburgerco": {
+   "x": 1232.8,
+   "z": 952.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "theshawarmacompany": {
+   "x": 1229.8,
+   "z": 952.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srisivaramasweets": {
+   "x": 1242.9,
+   "z": 955.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "apollodiagnostics": {
+   "x": 1194.8,
+   "z": 921.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "yesbank": {
+   "x": 1171.9,
+   "z": 915.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "thelenscare": {
+   "x": 1144.1,
+   "z": 938.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "coimbatorefiltercoffee": {
+   "x": 1157.3,
+   "z": 933.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sbigeneralinsurance": {
+   "x": 1135.0,
+   "z": 927.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "naturals": {
+   "x": 1132.6,
+   "z": 926.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lifeinsurancecorporation": {
+   "x": 1120.2,
+   "z": 923.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lawrencemayo": {
+   "x": 1073.9,
+   "z": 911.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "clovedental": {
+   "x": 1075.2,
+   "z": 911.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kfc": {
+   "x": 951.5,
+   "z": 858.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "jubileefunctionhall": {
+   "x": 958.5,
+   "z": 860.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "anuradhaneurocentre": {
+   "x": 961.9,
+   "z": 783.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "indianbank": {
+   "x": 980.2,
+   "z": 716.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "thevisakhapatnamcoperativebank": {
+   "x": 977.1,
+   "z": 698.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "theschoolofautism": {
+   "x": 977.0,
+   "z": 698.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mahindrafinance": {
+   "x": 983.2,
+   "z": 675.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "starprimediagnostics": {
+   "x": 986.2,
+   "z": 663.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "arkaadvancedeyecare": {
+   "x": 989.4,
+   "z": 651.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "rkabhiruchisweets": {
+   "x": 1010.5,
+   "z": 607.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "dccb": {
+   "x": 1014.7,
+   "z": 592.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "karachibakery": {
+   "x": 1004.5,
+   "z": 591.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "muthootfinance": {
+   "x": 1030.2,
+   "z": 531.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "aastepupfitnessstudio": {
+   "x": 1185.6,
+   "z": 1606.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ssdryfruitshouse": {
+   "x": 1233.2,
+   "z": 1587.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "pigeon": {
+   "x": 1236.5,
+   "z": 1584.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "prestige": {
+   "x": 1241.9,
+   "z": 1579.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "teamrugby": {
+   "x": 1238.2,
+   "z": 1547.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vinis": {
+   "x": 1241.2,
+   "z": 1547.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sriorthopedicphysiotheraphyclinic": {
+   "x": 1259.7,
+   "z": 1533.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sportsemporium": {
+   "x": 1296.6,
+   "z": 1529.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "venkatalaxmimedical": {
+   "x": 1325.0,
+   "z": 1502.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kimshospitals": {
+   "x": 1425.9,
+   "z": 1400.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kimsfertility": {
+   "x": 1431.2,
+   "z": 1395.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "smarthealthclinic": {
+   "x": 1436.4,
+   "z": 1390.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kalyanimess": {
+   "x": 1450.9,
+   "z": 1402.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ucobank": {
+   "x": 1459.4,
+   "z": 1361.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "veeraclinic": {
+   "x": 1510.5,
+   "z": 1346.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "drramsheartmultispecialityclinic": {
+   "x": 1538.3,
+   "z": 1304.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sujanamess": {
+   "x": 1554.3,
+   "z": 1288.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sujanaladieshostel": {
+   "x": 1556.7,
+   "z": 1285.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srisaipadmavathitiffins": {
+   "x": 1023.1,
+   "z": 317.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "skmlmobiles": {
+   "x": 1055.4,
+   "z": 386.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bankofindia": {
+   "x": 1052.9,
+   "z": 364.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ravisdentalcareimplantcentre": {
+   "x": 1054.2,
+   "z": 373.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "gsnsurgicals": {
+   "x": 1054.2,
+   "z": 373.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hotelsquareinn": {
+   "x": 1044.2,
+   "z": 357.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "padmavathirestaurant": {
+   "x": 1042.5,
+   "z": 351.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ahamenssaloon": {
+   "x": 1042.1,
+   "z": 484.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srmedicalcenter": {
+   "x": 1035.9,
+   "z": 471.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "flexprinting": {
+   "x": 1035.9,
+   "z": 471.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "jesuscalls": {
+   "x": 1019.9,
+   "z": 432.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "khazanasupermarket": {
+   "x": 1051.4,
+   "z": 443.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hero": {
+   "x": -500.6,
+   "z": 1941.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sfurniturevillage": {
+   "x": -487.8,
+   "z": 1965.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "woodland": {
+   "x": -479.7,
+   "z": 1957.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "indusindbank": {
+   "x": -771.1,
+   "z": 718.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "esafsmallfinancebank": {
+   "x": -756.6,
+   "z": 717.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "southindianbank": {
+   "x": -683.8,
+   "z": 715.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "agilus": {
+   "x": -802.4,
+   "z": 636.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kusumamedicals": {
+   "x": -1618.3,
+   "z": 1970.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srikanakasaimedicals": {
+   "x": -1574.0,
+   "z": 1831.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "centralbankofindia": {
+   "x": -1587.4,
+   "z": 1793.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "visakhadairy": {
+   "x": -1586.2,
+   "z": 1783.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "metroaluminium": {
+   "x": -1551.5,
+   "z": 1635.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sampathwines": {
+   "x": -1563.3,
+   "z": 1569.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "aahakitchentiffins": {
+   "x": -1561.4,
+   "z": 1555.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "nationalinsurance": {
+   "x": -1561.2,
+   "z": 1480.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lakshminursery": {
+   "x": -1270.8,
+   "z": -1322.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "divyapanshop": {
+   "x": 99.2,
+   "z": 1367.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srisampathsteeltraders": {
+   "x": 42.2,
+   "z": 1410.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "varmoraenterprises": {
+   "x": 46.7,
+   "z": 1406.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srisivasaienterprises": {
+   "x": 36.8,
+   "z": 1416.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "scratch": {
+   "x": 28.1,
+   "z": 1425.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "samyuktamotors": {
+   "x": 21.9,
+   "z": 1431.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lensmakers": {
+   "x": -17.0,
+   "z": 1471.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "niceopticals": {
+   "x": -30.5,
+   "z": 1484.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sribalajirestaurantbar": {
+   "x": -36.6,
+   "z": 1490.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "jalsawines": {
+   "x": -67.2,
+   "z": 1521.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sriramafishaquariumgeneral": {
+   "x": -86.9,
+   "z": 1540.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lovelysaloon": {
+   "x": -87.7,
+   "z": 1541.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "iiflfinance": {
+   "x": -83.9,
+   "z": 1537.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "keerthiresidency": {
+   "x": -142.3,
+   "z": 1626.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kakatiyaculturalassociation": {
+   "x": -698.3,
+   "z": 1678.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hotelambicagrand": {
+   "x": -698.5,
+   "z": 1679.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "newwayventures": {
+   "x": -539.6,
+   "z": 1674.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "daikin": {
+   "x": -933.5,
+   "z": 1709.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mitsubishielectric": {
+   "x": -950.7,
+   "z": 1694.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kaushalsdentalcare": {
+   "x": -1653.6,
+   "z": 1377.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ceatshoppe": {
+   "x": -1654.3,
+   "z": 1383.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ssphysiotheraphyclinic": {
+   "x": -948.0,
+   "z": 380.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "alfafoodcourt": {
+   "x": 69.2,
+   "z": 1547.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "maruthiagencies": {
+   "x": 94.0,
+   "z": 1539.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vijayamedicalcenter": {
+   "x": 1877.7,
+   "z": 1094.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vasudevafunctionhall": {
+   "x": 469.4,
+   "z": 1037.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "richlybeautyparlour": {
+   "x": 339.1,
+   "z": 1011.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 1.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srishankarapalace": {
+   "x": 304.3,
+   "z": 957.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "tajtea": {
+   "x": -519.5,
+   "z": 706.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "olddairyfarmbusstop": {
+   "x": 1255.0,
+   "z": -1242.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "krmcolonypark": {
+   "x": -531.1,
+   "z": 833.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 0.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "nbmlawcollege": {
+   "x": -1064.0,
+   "z": 1212.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "raytubazarfishmarket": {
+   "x": -852.2,
+   "z": 1054.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mmtccolonypark": {
+   "x": -397.4,
+   "z": 534.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sattvanaturals": {
+   "x": -536.5,
+   "z": 517.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hp": {
+   "x": -927.0,
+   "z": 1373.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "saverafunctionhall": {
+   "x": 737.1,
+   "z": 1457.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 1.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "credaivisakhapatnam": {
+   "x": 629.6,
+   "z": 1394.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "theroyalcomforts": {
+   "x": 639.4,
+   "z": 1360.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "appledentalclinic": {
+   "x": 610.9,
+   "z": 1331.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sujanipark": {
+   "x": -898.4,
+   "z": 573.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "smartvisioneye": {
+   "x": -1472.8,
+   "z": 1342.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srisuryaxeroxstationary": {
+   "x": -1471.3,
+   "z": 1355.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "idbibank": {
+   "x": -1469.5,
+   "z": 1369.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "thekakinadacooperativetownbanklimited": {
+   "x": -1469.5,
+   "z": 1369.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "suvarnabhoomidevelopers": {
+   "x": -1469.1,
+   "z": 1373.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "royalbiryanistiffins": {
+   "x": -1480.6,
+   "z": 1400.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vizagoffers": {
+   "x": -1347.2,
+   "z": 1493.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "saianushagranitesmarbles": {
+   "x": -1347.1,
+   "z": 1493.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "turtlewaxcarcarestudio": {
+   "x": -1080.6,
+   "z": 1639.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bridgestone": {
+   "x": -1081.3,
+   "z": 1646.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lrcardecors": {
+   "x": -1064.4,
+   "z": 1665.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "veenustyreplaza": {
+   "x": -1046.6,
+   "z": 1673.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "asiagranitesmarbels": {
+   "x": -1021.3,
+   "z": 1684.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mnrbatteries": {
+   "x": -982.5,
+   "z": 1702.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "madhumacafe": {
+   "x": -979.0,
+   "z": 1670.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "parisstreet": {
+   "x": -980.7,
+   "z": 1661.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "goodwillbikemechanic": {
+   "x": -980.9,
+   "z": 1660.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "konaagencies": {
+   "x": -982.4,
+   "z": 1650.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "jdrbayfashion": {
+   "x": -991.2,
+   "z": 1637.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "drapari": {
+   "x": -992.4,
+   "z": 1637.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sisiraorganics": {
+   "x": -960.8,
+   "z": 1643.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "leisuretimeholidays": {
+   "x": -995.9,
+   "z": 1637.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "primefruitjuice": {
+   "x": -960.2,
+   "z": 1647.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "shreenathplywoodhardware": {
+   "x": -964.0,
+   "z": 1624.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "walkincloset": {
+   "x": -963.5,
+   "z": 1629.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "skmlfitness": {
+   "x": -961.2,
+   "z": 1604.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "jesussaves": {
+   "x": -959.2,
+   "z": 1597.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ravimedicals": {
+   "x": -985.1,
+   "z": 1621.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vasuhairsalon": {
+   "x": -984.8,
+   "z": 1615.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bhaskarricekirana": {
+   "x": -981.0,
+   "z": 1602.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srivijayadurgatiffincenter": {
+   "x": -976.6,
+   "z": 1586.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "subhanchicken": {
+   "x": -974.9,
+   "z": 1580.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lazeezsweetsdesserts": {
+   "x": -944.7,
+   "z": 1576.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "foodwalacom": {
+   "x": -970.3,
+   "z": 1564.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vipacservices": {
+   "x": -970.8,
+   "z": 1566.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "fedbankgoldloan": {
+   "x": -966.1,
+   "z": 1550.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "satyakrishnaparlour": {
+   "x": -963.0,
+   "z": 1539.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sribalajityres": {
+   "x": -969.8,
+   "z": 1521.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "aropticals": {
+   "x": -969.6,
+   "z": 1521.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "naiduchickeneggcenter": {
+   "x": -943.2,
+   "z": 1454.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "alakapuri": {
+   "x": -904.9,
+   "z": 1371.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "chennapatnamfiltercoffee": {
+   "x": -905.6,
+   "z": 1374.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "subhaanchicken": {
+   "x": -907.5,
+   "z": 1385.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "tahasildarofficeseetammadaramandal": {
+   "x": -977.7,
+   "z": 1313.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "samudramrestaurant": {
+   "x": -912.4,
+   "z": 1188.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "naarithestudio": {
+   "x": -909.8,
+   "z": 1149.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "freyrenergy": {
+   "x": -909.3,
+   "z": 1140.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "unitedmedicals": {
+   "x": -909.2,
+   "z": 1138.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kasyaphomeneeds": {
+   "x": -908.6,
+   "z": 1128.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "airtel": {
+   "x": -906.1,
+   "z": 1096.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "draravindvarmadatla": {
+   "x": -921.7,
+   "z": 1108.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "cakescreams": {
+   "x": -901.7,
+   "z": 1048.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "cakecorner": {
+   "x": -875.7,
+   "z": 969.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vedivedinethibobbatlu": {
+   "x": -794.2,
+   "z": 759.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "cellpoint": {
+   "x": -793.1,
+   "z": 746.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "risopticals": {
+   "x": -783.6,
+   "z": 734.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "toniguy": {
+   "x": -795.4,
+   "z": 703.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "jumbodryfriutsnuts": {
+   "x": -764.0,
+   "z": 734.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "prasadopticals": {
+   "x": -767.1,
+   "z": 734.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bismillahmuttoncenter": {
+   "x": -699.5,
+   "z": 739.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "psmenterprises": {
+   "x": -669.2,
+   "z": 732.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "narsingh": {
+   "x": -671.2,
+   "z": 714.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bodypark": {
+   "x": -700.8,
+   "z": 715.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ratnampharmacy": {
+   "x": -697.3,
+   "z": 715.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "professionalfitness": {
+   "x": -682.7,
+   "z": 715.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "neelus": {
+   "x": -683.0,
+   "z": 715.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "babamarbles": {
+   "x": 27.4,
+   "z": 1376.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "directorateofenforcement": {
+   "x": 634.1,
+   "z": 814.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "constructionworkersunion": {
+   "x": 572.4,
+   "z": 884.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "babacars": {
+   "x": 491.6,
+   "z": 888.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 4.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "amazoon": {
+   "x": 384.5,
+   "z": 805.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vrceramics": {
+   "x": 318.2,
+   "z": 835.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "aksharaenglishmediumschool": {
+   "x": 272.2,
+   "z": 927.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sobhacycleshop": {
+   "x": 132.9,
+   "z": 940.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kalyanakanchi": {
+   "x": 132.6,
+   "z": 957.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "oneinstituteofmartialartsandfitnesscentre": {
+   "x": 1275.8,
+   "z": -1445.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "eyeclinic": {
+   "x": 619.8,
+   "z": 358.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sudhakartextures": {
+   "x": 599.1,
+   "z": 359.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "capitalenterprises": {
+   "x": 593.2,
+   "z": 359.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vijethamedicals": {
+   "x": 466.5,
+   "z": 388.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "pallavijewellers": {
+   "x": 405.6,
+   "z": 393.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "cpimvisakhapatnam": {
+   "x": 152.3,
+   "z": 1505.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "tinykiddobabystore": {
+   "x": 1214.0,
+   "z": -574.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "rabbanimilkfoods": {
+   "x": 50.2,
+   "z": 1508.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "svrmilkparlour": {
+   "x": 56.6,
+   "z": 1513.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ammapolyclinic": {
+   "x": -1648.0,
+   "z": -1888.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bismillahchickencenter": {
+   "x": -1654.8,
+   "z": -1858.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "gvmccommunitytoilet": {
+   "x": -1656.8,
+   "z": -1846.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mahalakshmifastfood": {
+   "x": -712.2,
+   "z": -1563.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "karunamayapanshop": {
+   "x": -703.8,
+   "z": -1584.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "skmlfirstaidclinic": {
+   "x": -706.3,
+   "z": -1601.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "sampathdurgabikezone": {
+   "x": -745.0,
+   "z": -1573.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "gvmcfreeskilldevelopmentcenter": {
+   "x": 124.6,
+   "z": 1387.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "navadurgacollections": {
+   "x": -1554.2,
+   "z": -1788.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "skmlbestprice": {
+   "x": -1499.9,
+   "z": -1747.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "goushcarwash": {
+   "x": -1564.7,
+   "z": -1736.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "resonancejuniorcollege": {
+   "x": -1594.5,
+   "z": 1393.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "dolphinautoagencies": {
+   "x": -1395.5,
+   "z": 1478.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ambedkar": {
+   "x": 287.9,
+   "z": 1082.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "urbanhealthcenter": {
+   "x": 212.9,
+   "z": 1060.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "lakshmiganapathitemple": {
+   "x": 132.8,
+   "z": 1063.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srisaisanjeevanimedicalgenerals": {
+   "x": -452.5,
+   "z": 662.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hpgas": {
+   "x": -456.9,
+   "z": 663.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 8.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "happydental": {
+   "x": -628.2,
+   "z": 713.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 5.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bankofmaharashtra": {
+   "x": 1235.0,
+   "z": -893.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mahindramahindra": {
+   "x": 1271.9,
+   "z": -946.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "delhiverycourierandcargo": {
+   "x": 1049.6,
+   "z": -1419.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "kinneraandkameshwaritheatre": {
+   "x": -478.7,
+   "z": 1620.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 11.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mvprythubazaar": {
+   "x": 1406.9,
+   "z": 945.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bhashyampublicschool": {
+   "x": 1860.0,
+   "z": 949.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "samatacollege": {
+   "x": 1771.8,
+   "z": 822.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "srivenkateswaraswamytemple": {
+   "x": 1539.1,
+   "z": 660.2,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vijayahospital": {
+   "x": 1390.5,
+   "z": 670.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "walkerspark": {
+   "x": -594.3,
+   "z": 518.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "mvpcolonysector5park": {
+   "x": 1236.0,
+   "z": 1154.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "satyasaibaba": {
+   "x": 1365.7,
+   "z": 1297.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 2.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "visakhapatnamwelfareoffice": {
+   "x": 1900.1,
+   "z": 484.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "visakhaeyehospitalold": {
+   "x": 1104.6,
+   "z": 1995.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 14.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ptlotuspark": {
+   "x": -1047.7,
+   "z": 1431.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.1,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "adarshnagarpark": {
+   "x": 494.6,
+   "z": -1595.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 12.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "govturbanprimaryhealthcentre": {
+   "x": 521.7,
+   "z": -1554.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "apollohospital": {
+   "x": -452.4,
+   "z": -1238.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 1.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "skyssyadavfunctionhall": {
+   "x": -1222.0,
+   "z": 1786.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 15.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "visakhainstituteofmedicalsciences": {
+   "x": 574.4,
+   "z": -1100.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 10.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "yaseenmarblegranite": {
+   "x": 69.1,
+   "z": 1338.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.6,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "ramakrishnagranites": {
+   "x": 69.5,
+   "z": 1339.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "newcarway": {
+   "x": 151.9,
+   "z": 1243.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 18.3,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "vardhamanmarbles": {
+   "x": 207.5,
+   "z": 1228.0,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "triump": {
+   "x": 344.9,
+   "z": 1122.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.9,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "bhulokamathaammavarutemple": {
+   "x": 850.9,
+   "z": 308.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 3.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "hanumanthuwaka": {
+   "x": 1103.9,
+   "z": -538.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 7.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "iiam": {
+   "x": 1586.6,
+   "z": 941.5,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 6.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "rallabella": {
+   "x": 974.4,
+   "z": 709.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "s3indoorsportsarena": {
+   "x": 1605.2,
+   "z": 1226.8,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 13.8,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "gvmcpark": {
+   "x": 933.3,
+   "z": 403.4,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 19.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "apepdclcorporateoffice": {
+   "x": -1480.3,
+   "z": 1279.1,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.0,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "rythubazar": {
+   "x": -881.1,
+   "z": 1079.9,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 9.5,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "northshiridisaibabatemple": {
+   "x": -760.2,
+   "z": -1231.6,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 17.4,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "pinnacle": {
+   "x": -1483.9,
+   "z": -1507.7,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 1.2,
+    "gap": null,
+    "build": "14898ef"
+   }
+  },
+  "gims": {
+   "x": -1084.3,
+   "z": -1349.3,
+   "gen": {
+    "rule": "nearest street point",
+    "d": 16.7,
+    "gap": null,
+    "build": "14898ef"
+   }
+  }
  }
 }
