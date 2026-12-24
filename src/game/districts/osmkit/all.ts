@@ -15,6 +15,7 @@ const LABELS = {
   dwarakanagar: 'DWARAKA NAGAR',
   gajuwaka: 'GAJUWAKA',
   simhachalam: 'SIMHACHALAM',
+  gopalapatnam: 'GOPALAPATNAM',
   araku: 'ARAKU VALLEY',
 } as const
 export type OsmSlug = keyof typeof LABELS
@@ -31,6 +32,7 @@ const LOADERS: Record<OsmSlug, () => Promise<{ default: unknown }>> = {
   dwarakanagar: () => import('../dwarakanagar/osm.json'),
   gajuwaka: () => import('../gajuwaka/osm.json'),
   simhachalam: () => import('../simhachalam/osm.json'),
+  gopalapatnam: () => import('../gopalapatnam/osm.json'),
   araku: () => import('../araku/osm.json'),
 }
 
