@@ -3,7 +3,7 @@ import { C } from '../../lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam'
+export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara'
 export type DistrictInfo = {
   id: DistrictId
   /** Matches a profile's `location`. */
@@ -33,6 +33,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'cityvizag', name: 'Vizag City', title: 'VISAKHAPATNAM', kn: 'విశాఖపట్నం', identity: 'Whole city · every OSM street', accent: '#B03A2E', built: true, places: true },
   { id: 'simhachalam', name: 'Simhachalam', title: 'SIMHACHALAM', kn: 'సింహాచలం', identity: 'Hill temple district', accent: '#C2570A', built: true },
   { id: 'gopalapatnam', name: 'Gopalapatnam', title: 'GOPALAPATNAM', kn: 'గోపాలపట్నం', identity: 'West city · Markets', accent: '#7A5C2E', built: true, places: true },
+  { id: 'seethammadhara', name: 'Seethammadhara', title: 'SEETHAMMADHARA', kn: 'సీతమ్మధార', identity: 'North city · Residential and retail', accent: '#4A6FA5', built: true, places: true },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!
