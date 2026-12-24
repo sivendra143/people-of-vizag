@@ -1,0 +1,97 @@
+import { makeOsmDistrict } from './make'
+import type { DistrictId } from '../registry'
+
+// Every OSM-built district, loaded on demand (one chunk each) so the first load stays small.
+// Data (c) OpenStreetMap contributors, ODbL, fetched 2026-12-07.
+// Building heights are INFERRED by type unless OSM tags levels/height.
+const LABELS = {
+  rushikonda: 'RUSHIKONDA',
+  lawsonsbay: 'LAWSONS BAY',
+  jagadamba: 'JAGADAMBA JUNCTION',
+  mvpcolony: 'MVP COLONY',
+  maddilapalem: 'MADDILAPALEM',
+  nad: 'NAD JUNCTION',
+  siripuram: 'SIRIPURAM',
+  dwarakanagar: 'DWARAKA NAGAR',
+  gajuwaka: 'GAJUWAKA',
+  simhachalam: 'SIMHACHALAM',
+  gopalapatnam: 'GOPALAPATNAM',
+  seethammadhara: 'SEETHAMMADHARA',
+  madhurawada: 'MADHURAWADA',
+  araku: 'ARAKU VALLEY',
+} as const
+export type OsmSlug = keyof typeof LABELS
+export const isOsmSlug = (s: string): s is OsmSlug => s in LABELS
+
+const LOADERS: Record<OsmSlug, () => Promise<{ default: unknown }>> = {
+  rushikonda: () => import('../rushikonda/osm.json'),
+  lawsonsbay: () => import('../lawsonsbay/osm.json'),
+  jagadamba: () => import('../jagadamba/osm.json'),
+  mvpcolony: () => import('../mvpcolony/osm.json'),
+  maddilapalem: () => import('../maddilapalem/osm.json'),
+  nad: () => import('../nad/osm.json'),
+  siripuram: () => import('../siripuram/osm.json'),
+  dwarakanagar: () => import('../dwarakanagar/osm.json'),
+  gajuwaka: () => import('../gajuwaka/osm.json'),
+  simhachalam: () => import('../simhachalam/osm.json'),
+  gopalapatnam: () => import('../gopalapatnam/osm.json'),
+  seethammadhara: () => import('../seethammadhara/osm.json'),
+  madhurawada: () => import('../madhurawada/osm.json'),
+  araku: () => import('../araku/osm.json'),
+}
+
+type Built = ReturnType<typeof makeOsmDistrict>
+const loaded = new Map<string, Built>()
+export const getOsm = (slug: string) => loaded.get(slug)
+/**
+ * The download in flight, per slug. A prefetch and a tap used to start two imports of the same chunk
+ * and neither knew about the other: measured on the live build, two of twelve fresh-session first
+ * entries failed with "The city did not finish loading" and every retry worked. One promise per
+ * slug means the tap waits on the prefetch instead of racing it, and a failed prefetch is dropped
+ * rather than cached, so the tap's own attempt is a fresh request.
+ */
+const inflight = new Map<string, Promise<unknown>>()
+
+export async function prefetchOsm(slug: string): Promise<void> {
+  if (!isOsmSlug(slug) || loaded.has(slug)) return
+  let p = inflight.get(slug)
+  if (!p) {
+    p = LOADERS[slug]().catch((e: unknown) => {
+      inflight.delete(slug)
+      throw e
+    })
+    inflight.set(slug, p)
+  }
+  await p
+}
+
+export async function loadOsm(slug: string): Promise<void> {
+  if (!isOsmSlug(slug) || loaded.has(slug)) return
+  // QA: opening a second district took nineteen seconds on the live build, and the file is 395 KB,
+  // so the time is not the download. These four stamps split the import from the build.
+  const qa = typeof window !== 'undefined' ? (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {}) : null
+  if (qa) qa.osmImportStart = performance.now()
+  // Wait for a prefetch already in flight rather than starting a second import of the same chunk;
+  // if that one failed, its entry is gone and this is a fresh request.
+  let m: { default: unknown }
+  try {
+    await prefetchOsm(slug)
+    const p = inflight.get(slug)
+    m = (await (p ?? LOADERS[slug]())) as { default: unknown }
+  } catch {
+    m = await LOADERS[slug]()
+  }
+  inflight.delete(slug)
+  if (qa) qa.osmImportEnd = performance.now()
+  // A zone ships its own block plan: Dwaraka Nagar has shop names, levels, the park and the bus
+  // station; Jagadamba Junction has the cinema fascia and the bus bay the photographs show.
+  const zone =
+    slug === 'dwarakanagar'
+      ? (await import('../dwarakanagar/zone')).DWARAKA_ZONE
+      : slug === 'jagadamba'
+        ? (await import('../jagadamba/zone')).JAGADAMBA_ZONE
+        : undefined
+  if (qa) qa.osmMakeStart = performance.now()
+  loaded.set(slug, makeOsmDistrict(slug as DistrictId, m.default, LABELS[slug], zone))
+  if (qa) qa.osmMakeEnd = performance.now()
+}
