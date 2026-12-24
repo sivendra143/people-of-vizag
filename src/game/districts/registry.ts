@@ -26,7 +26,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'araku', name: 'Araku Valley', title: 'ARAKU VALLEY', kn: 'అరకు లోయ', identity: 'Coffee · Hills getaway', accent: '#8A5A3C', built: true },
   { id: 'mvpcolony', name: 'MVP Colony', title: 'MVP COLONY', kn: 'ఎంవీపీ కాలనీ', identity: 'Residential · Food streets', accent: '#B5651D', built: true, places: true },
   { id: 'maddilapalem', name: 'Maddilapalem', title: 'MADDILAPALEM', kn: 'మద్దిలపాలెం', identity: 'Hospitals · Bus depot · Markets', accent: '#B5651D', built: true, places: true },
-  { id: 'nad', name: 'NAD Junction', title: 'NAD JUNCTION', kn: 'ఎన్ఏడీ జంక్షన్', identity: 'Highway junction · Flyovers · Workshops', accent: '#9A6B2E', built: true },
+  { id: 'nad', name: 'NAD Junction', title: 'NAD JUNCTION', kn: 'ఎన్ఏడీ జంక్షన్', identity: 'Highway junction · Flyovers · Workshops', accent: '#9A6B2E', built: true, places: true },
   { id: 'siripuram', name: 'Siripuram', title: 'SIRIPURAM', kn: 'సిరిపురం', identity: 'Central · Institutions', accent: '#6A4A8A', built: true, places: true },
   { id: 'dwarakanagar', name: 'Dwaraka Nagar', title: 'DWARAKA NAGAR', kn: 'ద్వారకా నగర్', identity: 'Commercial · Old city centre', accent: '#2E7EA6', built: true, places: true },
   { id: 'gajuwaka', name: 'Gajuwaka', title: 'GAJUWAKA', kn: 'గాజువాక', identity: 'Western suburb · Markets', accent: '#9A6B2E', built: true },
