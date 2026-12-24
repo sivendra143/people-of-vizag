@@ -8193,5 +8193,2074 @@
    "src": "record",
    "fp": "osm:way/1358080609"
   }
+ ],
+ "lawsonsbay": [
+  {
+   "n": "VIPS College",
+   "w": false,
+   "x": -1061.5,
+   "z": -1037.4,
+   "src": "osm",
+   "street": "H B Colony, Visakhapatnam, Andhra Pradesh"
+  },
+  {
+   "n": "MVP Departmental Stores",
+   "w": false,
+   "x": 86.4,
+   "z": -600.5,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "divya bakery",
+   "w": false,
+   "x": 95.5,
+   "z": -612.9,
+   "src": "osm",
+   "c": "bakery"
+  },
+  {
+   "n": "Jami Function Hall",
+   "w": false,
+   "x": -112.1,
+   "z": -747.6,
+   "src": "osm"
+  },
+  {
+   "n": "Reliance Fresh",
+   "w": false,
+   "x": -12.1,
+   "z": -714.3,
+   "src": "osm",
+   "c": "supermarket",
+   "street": "MVP Main Rd, MVP ColonyVisakhapatnam(Vizag), Andhra Pradesh, India"
+  },
+  {
+   "n": "State Bank of India",
+   "w": false,
+   "x": 29.8,
+   "z": -703.0,
+   "src": "osm",
+   "street": "MVP Main Rd, MVP ColonyVisakhapatnam(Vizag), Andhra Pradesh, India"
+  },
+  {
+   "n": "Baker's Zone",
+   "w": false,
+   "x": 6.2,
+   "z": -710.6,
+   "src": "osm",
+   "c": "bakery",
+   "street": "MVP Main Rd, MVP ColonyVisakhapatnam(Vizag), Andhra Pradesh, India"
+  },
+  {
+   "n": "Bank of Baroda",
+   "w": false,
+   "x": 84.7,
+   "z": -693.7,
+   "src": "osm"
+  },
+  {
+   "n": "Appolo Pharmacy",
+   "w": false,
+   "x": -263.5,
+   "z": -705.2,
+   "src": "osm",
+   "c": "pharmacy"
+  },
+  {
+   "n": "Sai Baba Temple",
+   "w": false,
+   "x": 289.0,
+   "z": -672.3,
+   "src": "osm"
+  },
+  {
+   "n": "IDEA",
+   "w": false,
+   "x": -955.2,
+   "z": -650.3,
+   "src": "osm"
+  },
+  {
+   "n": "National Institute Of Oceanography",
+   "w": false,
+   "x": 183.0,
+   "z": 688.7,
+   "src": "osm"
+  },
+  {
+   "n": "Baba bazaar",
+   "w": false,
+   "x": 55.0,
+   "z": 640.3,
+   "src": "osm",
+   "c": "supermarket"
+  },
+  {
+   "n": "post office",
+   "w": false,
+   "x": 143.2,
+   "z": 382.1,
+   "src": "osm"
+  },
+  {
+   "n": "Skml Kirana Shop",
+   "w": false,
+   "x": -236.3,
+   "z": 627.0,
+   "src": "osm",
+   "c": "supermarket"
+  },
+  {
+   "n": "Aparna electronics",
+   "w": false,
+   "x": -72.1,
+   "z": -729.8,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Maruthi Fitness Gym",
+   "w": false,
+   "x": -503.4,
+   "z": 1412.5,
+   "src": "osm",
+   "c": "gym",
+   "street": "tamil street"
+  },
+  {
+   "n": "Raitu Bazaar",
+   "w": false,
+   "x": -1190.8,
+   "z": 946.6,
+   "src": "osm"
+  },
+  {
+   "n": "NRK Wines",
+   "w": false,
+   "x": -224.0,
+   "z": 664.0,
+   "src": "osm"
+  },
+  {
+   "n": "Apollo Medicals",
+   "w": false,
+   "x": -490.1,
+   "z": 1390.2,
+   "src": "osm"
+  },
+  {
+   "n": "Coffee day",
+   "w": false,
+   "x": -569.4,
+   "z": 323.6,
+   "src": "osm"
+  },
+  {
+   "n": "Indian Overseas Bank",
+   "w": false,
+   "x": -609.6,
+   "z": 322.2,
+   "src": "osm"
+  },
+  {
+   "n": "Laddu Gopal Cafe",
+   "w": false,
+   "x": -449.8,
+   "z": -486.1,
+   "src": "osm",
+   "c": "cafe",
+   "street": "sector 5 MVP"
+  },
+  {
+   "n": "Punjab National Bank",
+   "w": false,
+   "x": -535.7,
+   "z": -502.5,
+   "src": "osm",
+   "street": "Sector 5 MVP"
+  },
+  {
+   "n": "Corporation Bank",
+   "w": false,
+   "x": -668.7,
+   "z": -575.5,
+   "src": "osm",
+   "street": "Sector 4 MVP"
+  },
+  {
+   "n": "ICICI Bank",
+   "w": false,
+   "x": -996.8,
+   "z": -621.4,
+   "src": "osm",
+   "street": "sector 4 MVP"
+  },
+  {
+   "n": "Axis Bank",
+   "w": false,
+   "x": -914.3,
+   "z": -631.9,
+   "src": "osm",
+   "street": "Sector 1 MVP"
+  },
+  {
+   "n": "Cafe Coffee Day",
+   "w": false,
+   "x": -892.1,
+   "z": -627.5,
+   "src": "osm",
+   "c": "cafe",
+   "street": "sector 1 MVP"
+  },
+  {
+   "n": "Hero MotoCorp",
+   "w": false,
+   "x": -934.0,
+   "z": -636.9,
+   "src": "osm",
+   "c": "retail",
+   "street": "Sector 1 MVP"
+  },
+  {
+   "n": "masters media website and app desigers in vizag",
+   "w": false,
+   "x": -1509.8,
+   "z": -108.3,
+   "src": "osm",
+   "street": "Maddilapalem"
+  },
+  {
+   "n": "Brew N Bistro",
+   "w": false,
+   "x": 344.8,
+   "z": 189.1,
+   "src": "osm",
+   "c": "cafe"
+  },
+  {
+   "n": "Kiran's Fitness Centre",
+   "w": false,
+   "x": -545.3,
+   "z": 246.8,
+   "src": "osm"
+  },
+  {
+   "n": "Dj Clinic",
+   "w": false,
+   "x": -226.4,
+   "z": -777.3,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "M.G.R. Hospital",
+   "w": false,
+   "x": -701.7,
+   "z": 493.6,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "Waltair Multicare Hospital",
+   "w": false,
+   "x": -421.3,
+   "z": 551.9,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "Tirumala Vijaya Hospital",
+   "w": false,
+   "x": -245.2,
+   "z": -775.6,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "DNR",
+   "w": false,
+   "x": -998.2,
+   "z": -1043.5,
+   "src": "osm"
+  },
+  {
+   "n": "Indian",
+   "w": false,
+   "x": -695.6,
+   "z": -588.0,
+   "src": "osm"
+  },
+  {
+   "n": "Cghs wellness centre",
+   "w": false,
+   "x": -557.3,
+   "z": 939.7,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Jagannatha Swamy Temple",
+   "w": false,
+   "x": -474.0,
+   "z": 1332.2,
+   "src": "osm"
+  },
+  {
+   "n": "Gayatri Health Care",
+   "w": false,
+   "x": -147.4,
+   "z": -916.6,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Sanjivi Hospital",
+   "w": false,
+   "x": -946.0,
+   "z": -765.9,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "Amma Hospital",
+   "w": false,
+   "x": -726.0,
+   "z": -1089.7,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "Sri Krishna Hospital And Mrudula Kidney Centre",
+   "w": false,
+   "x": 53.9,
+   "z": -317.3,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "Sri Surya Hospital",
+   "w": false,
+   "x": 290.3,
+   "z": -639.2,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "Shanthi Maternity and Infertility Clinic",
+   "w": false,
+   "x": -632.2,
+   "z": -985.7,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Urban Primary Health Centre",
+   "w": false,
+   "x": 568.9,
+   "z": -781.6,
+   "src": "osm"
+  },
+  {
+   "n": "Sri Gayatri Nursing Home & Kasturi Maternity Hospital",
+   "w": false,
+   "x": -471.6,
+   "z": 1386.3,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "GJ Hospitals And Trauma Centre",
+   "w": false,
+   "x": -547.1,
+   "z": 368.7,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "G.J.R. Ajay Kumar Advocate & Notary",
+   "w": false,
+   "x": -657.8,
+   "z": 573.1,
+   "src": "osm"
+  },
+  {
+   "n": "APGLIC",
+   "w": false,
+   "x": 168.4,
+   "z": -472.4,
+   "src": "osm"
+  },
+  {
+   "n": "Hi In",
+   "w": false,
+   "x": 368.7,
+   "z": 71.1,
+   "src": "osm"
+  },
+  {
+   "n": "Hashtag",
+   "w": false,
+   "x": 264.3,
+   "z": 663.1,
+   "src": "osm",
+   "c": "cafe"
+  },
+  {
+   "n": "Arabica",
+   "w": false,
+   "x": 126.5,
+   "z": 1169.8,
+   "src": "osm",
+   "c": "restaurant"
+  },
+  {
+   "n": "Spencer’s",
+   "w": false,
+   "x": -203.2,
+   "z": 17.6,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "RK Beach",
+   "w": false,
+   "x": -2046.4,
+   "z": 2838.0,
+   "src": "osm"
+  },
+  {
+   "n": "Sri Chaitanya Techno School",
+   "w": false,
+   "x": -933.5,
+   "z": -650.1,
+   "src": "osm"
+  },
+  {
+   "n": "Athidhi devo bava",
+   "w": false,
+   "x": -118.3,
+   "z": 611.0,
+   "src": "osm"
+  },
+  {
+   "n": "Medicover Hospitals",
+   "w": false,
+   "x": -606.5,
+   "z": -1196.5,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "Hotel Muntaj",
+   "w": false,
+   "x": -1040.6,
+   "z": -779.0,
+   "src": "osm",
+   "c": "restaurant"
+  },
+  {
+   "n": "Suzuki",
+   "w": false,
+   "x": -980.6,
+   "z": -702.4,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "TVS",
+   "w": false,
+   "x": -990.3,
+   "z": -668.4,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Lenskart",
+   "w": false,
+   "x": -991.3,
+   "z": -622.8,
+   "src": "osm"
+  },
+  {
+   "n": "APSRTC Bus Station , MVP Colony",
+   "w": false,
+   "x": -152.6,
+   "z": -380.9,
+   "src": "osm"
+  },
+  {
+   "n": "Bharat Petroleum",
+   "w": false,
+   "x": -636.9,
+   "z": -1165.4,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Indian Oil",
+   "w": false,
+   "x": 694.2,
+   "z": -666.1,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Dine Destiny",
+   "w": false,
+   "x": 168.0,
+   "z": 1026.0,
+   "src": "osm",
+   "c": "restaurant"
+  },
+  {
+   "n": "The advanced Dental Care Center",
+   "w": false,
+   "x": 263.4,
+   "z": 679.0,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Gismat Mandi",
+   "w": false,
+   "x": 319.9,
+   "z": 355.1,
+   "src": "osm",
+   "c": "restaurant"
+  },
+  {
+   "n": "Optical Point",
+   "w": false,
+   "x": -328.1,
+   "z": 102.5,
+   "src": "osm"
+  },
+  {
+   "n": "Bavika Red Velvet",
+   "w": false,
+   "x": -356.2,
+   "z": 123.0,
+   "src": "osm",
+   "c": "bakery"
+  },
+  {
+   "n": "Hirawats",
+   "w": false,
+   "x": -380.3,
+   "z": 146.6,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Vijaya Durgamma Temple",
+   "w": false,
+   "x": -210.9,
+   "z": 540.2,
+   "src": "osm"
+  },
+  {
+   "n": "Kushi Restaurant & Bar",
+   "w": false,
+   "x": -1075.8,
+   "z": -540.8,
+   "src": "osm"
+  },
+  {
+   "n": "Lucky food court",
+   "w": false,
+   "x": 403.5,
+   "z": -575.2,
+   "src": "osm"
+  },
+  {
+   "n": "Waltair Spice",
+   "w": false,
+   "x": -157.0,
+   "z": 24.1,
+   "src": "osm",
+   "c": "restaurant"
+  },
+  {
+   "n": "Nail and Beuty",
+   "w": false,
+   "x": 140.6,
+   "z": 393.3,
+   "src": "osm",
+   "c": "salon"
+  },
+  {
+   "n": "Coconut Juice",
+   "w": false,
+   "x": 201.7,
+   "z": 118.1,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "Autobahn",
+   "w": false,
+   "x": 35.8,
+   "z": 72.2,
+   "src": "osm"
+  },
+  {
+   "n": "3M Car Care",
+   "w": false,
+   "x": -44.7,
+   "z": 637.2,
+   "src": "osm"
+  },
+  {
+   "n": "Ayushman arogya mandir",
+   "w": false,
+   "x": -862.3,
+   "z": 818.4,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "Statue",
+   "w": false,
+   "x": 52.1,
+   "z": -376.1,
+   "src": "osm"
+  },
+  {
+   "n": "Waltair Grills",
+   "w": false,
+   "x": 106.4,
+   "z": 549.2,
+   "src": "osm",
+   "c": "restaurant"
+  },
+  {
+   "n": "Crispilicious",
+   "w": false,
+   "x": -441.4,
+   "z": 589.7,
+   "src": "osm",
+   "c": "cafe"
+  },
+  {
+   "n": "Voltas AC",
+   "w": false,
+   "x": -432.0,
+   "z": 593.4,
+   "src": "osm"
+  },
+  {
+   "n": "Vanitha Vastrayalayam",
+   "w": false,
+   "x": -1055.1,
+   "z": -646.5,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "CHQ",
+   "w": false,
+   "x": 154.2,
+   "z": 135.5,
+   "src": "osm",
+   "c": "cafe"
+  },
+  {
+   "n": "SS Power Sytems",
+   "w": false,
+   "x": -1202.9,
+   "z": -361.5,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Eesha Packers & Cargo Movers LLP",
+   "w": false,
+   "x": -1199.5,
+   "z": -365.8,
+   "src": "osm"
+  },
+  {
+   "n": "Tea Tree",
+   "w": false,
+   "x": -1196.0,
+   "z": -362.5,
+   "src": "osm",
+   "c": "cafe"
+  },
+  {
+   "n": "CERA",
+   "w": false,
+   "x": -1170.8,
+   "z": -384.4,
+   "src": "osm"
+  },
+  {
+   "n": "Detailing Daddy",
+   "w": false,
+   "x": -1165.1,
+   "z": -381.2,
+   "src": "osm"
+  },
+  {
+   "n": "Ather",
+   "w": false,
+   "x": -1176.2,
+   "z": -380.5,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "SSR Shoe Mart",
+   "w": false,
+   "x": -1087.5,
+   "z": -495.8,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Guest House",
+   "w": false,
+   "x": -1087.4,
+   "z": -514.2,
+   "src": "osm"
+  },
+  {
+   "n": "Sri Laxmi Automobiles & Bike Works",
+   "w": false,
+   "x": -1072.2,
+   "z": -578.0,
+   "src": "osm"
+  },
+  {
+   "n": "Shivam Hardware & Plywood",
+   "w": false,
+   "x": -1076.4,
+   "z": -601.9,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Aashapura Electricals & Plumbing",
+   "w": false,
+   "x": -1060.5,
+   "z": -645.4,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Book Magic Library",
+   "w": false,
+   "x": 307.8,
+   "z": 513.5,
+   "src": "osm"
+  },
+  {
+   "n": "Denim Branded Store",
+   "w": false,
+   "x": -1025.1,
+   "z": -797.5,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Colours Express Matchings",
+   "w": false,
+   "x": -1025.5,
+   "z": -794.3,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Maruti Pan Shop",
+   "w": false,
+   "x": -936.3,
+   "z": -1109.8,
+   "src": "osm"
+  },
+  {
+   "n": "Murthi Enterprises",
+   "w": false,
+   "x": -931.1,
+   "z": -1113.1,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Sri Balaji Furniture",
+   "w": false,
+   "x": -900.8,
+   "z": -1116.6,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Chinni Ladies Tailors",
+   "w": false,
+   "x": -893.4,
+   "z": -1117.9,
+   "src": "osm",
+   "street": "Near Hanuman Temple, NH-5"
+  },
+  {
+   "n": "Raghavendra Pan Shop",
+   "w": false,
+   "x": -890.0,
+   "z": -1118.8,
+   "src": "osm"
+  },
+  {
+   "n": "Tea Time",
+   "w": false,
+   "x": -884.3,
+   "z": -1120.7,
+   "src": "osm",
+   "c": "cafe"
+  },
+  {
+   "n": "Sri Matha Footwear",
+   "w": false,
+   "x": -882.1,
+   "z": -1122.9,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Life Pharmacy",
+   "w": false,
+   "x": -878.6,
+   "z": -1121.1,
+   "src": "osm",
+   "c": "pharmacy"
+  },
+  {
+   "n": "SSM Pan Mahal",
+   "w": false,
+   "x": -877.1,
+   "z": -1123.9,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "Udaya Bhanu Furniture",
+   "w": false,
+   "x": -869.9,
+   "z": -1125.1,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Mahesh Mini Mart",
+   "w": false,
+   "x": -851.5,
+   "z": -1126.5,
+   "src": "osm"
+  },
+  {
+   "n": "Om Sri Sairam Pan Shop",
+   "w": false,
+   "x": -838.8,
+   "z": -1125.9,
+   "src": "osm"
+  },
+  {
+   "n": "Sri Gruha Foods",
+   "w": false,
+   "x": -833.0,
+   "z": -1128.7,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "Swathi Mattress Gallery",
+   "w": false,
+   "x": -826.4,
+   "z": -1131.0,
+   "src": "osm"
+  },
+  {
+   "n": "Lucky Pet Needs",
+   "w": false,
+   "x": -816.6,
+   "z": -1132.5,
+   "src": "osm"
+  },
+  {
+   "n": "Sri Sampath Sai Furniture",
+   "w": false,
+   "x": -789.2,
+   "z": -1141.5,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Devi Reddy Pan & Kirana Shop",
+   "w": false,
+   "x": -774.9,
+   "z": -1139.4,
+   "src": "osm"
+  },
+  {
+   "n": "Simhadri Saloon",
+   "w": false,
+   "x": -767.1,
+   "z": -1141.1,
+   "src": "osm",
+   "c": "salon"
+  },
+  {
+   "n": "SNS Tailors",
+   "w": false,
+   "x": -770.4,
+   "z": -1140.6,
+   "src": "osm"
+  },
+  {
+   "n": "GD Furniture",
+   "w": false,
+   "x": -740.0,
+   "z": -1154.9,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Cool Cubes",
+   "w": false,
+   "x": -727.6,
+   "z": -1163.4,
+   "src": "osm"
+  },
+  {
+   "n": "A1 Juice Center",
+   "w": false,
+   "x": -723.4,
+   "z": -1161.9,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "Srinivasa Chickens",
+   "w": false,
+   "x": -717.1,
+   "z": -1164.8,
+   "src": "osm"
+  },
+  {
+   "n": "Sri Lakshmi Pan Shop",
+   "w": false,
+   "x": -713.6,
+   "z": -1165.6,
+   "src": "osm"
+  },
+  {
+   "n": "Lakshya Pharmacy",
+   "w": false,
+   "x": -713.3,
+   "z": -1169.6,
+   "src": "osm",
+   "c": "pharmacy"
+  },
+  {
+   "n": "Sri Nookambika Furniture",
+   "w": false,
+   "x": -708.9,
+   "z": -1173.1,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Sree Sai Ram Curry Point",
+   "w": false,
+   "x": -691.7,
+   "z": -1187.6,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "Pujya Food Junction",
+   "w": false,
+   "x": -688.1,
+   "z": -1192.1,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "Sri Durga Malleswari Tyre Works",
+   "w": false,
+   "x": -686.6,
+   "z": -1195.2,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Sri Aryan Varahi Pooja Samagri Store",
+   "w": false,
+   "x": -679.6,
+   "z": -1206.1,
+   "src": "osm"
+  },
+  {
+   "n": "Arvind Furniture",
+   "w": false,
+   "x": -675.6,
+   "z": -1208.2,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Real Feel Artifical Flowers",
+   "w": false,
+   "x": -664.0,
+   "z": -1217.0,
+   "src": "osm"
+  },
+  {
+   "n": "MVP 4AM Food Court",
+   "w": false,
+   "x": -146.8,
+   "z": -416.1,
+   "src": "osm"
+  },
+  {
+   "n": "Matrusri Stationery",
+   "w": false,
+   "x": -159.3,
+   "z": -419.2,
+   "src": "osm"
+  },
+  {
+   "n": "BSNL",
+   "w": false,
+   "x": -275.5,
+   "z": -427.4,
+   "src": "osm"
+  },
+  {
+   "n": "Bandhan Bank",
+   "w": false,
+   "x": -361.5,
+   "z": -502.6,
+   "src": "osm"
+  },
+  {
+   "n": "V&V Luxury Salons & Spa",
+   "w": false,
+   "x": -359.4,
+   "z": -499.8,
+   "src": "osm",
+   "c": "salon"
+  },
+  {
+   "n": "Praja Homeopathic Curic",
+   "w": false,
+   "x": -348.2,
+   "z": -497.0,
+   "src": "osm"
+  },
+  {
+   "n": "tumble dry",
+   "w": false,
+   "x": -420.9,
+   "z": -519.7,
+   "src": "osm"
+  },
+  {
+   "n": "The Burger Co.",
+   "w": false,
+   "x": -422.5,
+   "z": -479.2,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "The shawarma company",
+   "w": false,
+   "x": -425.2,
+   "z": -481.5,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "Sri Sivarama Sweets",
+   "w": false,
+   "x": -412.0,
+   "z": -478.4,
+   "src": "osm"
+  },
+  {
+   "n": "Apollo Diagnostics",
+   "w": false,
+   "x": -457.7,
+   "z": -521.7,
+   "src": "osm"
+  },
+  {
+   "n": "Yes Bank",
+   "w": false,
+   "x": -479.9,
+   "z": -530.1,
+   "src": "osm"
+  },
+  {
+   "n": "The Lenscare",
+   "w": false,
+   "x": -502.5,
+   "z": -496.9,
+   "src": "osm"
+  },
+  {
+   "n": "Coimbatore Filter Coffee",
+   "w": false,
+   "x": -499.1,
+   "z": -495.4,
+   "src": "osm",
+   "c": "cafe"
+  },
+  {
+   "n": "SBI General Insurance",
+   "w": false,
+   "x": -521.9,
+   "z": -499.1,
+   "src": "osm"
+  },
+  {
+   "n": "Naturals",
+   "w": false,
+   "x": -524.7,
+   "z": -498.2,
+   "src": "osm",
+   "c": "salon"
+  },
+  {
+   "n": "Life Insurance Corporation",
+   "w": false,
+   "x": -537.6,
+   "z": -499.6,
+   "src": "osm"
+  },
+  {
+   "n": "Lawrence & Mayo",
+   "w": false,
+   "x": -583.1,
+   "z": -514.5,
+   "src": "osm"
+  },
+  {
+   "n": "Clove Dental",
+   "w": false,
+   "x": -582.8,
+   "z": -510.1,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "KFC",
+   "w": false,
+   "x": -700.8,
+   "z": -585.5,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "Jubilee Function Hall",
+   "w": false,
+   "x": -694.1,
+   "z": -582.4,
+   "src": "osm"
+  },
+  {
+   "n": "Anuradha Neuro Centre",
+   "w": false,
+   "x": -681.8,
+   "z": -651.5,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Indian Bank",
+   "w": false,
+   "x": -661.9,
+   "z": -717.7,
+   "src": "osm"
+  },
+  {
+   "n": "The Visakhapatnam Coperative Bank",
+   "w": false,
+   "x": -692.3,
+   "z": -742.5,
+   "src": "osm"
+  },
+  {
+   "n": "The School of Autism",
+   "w": false,
+   "x": -695.4,
+   "z": -743.3,
+   "src": "osm"
+  },
+  {
+   "n": "Mahindra Finance",
+   "w": false,
+   "x": -686.2,
+   "z": -766.3,
+   "src": "osm"
+  },
+  {
+   "n": "Star Prime Diagnostics",
+   "w": false,
+   "x": -684.0,
+   "z": -778.0,
+   "src": "osm"
+  },
+  {
+   "n": "Arka Advanced Eye Care",
+   "w": false,
+   "x": -678.9,
+   "z": -789.8,
+   "src": "osm"
+  },
+  {
+   "n": "MedPlus",
+   "w": false,
+   "x": -647.3,
+   "z": -781.2,
+   "src": "osm",
+   "c": "pharmacy"
+  },
+  {
+   "n": "RK Abhiruchi Sweets",
+   "w": false,
+   "x": -632.6,
+   "z": -827.2,
+   "src": "osm"
+  },
+  {
+   "n": "DCCB",
+   "w": false,
+   "x": -629.1,
+   "z": -842.4,
+   "src": "osm"
+  },
+  {
+   "n": "Karachi Bakery",
+   "w": false,
+   "x": -662.0,
+   "z": -849.5,
+   "src": "osm",
+   "c": "bakery"
+  },
+  {
+   "n": "Muthoot Finance",
+   "w": false,
+   "x": -612.9,
+   "z": -903.0,
+   "src": "osm"
+  },
+  {
+   "n": "AA Step Up Fitness Studio",
+   "w": false,
+   "x": -459.3,
+   "z": 161.0,
+   "src": "osm",
+   "c": "gym"
+  },
+  {
+   "n": "SS Dry Fruits House",
+   "w": false,
+   "x": -434.0,
+   "z": 135.9,
+   "src": "osm"
+  },
+  {
+   "n": "Pigeon",
+   "w": false,
+   "x": -430.1,
+   "z": 133.6,
+   "src": "osm"
+  },
+  {
+   "n": "Prestige",
+   "w": false,
+   "x": -424.7,
+   "z": 128.5,
+   "src": "osm"
+  },
+  {
+   "n": "Team Rugby",
+   "w": false,
+   "x": -414.2,
+   "z": 119.9,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Vinis",
+   "w": false,
+   "x": -407.2,
+   "z": 115.4,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Sri Orthopedic & Physiotheraphy Clinic",
+   "w": false,
+   "x": -389.4,
+   "z": 91.7,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Sports Emporium",
+   "w": false,
+   "x": -370.1,
+   "z": 77.3,
+   "src": "osm"
+  },
+  {
+   "n": "Venkatalaxmi Medical",
+   "w": false,
+   "x": -341.1,
+   "z": 52.2,
+   "src": "osm",
+   "c": "pharmacy"
+  },
+  {
+   "n": "Sarvani Sweets",
+   "w": false,
+   "x": -309.7,
+   "z": 25.4,
+   "src": "osm"
+  },
+  {
+   "n": "KIMS Hospitals",
+   "w": false,
+   "x": -235.4,
+   "z": -44.2,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "KIMS Fertility",
+   "w": false,
+   "x": -231.1,
+   "z": -50.3,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Smart Health Clinic",
+   "w": false,
+   "x": -215.3,
+   "z": -60.4,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Kalyani Mess",
+   "w": false,
+   "x": -196.7,
+   "z": -28.5,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "UCO Bank",
+   "w": false,
+   "x": -187.0,
+   "z": -83.4,
+   "src": "osm"
+  },
+  {
+   "n": "Veera Clinic",
+   "w": false,
+   "x": -138.2,
+   "z": -85.9,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Dr. Ram's Heart & Multispeciality Clinic",
+   "w": false,
+   "x": -125.5,
+   "z": -144.1,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Sujana Mess",
+   "w": false,
+   "x": -105.2,
+   "z": -154.3,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "Sujana Ladies Hostel",
+   "w": false,
+   "x": -106.6,
+   "z": -160.4,
+   "src": "osm"
+  },
+  {
+   "n": "Sri Sai Padmavathi Tiffins",
+   "w": false,
+   "x": -638.1,
+   "z": -1112.0,
+   "src": "osm",
+   "c": "fast_food"
+  },
+  {
+   "n": "SKML Mobiles",
+   "w": false,
+   "x": -591.6,
+   "z": -1051.0,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Bank of India",
+   "w": false,
+   "x": -591.4,
+   "z": -1073.9,
+   "src": "osm"
+  },
+  {
+   "n": "Ravi's Dental Care & Implant Centre",
+   "w": false,
+   "x": -589.7,
+   "z": -1065.2,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "GSN Surgicals",
+   "w": false,
+   "x": -593.9,
+   "z": -1064.7,
+   "src": "osm"
+  },
+  {
+   "n": "Hotel Square Inn",
+   "w": false,
+   "x": -628.4,
+   "z": -1076.5,
+   "src": "osm"
+  },
+  {
+   "n": "Padmavathi Restaurant",
+   "w": false,
+   "x": -625.6,
+   "z": -1080.0,
+   "src": "osm",
+   "c": "restaurant"
+  },
+  {
+   "n": "Aha Mens Saloon",
+   "w": false,
+   "x": -602.5,
+   "z": -950.9,
+   "src": "osm",
+   "c": "salon"
+  },
+  {
+   "n": "SR Medical Center",
+   "w": false,
+   "x": -630.4,
+   "z": -969.1,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Flex Printing",
+   "w": false,
+   "x": -635.7,
+   "z": -970.2,
+   "src": "osm"
+  },
+  {
+   "n": "Jesus Calls",
+   "w": false,
+   "x": -635.6,
+   "z": -992.8,
+   "src": "osm"
+  },
+  {
+   "n": "Khazana Supermarket",
+   "w": false,
+   "x": -594.5,
+   "z": -991.8,
+   "src": "osm",
+   "c": "supermarket"
+  },
+  {
+   "n": "Greenfield Organics",
+   "w": false,
+   "x": -1210.5,
+   "z": 1025.7,
+   "src": "osm",
+   "c": "supermarket"
+  },
+  {
+   "n": "Amaron",
+   "w": false,
+   "x": -1202.6,
+   "z": 1021.2,
+   "src": "osm"
+  },
+  {
+   "n": "SVS Super Market",
+   "w": false,
+   "x": -1015.9,
+   "z": 893.2,
+   "src": "osm",
+   "c": "supermarket"
+  },
+  {
+   "n": "Muthoot Fincorp",
+   "w": false,
+   "x": -993.9,
+   "z": 883.3,
+   "src": "osm"
+  },
+  {
+   "n": "Swamy Medicals",
+   "w": false,
+   "x": -1011.6,
+   "z": 894.5,
+   "src": "osm",
+   "c": "pharmacy"
+  },
+  {
+   "n": "Shoulder & Knee Clinic",
+   "w": false,
+   "x": -734.4,
+   "z": 643.4,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "River",
+   "w": false,
+   "x": -727.8,
+   "z": 640.0,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Skin Revive",
+   "w": false,
+   "x": -665.1,
+   "z": 608.9,
+   "src": "osm",
+   "c": "salon"
+  },
+  {
+   "n": "Suma Super Speciality Dental Hospital",
+   "w": false,
+   "x": -655.5,
+   "z": 602.0,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Xtreme Car Decors",
+   "w": false,
+   "x": -463.7,
+   "z": 588.2,
+   "src": "osm"
+  },
+  {
+   "n": "Urban Bath Studio",
+   "w": false,
+   "x": -446.9,
+   "z": 590.6,
+   "src": "osm"
+  },
+  {
+   "n": "Royal Enfield",
+   "w": false,
+   "x": -437.7,
+   "z": 545.8,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Karur Vysya Bank",
+   "w": false,
+   "x": -455.3,
+   "z": 541.7,
+   "src": "osm"
+  },
+  {
+   "n": "Union Bank of India",
+   "w": false,
+   "x": -353.2,
+   "z": 559.0,
+   "src": "osm"
+  },
+  {
+   "n": "Sri Sampath Steel Traders",
+   "w": false,
+   "x": -1600.1,
+   "z": -15.3,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Varmora Enterprises",
+   "w": false,
+   "x": -1596.4,
+   "z": -20.5,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Sri Siva Sai Enterprises",
+   "w": false,
+   "x": -1607.8,
+   "z": -12.0,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Scratch",
+   "w": false,
+   "x": -1617.3,
+   "z": -3.8,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Lens Makers",
+   "w": false,
+   "x": -1663.6,
+   "z": 41.4,
+   "src": "osm"
+  },
+  {
+   "n": "Nice Opticals",
+   "w": false,
+   "x": -1675.2,
+   "z": 56.7,
+   "src": "osm"
+  },
+  {
+   "n": "Sri Balaji Restaurant & Bar",
+   "w": false,
+   "x": -1680.6,
+   "z": 63.6,
+   "src": "osm"
+  },
+  {
+   "n": "Hotel Ocean Spice",
+   "w": false,
+   "x": 710.5,
+   "z": -694.6,
+   "src": "osm"
+  },
+  {
+   "n": "Chennapatna Filter Coffee",
+   "w": false,
+   "x": 689.8,
+   "z": -635.2,
+   "src": "osm",
+   "c": "cafe"
+  },
+  {
+   "n": "Vault 26",
+   "w": false,
+   "x": 480.0,
+   "z": -587.5,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "R. K. Hardware",
+   "w": false,
+   "x": 464.8,
+   "z": -587.6,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "BIG Market",
+   "w": false,
+   "x": 436.8,
+   "z": -595.8,
+   "src": "osm",
+   "c": "supermarket"
+  },
+  {
+   "n": "Mobile Inn",
+   "w": false,
+   "x": 395.5,
+   "z": -612.3,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Ambica Hardware & Plywood",
+   "w": false,
+   "x": 381.8,
+   "z": -612.9,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Brand Boy",
+   "w": false,
+   "x": 417.9,
+   "z": -604.0,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Latte Cafe and Kitchen",
+   "w": false,
+   "x": 470.9,
+   "z": -290.9,
+   "src": "osm",
+   "c": "cafe"
+  },
+  {
+   "n": "Vijaya Medical Center",
+   "w": false,
+   "x": 225.2,
+   "z": -348.4,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Vasudeva Function Hall",
+   "w": false,
+   "x": -1175.7,
+   "z": -399.6,
+   "src": "osm"
+  },
+  {
+   "n": "Savera Function Hall",
+   "w": false,
+   "x": -918.1,
+   "z": 21.8,
+   "src": "osm"
+  },
+  {
+   "n": "CREDAI Visakhapatnam",
+   "w": false,
+   "x": -1029.2,
+   "z": -54.9,
+   "src": "osm"
+  },
+  {
+   "n": "The Royal Comforts",
+   "w": false,
+   "x": -1030.5,
+   "z": -69.2,
+   "src": "osm"
+  },
+  {
+   "n": "Apple Dental Clinic",
+   "w": false,
+   "x": -1040.2,
+   "z": -98.2,
+   "src": "osm",
+   "c": "clinic"
+  },
+  {
+   "n": "Kawasaki",
+   "w": false,
+   "x": -175.2,
+   "z": 653.9,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Amazoon",
+   "w": false,
+   "x": -1269.5,
+   "z": -620.0,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Pista House",
+   "w": false,
+   "x": 327.4,
+   "z": 244.2,
+   "src": "osm",
+   "c": "restaurant"
+  },
+  {
+   "n": "Eye Clinic",
+   "w": false,
+   "x": -1033.8,
+   "z": -1067.0,
+   "src": "osm"
+  },
+  {
+   "n": "Sudhakar Textures",
+   "w": false,
+   "x": -1054.1,
+   "z": -1068.8,
+   "src": "osm"
+  },
+  {
+   "n": "Capital Enterprises",
+   "w": false,
+   "x": -1060.1,
+   "z": -1069.3,
+   "src": "osm"
+  },
+  {
+   "n": "Vijetha Medicals",
+   "w": false,
+   "x": -1181.6,
+   "z": -1033.0,
+   "src": "osm",
+   "c": "pharmacy"
+  },
+  {
+   "n": "Police Quarters Bus Stop",
+   "w": false,
+   "x": 642.7,
+   "z": -1736.6,
+   "src": "osm"
+  },
+  {
+   "n": "SVR Milk Parlour",
+   "w": false,
+   "x": -1605.0,
+   "z": 85.4,
+   "src": "osm"
+  },
+  {
+   "n": "Kailasagiri Sign",
+   "w": false,
+   "x": 395.2,
+   "z": -1242.1,
+   "src": "osm"
+  },
+  {
+   "n": "Little Monkeys",
+   "w": false,
+   "x": -1771.5,
+   "z": 1297.0,
+   "src": "osm"
+  },
+  {
+   "n": "MVP Rythu Bazaar",
+   "w": false,
+   "x": -238.9,
+   "z": -507.1,
+   "src": "osm",
+   "c": "retail"
+  },
+  {
+   "n": "Bhashyam Public School",
+   "w": false,
+   "x": 201.8,
+   "z": -470.5,
+   "src": "osm",
+   "street": "MVP Colony, Vishakhapatnam, Andhra Pradesh"
+  },
+  {
+   "n": "Samata College",
+   "w": false,
+   "x": 136.5,
+   "z": -610.6,
+   "src": "osm",
+   "street": "MVP Colony, Visakhapatnam"
+  },
+  {
+   "n": "Sri Venkateswara swamy Temple",
+   "w": false,
+   "x": -109.6,
+   "z": -792.6,
+   "src": "osm"
+  },
+  {
+   "n": "INS Kursura Museum",
+   "w": false,
+   "x": -792.5,
+   "z": 2180.9,
+   "src": "osm"
+  },
+  {
+   "n": "Vijaya Hospital",
+   "w": false,
+   "x": -259.9,
+   "z": -781.3,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "MVP Colony Sector 5 Park",
+   "w": false,
+   "x": -422.6,
+   "z": -269.6,
+   "src": "osm"
+  },
+  {
+   "n": "satya sai baba",
+   "w": false,
+   "x": -286.0,
+   "z": -139.5,
+   "src": "osm",
+   "street": "sector 8 mvp"
+  },
+  {
+   "n": "Haritha Hotel Yatranivas",
+   "w": false,
+   "x": 595.0,
+   "z": -487.9,
+   "src": "osm"
+  },
+  {
+   "n": "visakhapatnam welfare office",
+   "w": false,
+   "x": 242.5,
+   "z": -939.4,
+   "src": "osm"
+  },
+  {
+   "n": "beach park",
+   "w": false,
+   "x": -342.9,
+   "z": 1956.6,
+   "src": "osm"
+  },
+  {
+   "n": "visakha Eye hospital Old",
+   "w": false,
+   "x": -548.9,
+   "z": 544.3,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "SKML Kirana Store",
+   "w": false,
+   "x": -483.4,
+   "z": 1370.0,
+   "src": "osm"
+  },
+  {
+   "n": "Bake my wish",
+   "w": false,
+   "x": 166.2,
+   "z": 604.0,
+   "src": "osm",
+   "c": "bakery"
+  },
+  {
+   "n": "55 Lawsons Bay",
+   "w": false,
+   "x": 329.4,
+   "z": 267.2,
+   "src": "osm"
+  },
+  {
+   "n": "INS Kursura Submarine Museum",
+   "w": false,
+   "x": -824.3,
+   "z": 2199.5,
+   "src": "osm",
+   "street": "Beach Road"
+  },
+  {
+   "n": "Aha Emi Ruchulu",
+   "w": false,
+   "x": 393.3,
+   "z": -327.5,
+   "src": "osm",
+   "c": "restaurant"
+  },
+  {
+   "n": "Gadiraju Palace",
+   "w": false,
+   "x": 415.7,
+   "z": -74.8,
+   "src": "osm"
+  },
+  {
+   "n": "Hotel Ocean Vista Bay",
+   "w": false,
+   "x": 168.5,
+   "z": 1033.4,
+   "src": "osm"
+  },
+  {
+   "n": "Kailasagiri Park",
+   "w": false,
+   "x": 440.7,
+   "z": -1354.8,
+   "src": "osm",
+   "street": "Hill top Road kailasagiri"
+  },
+  {
+   "n": "VMRDA INS Kursura Submarine",
+   "w": false,
+   "x": -796.0,
+   "z": 2182.8,
+   "src": "osm",
+   "street": "RK Beach Rd"
+  },
+  {
+   "n": "Rani Chandramathi Hospital",
+   "w": false,
+   "x": -89.3,
+   "z": 894.8,
+   "src": "osm",
+   "c": "hospital"
+  },
+  {
+   "n": "Bhulokamatha Ammavaru Temple",
+   "w": false,
+   "x": -803.5,
+   "z": -1132.6,
+   "src": "osm"
+  },
+  {
+   "n": "IIAM",
+   "w": false,
+   "x": -68.3,
+   "z": -489.4,
+   "src": "osm"
+  },
+  {
+   "n": "Ralla Bella",
+   "w": false,
+   "x": -696.8,
+   "z": -732.4,
+   "src": "osm"
+  },
+  {
+   "n": "S3 Indoor Sports Arena",
+   "w": false,
+   "x": -59.5,
+   "z": -219.2,
+   "src": "osm"
+  },
+  {
+   "n": "Polamamba Ammavari Kalyana Mandapam",
+   "w": false,
+   "x": -902.2,
+   "z": 722.1,
+   "src": "osm"
+  },
+  {
+   "n": "GVMC PARK",
+   "w": false,
+   "x": -710.5,
+   "z": -1017.6,
+   "src": "osm",
+   "street": "Venkojipalem"
+  },
+  {
+   "n": "Biodiversity Park -Botanical Garden",
+   "w": false,
+   "x": -96.9,
+   "z": 904.0,
+   "src": "osm"
+  }
  ]
 }
