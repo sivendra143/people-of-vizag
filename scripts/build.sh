@@ -8,6 +8,8 @@
 #   sh scripts/build.sh --allow-dirty  build for a local look only, stamped "-dirty"
 set -e
 cd "$(dirname "$0")/.."
+# The place data has grown past Node's default heap; the TypeScript check needs room.
+export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}"
 if ! git diff --quiet || ! git diff --cached --quiet; then
   if [ "$1" != "--allow-dirty" ]; then
     echo "build refused: the working tree has uncommitted changes, so any stamp would be <sha>-dirty." >&2
