@@ -3,7 +3,7 @@ import { C } from '../../lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada'
+export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam'
 export type DistrictInfo = {
   id: DistrictId
   /** Matches a profile's `location`. */
@@ -40,6 +40,8 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'pendurthi', name: 'Pendurthi', title: 'PENDURTHI', kn: 'పెందుర్తి', identity: 'North-west · Temple town and junctions', accent: '#7A5C2E', built: true, places: true },
   { id: 'kurmannapalem', name: 'Kurmannapalem', title: 'KURMANNAPALEM', kn: 'కుర్మన్నపాలెం', identity: 'Steel city · Highway and colony', accent: '#9A6B2E', built: true, places: true },
   { id: 'duvvada', name: 'Duvvada', title: 'DUVVADA', kn: 'దువ్వాడ', identity: 'Railway junction · Highway village', accent: '#7A5C2E', built: true, places: true },
+  { id: 'anakapalle', name: 'Anakapalle', title: 'ANAKAPALLE', kn: 'అనకాపల్లి', identity: 'Market town · Junction and jaggery trade', accent: '#9A6B2E', built: true, places: true },
+  { id: 'bheemunipatnam', name: 'Bheemunipatnam', title: 'BHEEMUNIPATNAM', kn: 'భీమునిపట్నం', identity: 'Coast north · Old Dutch town and beach', accent: '#2E7EA6', built: true, places: true },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!
