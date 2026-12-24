@@ -3,7 +3,7 @@ import { C } from '../../lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem'
+export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi'
 export type DistrictInfo = {
   id: DistrictId
   /** Matches a profile's `location`. */
@@ -37,6 +37,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'madhurawada', name: 'Madhurawada', title: 'MADHURAWADA', kn: 'మధురవాడ', identity: 'North city · IT corridor and colleges', accent: '#3D6B8C', built: true, places: true },
   { id: 'kancharapalem', name: 'Kancharapalem', title: 'KANCHARAPALEM', kn: 'కంచరపాలెం', identity: 'Old town · Railway colony and markets', accent: '#7A5C2E', built: true, places: true },
   { id: 'akkayyapalem', name: 'Akkayyapalem', title: 'AKKAYYAPALEM', kn: 'అక్కయ్యపాలెం', identity: 'Main road · Shops and colonies', accent: '#2E7EA6', built: true, places: true },
+  { id: 'pendurthi', name: 'Pendurthi', title: 'PENDURTHI', kn: 'పెందుర్తి', identity: 'North-west · Temple town and junctions', accent: '#7A5C2E', built: true, places: true },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!
