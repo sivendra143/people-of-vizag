@@ -3,7 +3,7 @@ import { C } from '../../lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony' | 'kommadi' | 'waltair' | 'pmpalem' | 'poornamarket' | 'asilmetta' | 'dabagardens' | 'pedagantyada' | 'malkapuram'
+export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony' | 'kommadi' | 'waltair' | 'pmpalem' | 'poornamarket' | 'asilmetta' | 'dabagardens' | 'pedagantyada' | 'malkapuram' | 'ithills'
 export type DistrictInfo = {
   id: DistrictId
   /** Matches a profile's `location`. */
@@ -53,6 +53,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'dabagardens', name: 'Dabagardens', title: 'DABAGARDENS', kn: 'దాబాగార్డెన్స్', identity: 'Old town · Trade and cinema streets', accent: '#8A6B3F', built: true, places: true },
   { id: 'pedagantyada', name: 'Pedagantyada', title: 'PEDAGANTYADA', kn: 'పెదగంట్యాడ', identity: 'Industrial · Steel plant township', accent: '#6E7A52', built: true, places: true },
   { id: 'malkapuram', name: 'Malkapuram', title: 'MALKAPURAM', kn: 'మల్కాపురం', identity: 'Naval base · Shipyard and old colony', accent: '#55707E', built: true, places: true },
+  { id: 'ithills', name: 'IT Hills Junction', title: 'IT HILLS JUNCTION', kn: 'ఐటీ హిల్స్', identity: 'IT corridor · Hills and beach road', accent: '#3F7F8C', built: true, places: true },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!
