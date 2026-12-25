@@ -3,7 +3,7 @@ import { C } from '../../lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony' | 'kommadi' | 'waltair' | 'pmpalem'
+export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony' | 'kommadi' | 'waltair' | 'pmpalem' | 'poornamarket'
 export type DistrictInfo = {
   id: DistrictId
   /** Matches a profile's `location`. */
@@ -48,6 +48,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'kommadi', name: 'Kommadi', title: 'KOMMADI', kn: 'కొమ్మాది', identity: 'Colleges · 100 Feet Road', accent: '#7A5EA8', built: true, places: true },
   { id: 'waltair', name: 'Waltair', title: 'WALTAIR', kn: 'వాల్తేరు', identity: 'Uplands · University and clubs', accent: '#3E8E6B', built: true, places: true },
   { id: 'pmpalem', name: 'PM Palem', title: 'PM PALEM', kn: 'పి.ఎం. పాలెం', identity: 'Residential · Hospitals and showrooms', accent: '#B5733A', built: true, places: true },
+  { id: 'poornamarket', name: 'Poorna Market', title: 'POORNA MARKET', kn: 'పూర్ణ మార్కెట్', identity: 'One Town · Market and old streets', accent: '#A24B3E', built: true, places: true },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!
