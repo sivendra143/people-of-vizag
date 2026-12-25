@@ -32,6 +32,7 @@ const LABELS = {
   waltair: 'WALTAIR',
   pmpalem: 'PM PALEM',
   poornamarket: 'POORNA MARKET',
+  asilmetta: 'ASILMETTA',
   araku: 'ARAKU VALLEY',
 } as const
 export type OsmSlug = keyof typeof LABELS
@@ -65,6 +66,7 @@ const LOADERS: Record<OsmSlug, () => Promise<{ default: unknown }>> = {
   waltair: () => import('../waltair/osm.json'),
   pmpalem: () => import('../pmpalem/osm.json'),
   poornamarket: () => import('../poornamarket/osm.json'),
+  asilmetta: () => import('../asilmetta/osm.json'),
   araku: () => import('../araku/osm.json'),
 }
 
