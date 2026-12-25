@@ -3,7 +3,7 @@ import { C } from '../../lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony' | 'kommadi' | 'waltair' | 'pmpalem' | 'poornamarket' | 'asilmetta' | 'dabagardens'
+export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony' | 'kommadi' | 'waltair' | 'pmpalem' | 'poornamarket' | 'asilmetta' | 'dabagardens' | 'pedagantyada'
 export type DistrictInfo = {
   id: DistrictId
   /** Matches a profile's `location`. */
@@ -51,6 +51,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'poornamarket', name: 'Poorna Market', title: 'POORNA MARKET', kn: 'పూర్ణ మార్కెట్', identity: 'One Town · Market and old streets', accent: '#A24B3E', built: true, places: true },
   { id: 'asilmetta', name: 'Asilmetta', title: 'ASILMETTA', kn: 'అసిల్మెట్ట', identity: 'Junction · Shops, colleges and hotels', accent: '#4C6FA8', built: true, places: true },
   { id: 'dabagardens', name: 'Dabagardens', title: 'DABAGARDENS', kn: 'దాబాగార్డెన్స్', identity: 'Old town · Trade and cinema streets', accent: '#8A6B3F', built: true, places: true },
+  { id: 'pedagantyada', name: 'Pedagantyada', title: 'PEDAGANTYADA', kn: 'పెదగంట్యాడ', identity: 'Industrial · Steel plant township', accent: '#6E7A52', built: true, places: true },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!
