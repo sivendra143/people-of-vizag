@@ -84,7 +84,9 @@ export default function GameClient() {
     // is meant to sit behind, and on a phone that is the difference between the title card appearing
     // and the phone feeling stuck. After load, the world warms into an idle slot and nobody waits.
     let idleId = 0
-    let timer = 0
+    // setTimeout is the DOM's here, but the file is typechecked with the Node globals in scope too,
+    // where it hands back a Timeout object; keep the type honest instead of assuming a number.
+    let timer: ReturnType<typeof setTimeout> | undefined
     const schedule = () => {
       if (w.requestIdleCallback) idleId = w.requestIdleCallback(warm, { timeout: 4000 })
       else timer = setTimeout(warm, 1500)
