@@ -60,8 +60,8 @@
   </section>
 
   <section id="index">
-    <h2>Everyone <span class="count" id="index-count">15</span></h2>
-    <div class="az" id="az"><a href="#today" data-i="1">Chaitanya Rani</a><a href="#today" data-i="2">Domma Apiyamma</a><a href="#today" data-i="14">Farzana Shiek</a><a href="#today" data-i="8">G. Ratna</a><a href="#today" data-i="6">K Srinivas Rao</a><a href="#today" data-i="11">K. Chandran</a><a href="#today" data-i="0">Kommadi</a><a href="#today" data-i="7">Masena</a><a href="#today" data-i="12">Raju Gandiboina</a><a href="#today" data-i="5">Raju Gosala</a><a href="#today" data-i="13">S K Rahim</a><a href="#today" data-i="4">Sahithi Tirumareddy</a><a href="#today" data-i="9">Sayeed Basha</a><a href="#today" data-i="10">Sheikh Zuber</a><a href="#today" data-i="3">Srikakulam Pardes</a></div>
+    <h2>Everyone <span class="count" id="index-count">14</span></h2>
+    <div class="az" id="az"><a href="#today" data-i="1">Chaitanya Rani</a><a href="#today" data-i="2">Domma Apiyamma</a><a href="#today" data-i="14">Farzana Shiek</a><a href="#today" data-i="8">G. Ratna</a><a href="#today" data-i="6">K Srinivas Rao</a><a href="#today" data-i="11">K. Chandran</a><a href="#today" data-i="0">Kommadi (the place)</a><a href="#today" data-i="7">Masena</a><a href="#today" data-i="12">Raju Gandiboina</a><a href="#today" data-i="5">Raju Gosala</a><a href="#today" data-i="13">S K Rahim</a><a href="#today" data-i="4">Sahithi Tirumareddy</a><a href="#today" data-i="9">Sayeed Basha</a><a href="#today" data-i="10">Sheikh Zuber</a><a href="#today" data-i="3">Srikakulam Pardes</a></div>
   </section>
 
   <section class="submit" id="submit">
@@ -97,6 +97,7 @@
   {
     "date": "2026-12-26",
     "name": "Kommadi",
+    "place": true,
     "role": "The 100 Feet Road",
     "area": "Visakhapatnam",
     "story": "Kommadi's 100 Feet Road carries a campus. Gayatri Vidya Parishad College of Engineering, Gayatri Medical College, Jawahar Navodaya Vidyalaya, the APTWSR Gurukulam Prathibha Junior College, Vijayam School and Vishwa Bharathi School all stand along it or just off it.\n\nAround them runs the small economy a college street grows: tiffin and fast-food counters, a bakery, mobile and hardware shops, a supermarket, a cinema, and branches of the State Bank of India, Canara Bank, Union Bank and UCO Bank. The older village is still behind the road, with its own lanes and its temple, and the new campus street runs past it.",
@@ -377,9 +378,12 @@
 
     var sorted = all.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
     $("index").hidden = sorted.length === 0;
-    $("index-count").textContent = sorted.length;
+    // The heading counts people. A place story (Kommadi) is still listed, marked as a place,
+    // so the number and the list say the same thing.
+    $("index-count").textContent = sorted.filter(function (s) { return !s.place; }).length;
     $("az").innerHTML = sorted.map(function (s) {
-      return '<a href="#today" data-i="' + all.indexOf(s) + '">' + s.name + '</a>';
+      return '<a href="#today" data-i="' + all.indexOf(s) + '">' + s.name +
+        (s.place ? ' (the place)' : '') + '</a>';
     }).join("");
   }
 
