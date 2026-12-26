@@ -3,7 +3,7 @@ import { C } from '../../lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony' | 'kommadi' | 'waltair' | 'pmpalem' | 'poornamarket' | 'asilmetta' | 'dabagardens' | 'pedagantyada' | 'malkapuram' | 'ithills' | 'prahaladapuram'
+export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony' | 'kommadi' | 'waltair' | 'pmpalem' | 'poornamarket' | 'asilmetta' | 'dabagardens' | 'pedagantyada' | 'malkapuram' | 'ithills' | 'prahaladapuram' | 'dayalnagar'
 export type DistrictInfo = {
   id: DistrictId
   /** Matches a profile's `location`. */
@@ -55,6 +55,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'malkapuram', name: 'Malkapuram', title: 'MALKAPURAM', kn: 'మల్కాపురం', identity: 'Naval base · Shipyard and old colony', accent: '#55707E', built: true, places: true },
   { id: 'ithills', name: 'IT Hills Junction', title: 'IT HILLS JUNCTION', kn: 'ఐటీ హిల్స్', identity: 'IT corridor · Hills and beach road', accent: '#3F7F8C', built: true, places: true },
   { id: 'prahaladapuram', name: 'Prahaladapuram', title: 'PRAHALADAPURAM', kn: 'ప్రహ్లాదపురం', identity: 'West Vizag · Temples and old colonies', accent: '#8C6E4A', built: true, places: true },
+  { id: 'dayalnagar', name: 'Dayal Nagar', title: 'DAYAL NAGAR', kn: 'దయాల్ నగర్', identity: 'North · Sectors and the beach road', accent: '#4A7C59', built: true, places: true },
 ]
 
 export const districtInfo = (id: DistrictId) => DISTRICTS.find((d) => d.id === id)!
