@@ -22,6 +22,9 @@ const display = localFont({
   ],
   variable: '--font-display',
   display: 'swap',
+  // Not preloaded: three of these six faces are italics the first screen never paints, and a preload
+  // puts all six in the critical path of every visit. The browser fetches a face when text uses it.
+  preload: false,
 })
 
 const body = localFont({
