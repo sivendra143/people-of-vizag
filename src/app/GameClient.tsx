@@ -79,12 +79,23 @@ export default function GameClient() {
       requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number
       cancelIdleCallback?: (id: number) => void
     }
-    if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(warm, { timeout: 2500 })
-      return () => w.cancelIdleCallback?.(id)
+    // Not until the title card has its own bytes. An idle callback with a 2.5 s timeout fires while the
+    // fonts and the still are still coming down, so 1.5 MB of world chunk competes with the screen it
+    // is meant to sit behind, and on a phone that is the difference between the title card appearing
+    // and the phone feeling stuck. After load, the world warms into an idle slot and nobody waits.
+    let idleId = 0
+    let timer = 0
+    const schedule = () => {
+      if (w.requestIdleCallback) idleId = w.requestIdleCallback(warm, { timeout: 4000 })
+      else timer = setTimeout(warm, 1500)
     }
-    const t = setTimeout(warm, 1500)
-    return () => clearTimeout(t)
+    if (document.readyState === 'complete') schedule()
+    else window.addEventListener('load', schedule, { once: true })
+    return () => {
+      w.cancelIdleCallback?.(idleId)
+      clearTimeout(timer)
+      window.removeEventListener('load', schedule)
+    }
   }, [])
   // BootGuard sits beside the dynamic import, not inside it: when the game's chunk is the thing that
   // 404s after a deploy, the guard is what is still running to recover the page.
