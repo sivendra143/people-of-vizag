@@ -37,6 +37,7 @@ const LABELS = {
   pedagantyada: 'PEDAGANTYADA',
   malkapuram: 'MALKAPURAM',
   ithills: 'IT HILLS JUNCTION',
+  prahaladapuram: 'PRAHALADAPURAM',
   araku: 'ARAKU VALLEY',
 } as const
 export type OsmSlug = keyof typeof LABELS
@@ -75,6 +76,7 @@ const LOADERS: Record<OsmSlug, () => Promise<{ default: unknown }>> = {
   pedagantyada: () => import('../pedagantyada/osm.json'),
   malkapuram: () => import('../malkapuram/osm.json'),
   ithills: () => import('../ithills/osm.json'),
+  prahaladapuram: () => import('../prahaladapuram/osm.json'),
   araku: () => import('../araku/osm.json'),
 }
 
