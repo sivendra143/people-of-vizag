@@ -43,6 +43,17 @@ const WATCH_S = (() => {
   return Number.isFinite(n) && n >= 0 ? n : 6
 })()
 
+/** A wire that cannot afford the world in the background. navigator.connection is Chrome-only, so
+ *  where it is missing the old behaviour stands and nothing regresses on a browser that cannot tell. */
+const SLOW_WIRE = (() => {
+  if (typeof navigator === 'undefined') return false
+  const c = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+  if (!c) return false
+  if (c.saveData) return true
+  const t = c.effectiveType ?? ''
+  return t === 'slow-2g' || t === '2g' || t === '3g'
+})()
+
 export default function GameClient() {
   // Mounted from an effect, not from the initial state: the server renders this shell too, and a
   // flag read at module scope differs between the two, which is a hydration mismatch waiting to
@@ -56,7 +67,11 @@ export default function GameClient() {
     const press = setInterval(() => {
       if (bootState.enterRequested) setMountGame(true)
     }, 150)
-    const watch = setTimeout(() => setMountGame(true), WATCH_S * 1000)
+    // On a slow wire the world is not mounted until she presses. The still behind the title is the same
+    // place at the same in-world hour, so nothing looks missing, and 1.7 MB of models and textures stay
+    // off her phone until she asks for them. Fast connections keep the six-second fallback.
+    let watch: ReturnType<typeof setTimeout> | undefined
+    if (!SLOW_WIRE) watch = setTimeout(() => setMountGame(true), WATCH_S * 1000)
     return () => {
       clearInterval(press)
       clearTimeout(watch)
@@ -68,7 +83,8 @@ export default function GameClient() {
   // still gets it, and the WATCH_S fallback would have fetched it anyway. The import is the same
   // specifier as the dynamic() above, so the press joins the fetch already in flight.
   useEffect(() => {
-    if (!DEFER) return
+    // Nothing to warm on a slow wire: the press imports the world directly, behind the loader line.
+    if (!DEFER || SLOW_WIRE) return
     let warmed = false
     const warm = () => {
       if (warmed) return
