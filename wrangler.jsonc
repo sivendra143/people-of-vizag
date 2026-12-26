@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers static assets for the built city. The build writes the whole site to ./out
+  // (scripts/build.sh, STATIC_EXPORT=1), so the Worker has no script of its own: it serves out/.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "people-of-vizag",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
