@@ -1457,6 +1457,12 @@ a.pp-btn:active {
   font-style: normal;
 }
 
+/* On a phone the full words do not fit beside the district plate, and an icon alone said nothing.
+   A short label rides along instead: the full one on a wide screen, "FIND" at 390. */
+.hud-find .hud-find-label-short {
+  display: none;
+}
+
 .find-glass {
   display: inline-block;
   width: 13px;
@@ -3520,6 +3526,10 @@ html.touch .find-chips {
 
   .hud-find .hud-find-label {
     display: none;
+  }
+
+  .hud-find .hud-find-label-short {
+    display: inline;
   }
 
   /* The 64 px that keeps the find block off the pause button is already spent by
@@ -8945,6 +8955,10 @@ body:has(.city) .osm-credit {
 
   .hud-find .hud-find-label {
     display: none;
+  }
+
+  .hud-find .hud-find-label-short {
+    display: inline;
   }
 }
 
