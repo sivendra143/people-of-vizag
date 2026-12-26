@@ -152,7 +152,12 @@ export function Lighting() {
     // shadowed road reads as shaded asphalt rather than as a hole. The sun is untouched, so the
     // key/fill ratio still does the work and nothing goes back to the flat wash the beach had.
     const osmFloor = Math.max(fill, 1.25)
-    hemi.current.intensity = district && isOsmSlug(district) ? osmFloor : fill
+    // The authored beach keeps the cut fill on purpose, and at 0.094 every face the sun does not
+    // hit came out black: a cream wall (#e9e4da) drew as a void, and the dark kerb band across the
+    // sand went with it. The same fix the OSM districts already carry, with a lower floor because
+    // the beach's shadow is authored and still has to read as shadow.
+    const beachFloor = Math.max(fill, 0.5)
+    hemi.current.intensity = district && isOsmSlug(district) ? osmFloor : beachFloor
     rim.current.intensity = lk.rimI * Math.max(0.15, 1 - 0.5 * cloud)
     // the dome closes over: neutral-cool fill, grey bounce, grey fog, and only while there is
     // daylight left to lose, or a grey night would come out lighter than a clear one
