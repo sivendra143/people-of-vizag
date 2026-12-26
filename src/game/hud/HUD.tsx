@@ -182,7 +182,7 @@ export function HUD() {
             aria-label="Find someone in the city"
           >
             <span className="unslant">
-              <span className="find-glass" /> <span className="hud-find-label">FIND SOMEONE</span>{' '}
+              <span className="find-glass" /> <span className="hud-find-label">FIND SOMEONE</span><span className="hud-find-label-short">FIND</span>{' '}
               {!isTouch && <span className="keycap">F</span>}
             </span>
           </button>
