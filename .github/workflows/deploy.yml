@@ -1,0 +1,67 @@
+name: build and deploy
+
+# The deploy. Nothing here runs on its own: it fires only when someone presses Run workflow.
+# It builds the static export with the project's own scripts/build.sh (which refuses a dirty tree,
+# removes out/ first, and stamps out/build.txt and out/build-id.txt with the commit), then publishes
+# out/ to gh-pages. Files the site must not publish are removed first, by name, below.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # The source lives on the working branch, not on gh-pages, which is build output only.
+          ref: feat/people-of-vizag-daily-story
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: install
+        run: npm ci
+
+      - name: build
+        run: sh scripts/build.sh || (echo "---- build log ----"; cat /tmp/build-last.log; exit 1)
+
+      - name: keep what is live now, so a bad deploy can be put back
+        run: |
+          git fetch -q origin gh-pages
+          # force, because the backup branch moves forward with every deploy
+          git push -q --force origin refs/remotes/origin/gh-pages:refs/heads/deploy-backup
+
+      - name: hold back what is not published
+        run: |
+          rm -rf out/bangalore out/people/shortlist
+          rm -f out/people/README.md out/people/reference.md out/people/share-bangalore.png
+          rm -f out/maptest.html out/svtest.html
+          # This workflow lives on gh-pages, which this job replaces, so carry it across from the
+          # branch being replaced rather than from the source tree.
+          git fetch -q origin gh-pages
+          mkdir -p out/.github/workflows
+          git show FETCH_HEAD:.github/workflows/deploy.yml > out/.github/workflows/deploy.yml
+
+      - name: publish to gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          git init -q
+          git checkout -q -b gh-pages
+          git config user.name "People of Vizag build"
+          git config user.email "build@users.noreply.github.com"
+          git add -A
+          git commit -qm "build ${GITHUB_SHA::7}"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
+          echo "published $(git rev-parse --short HEAD) to gh-pages"
