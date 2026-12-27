@@ -12,6 +12,8 @@ import { applySurfaceKind, surfaceKind } from '../materials'
  * chunk is small, everything behind the camera or outside the sun's shadow box is
  * skipped instead of drawn every frame.
  */
+const PIECES_PER_FRAME = 900 // pieces copied per frame before yielding; ~4 ms of work each slice
+const GROUPS_PER_FRAME = 24 // merged groups per frame (a merge is heavier than a copy)
 const CHUNK = 240 // metres: bigger chunks mean fewer merged meshes and fewer draws, at the cost of drawing more of the street when only part of it is in view
 
 /**
@@ -56,18 +58,35 @@ export function StaticMerge({ children }: { children: ReactNode }) {
 
   useLayoutEffect(() => {
     const t0 = performance.now()
-    try { performance.mark('merge:bake:start') } catch {}
     const root = ref.current
-    root.updateMatrixWorld(true)
-    const inv = root.matrixWorld.clone().invert()
-    const tmp = new THREE.Matrix4()
-    const groups = new Map<string, { mat: THREE.Material; cast: boolean; geos: THREE.BufferGeometry[] }>()
-    const sources: THREE.Object3D[] = []
+    // The bake is hundreds of milliseconds of synchronous work: on a district swap that is a frozen
+    // screen the user reads as a hang. It is sliced across frames instead, so the loader keeps
+    // animating and the page keeps answering while the pieces are copied and merged.
+    let cancelled = false
+    const out: THREE.Mesh[] = []
+    const retired: THREE.Object3D[] = []
+    const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
 
-    root.traverse((o) => {
-      const m = o as THREE.Mesh
-      if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh || (m as THREE.SkinnedMesh).isSkinnedMesh) return
-      if (Array.isArray(m.material) || m.userData.noMerge) return
+    const run = async () => {
+      try { performance.mark('merge:bake:start') } catch {}
+      root.updateMatrixWorld(true)
+      const inv = root.matrixWorld.clone().invert()
+      const tmp = new THREE.Matrix4()
+      const groups = new Map<string, { mat: THREE.Material; cast: boolean; geos: THREE.BufferGeometry[] }>()
+      const sources: THREE.Object3D[] = []
+
+      const candidates: THREE.Mesh[] = []
+      root.traverse((o) => {
+        const m = o as THREE.Mesh
+        if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh || (m as THREE.SkinnedMesh).isSkinnedMesh) return
+        if (Array.isArray(m.material) || m.userData.noMerge) return
+        candidates.push(m)
+      })
+
+      let sliced = 0
+      for (const m of candidates) {
+      if (cancelled) return
+      if (Array.isArray(m.material)) continue // already filtered when collected; keeps the narrow here
       m.geometry.boundingSphere ?? m.geometry.computeBoundingSphere()
       const center = m.geometry.boundingSphere!.center.clone().applyMatrix4(m.matrixWorld)
       // huge pieces (ground, roads) stay whole; everything else goes to its map chunk
@@ -111,10 +130,13 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       }
       g.geos.push(geo)
       sources.push(m)
-    })
+      if (++sliced % PIECES_PER_FRAME === 0) await nextFrame()
+      }
+      if (cancelled) return
 
-    const out: THREE.Mesh[] = []
+    let mergedGroups = 0
     for (const g of groups.values()) {
+      if (cancelled) return
       const hasColor = g.geos.every((x) => x.getAttribute('color'))
       // a window's own lit threshold travels with the merged geometry; a piece that has none gets 1.0
       // (dark), so a room material can never light a window that never asked to be lit
@@ -151,13 +173,16 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       mesh.receiveShadow = true
       mesh.matrixAutoUpdate = false
       out.push(mesh)
+      if (++mergedGroups % GROUPS_PER_FRAME === 0) await nextFrame()
     }
+    if (cancelled) return
 
+    if (cancelled) return
     try {
       performance.mark('merge:bake:end')
       performance.measure('merge:bake', 'merge:bake:start', 'merge:bake:end')
       const W = window as unknown as { __phase?: unknown[] }
-      ;(W.__phase ??= []).push({ n: 'merge:bake', ms: Math.round(performance.now() - t0), baked: sources.length, out: out.length })
+      ;(W.__phase ??= []).push({ n: 'merge:bake', ms: Math.round(performance.now() - t0), baked: sources.length, out: out.length, frames: Math.ceil(sliced / PIECES_PER_FRAME) + Math.ceil(out.length / GROUPS_PER_FRAME) })
     } catch {}
     // Retire the originals. Any branch made ONLY of merged pieces is hidden and dropped
     // from per-frame matrix updates as a whole — otherwise three.js still walks ~13k
@@ -172,7 +197,6 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       return all
     }
     done(root)
-    const retired: THREE.Object3D[] = []
     root.traverse((o) => {
       if (o !== root && merged.has(o) && (o.parent === root || !merged.has(o.parent!))) retired.push(o)
     })
@@ -181,8 +205,13 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       o.matrixWorldAutoUpdate = false
     }
     for (const s of sources) s.matrixAutoUpdate = false
+    if (cancelled) return
     setMerged(out)
+    }
+
+    void run()
     return () => {
+      cancelled = true
       for (const o of retired) {
         o.visible = true
         o.matrixWorldAutoUpdate = true
