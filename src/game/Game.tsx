@@ -410,6 +410,7 @@ function SceneAudit() {
             one.side = THREE.DoubleSide
           }
         })
+        rc.camera = camera
         const hits = rc.intersectObjects(scene.children, true)
         const h = hits[0]
         if (h) {
@@ -654,7 +655,8 @@ function PickHook() {
     ;(window as unknown as { __pick?: (x: number, y: number) => unknown }).__pick = (x: number, y: number) => {
       const rc = new THREE.Raycaster()
       rc.setFromCamera(new THREE.Vector2(x, y), camera)
-      const hits = rc.intersectObjects(scene.children, true).slice(0, 4)
+      rc.camera = camera
+        const hits = rc.intersectObjects(scene.children, true).slice(0, 4)
       return hits.map((h) => {
         const m = h.object as THREE.Mesh
         const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.MeshStandardMaterial | undefined
@@ -1057,7 +1059,8 @@ function SightHook() {
       dir.normalize()
       // Stop short of the board itself, so its own face is not counted as an obstruction.
       const rc = new THREE.Raycaster(from, dir, 0.2, len - 0.7)
-      const hits = rc.intersectObjects(scene.children, true)
+      rc.camera = camera
+        const hits = rc.intersectObjects(scene.children, true)
       for (const h of hits) {
         const m = h.object as THREE.Mesh
         const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.MeshStandardMaterial | undefined
