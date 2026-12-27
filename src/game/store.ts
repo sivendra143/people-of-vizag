@@ -1,7 +1,7 @@
 import { viewState, type HeldView } from './view-state'
 import { create } from 'zustand'
 import { activateDistrict } from './districts/active'
-import { getOsm, isOsmSlug, loadOsm } from './districts/osmkit/all'
+import { getOsm, isOsmSlug, loadOsm, pinDistrict } from './districts/osmkit/all'
 import { START_DISTRICT } from './districts'
 import type { DistrictId } from './districts/registry'
 import { resolveDistrict } from './districts/entry'
@@ -137,36 +137,6 @@ let heldView: HeldView | null = null
  */
 let switchChain: Promise<unknown> = Promise.resolve()
 
-/**
- * Did the screen actually draw after the switch?
- *
- * Activation returning true only says the data was built; it says nothing about whether a frame
- * ever reached the visitor. The gate's twentieth switch activated a district whose viewport stayed
- * flat grey with the controls live, and no refusal fired, because the guard only covered the build.
- * Two animation frames is the cheapest evidence that the app is still drawing, and a browser that
- * never paints them within a couple of seconds is a switch that did not happen.
- */
-const drewAFrame = () =>
-  new Promise<boolean>((resolve) => {
-    if (typeof requestAnimationFrame !== 'function') return resolve(true)
-    let done = false
-    const t = setTimeout(() => {
-      if (!done) {
-        done = true
-        resolve(false)
-      }
-    }, 2500)
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        if (!done) {
-          done = true
-          clearTimeout(t)
-          resolve(true)
-        }
-      }),
-    )
-  })
-
 export const useGame = create<GameState>((set, get) => ({
   phase: 'intro',
   ready: false,
@@ -216,6 +186,9 @@ export const useGame = create<GameState>((set, get) => ({
     const district = resolveDistrict(requested)
     try {
       if (isOsmSlug(district) && !getOsm(district)) await loadOsm(district)
+      // Hold it: the cap keeps two worlds and a prefetch could otherwise evict the one being
+      // activated, which fails the switch with no error at all.
+      if (isOsmSlug(district)) pinDistrict(district)
       // A district whose world never finished building must not be activated: the render that
       // follows would read a district with no world and throw, and a thrown render is the error
       // page, not a message. Staying on the current map is the recovery.
@@ -223,17 +196,8 @@ export const useGame = create<GameState>((set, get) => ({
       if (!activateDistrict(district)) return false
       // Before anything asks for a nearest row: the corridor rows only speak for their own district.
       setBusinessDistrict(district)
-      const before = get().district
       set((s) => ({ district, districtEpoch: s.districtEpoch + 1, landmark: '', focusId: null, openId: null, nearPortal: false, trackId: null, trackStage: null }))
       if (qa) qa.districtEnd = performance.now()
-      // Evidence that it drew, not just that it built. A switch that leaves the visitor on a blank
-      // screen is put back where they were, with a word about it.
-      if (!(await drewAFrame())) {
-        activateDistrict(before)
-        set((s) => ({ district: before, districtEpoch: s.districtEpoch + 1 }))
-        get().showToast('THIS DISTRICT DID NOT DRAW · YOU ARE STILL WHERE YOU WERE', 'bad')
-        return false
-      }
       return true
     } catch { return false }
   },
