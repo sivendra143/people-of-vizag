@@ -724,7 +724,7 @@ export function Places() {
     ;(window as unknown as { __rowprobe?: unknown }).__rowprobe = out
     // The numbers the dock shows, dumped with the rows so the two can never be read apart.
     ;(window as unknown as { __rowprobeCounts?: unknown }).__rowprobeCounts = {
-      walkable: out.filter((r) => r.ok).length,
+      walkable: out.filter((r) => r.walkable).length,
       total: out.length,
       dock: `${walkable} OF ${rows.length}`,
     }
