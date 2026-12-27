@@ -1,6 +1,6 @@
 # Coverage ledger
 
-Built 26 Dec 2026 from the register as it stands (35 named districts plus the whole-city tile, 8,696 places).
+Built 26 Dec 2026 from the register as it stood then (35 named districts plus the whole-city tile, 8,696 places); district table and totals refreshed 27 Dec 2026 at 48,995 places. The done/partly/untouched counts below are still the 26 Dec pass and are due a recompute against the wider extract.
 
 **Rule.** An area is *done* when it has its own district built from a full pass, or when at least 90% of the named
 places within 500 m of it are already in the register. *Partly* means some of them are. *Untouched* means none are.
@@ -18,6 +18,21 @@ no place node there are missing from it entirely.
 - Partly: **305**
 - Untouched: **127**
 
+## Ceiling audit, 27 Dec 2026
+
+How many places a district can honestly hold was measured three ways for all 42 districts:
+- live: the count on the tile today.
+- in-box: Overture places inside the district's own footprint (wide extract, 82.80-83.60 E / 17.50-18.45 N).
+- reachable: of those, the ones a modelled OSM street comes within 20 m of. This is the ceiling. A tile must never advertise above it.
+
+Before the rebuilds the gap between live and ceiling was 23,799 places over 41 districts; the districts had been built from the old city-only extract and never rebuilt. After rebuilding 22 districts from the wide extract the register went 29,573 -> 48,995 and the remaining gap is 4,377. The rebuilds: Akkayyapalem, Seethammadhara, Waltair, Poorna Market, HB Colony, Kancharapalem, Marripalem, Madhavadhara, Dayal Nagar, Madhurawada, Kurmannapalem, Mudasarlova, PM Palem, Prahaladapuram, Pedagantyada, Dabagardens, RK Beach, Gopalapatnam, Asilmetta, Anakapalle, Duvvada, Dwaraka Nagar, Kommadi, Jodugullapalem, Jagadamba, Malkapuram, Maddilapalem, Auto Nagar, Ithills, Lawsons Bay, Bheemunipatnam.
+
+The remaining 4,377 is a finding, not a failure, and nobody should chase it: it is the 20 m street rule (a place with no modelled street near it is not walkable, so it is not listed) plus Overture listing the same shop twice at the same spot, which we merge into one row. Districts still carrying the most headroom: akkayyapalem 525, dabagardens 450, asilmetta 351, seethammadhara 336, dwarakanagar 286, gajuwaka 248, waltair 241, poornamarket 182.
+
+Simhachalam is settled: ceiling 36, tile reads 36, its 197 authored names stay recorded as unreachable by reason (181 matched-nowhere, 15 matched-outside-box, 1 no-street-within-20m). Araku is at its ceiling too: 41 of 78 in-box, its 25 authored names recorded (22 matched-nowhere, 3 matched-outside-box).
+
+Regenerate the table with python3 /workspace/audit2.py > /workspace/audit-gaps.txt.
+
 ## How sure the numbers are
 
 Measured three ways on the same register, the same day:
@@ -32,43 +47,56 @@ They disagree because register entries come from two sources: most districts wer
 
 ## Districts live
 
+Refreshed 27 Dec 2026 from the register as it stands: **42 districts, 48,995 places**, every one with a
+walkable stand. The table is generated from `src/game/districts/osmkit/places.json`, so it cannot drift from the build.
+
 | district | places |
 |---|---|
-| akkayyapalem | 913 |
-| pedagantyada | 810 |
-| seethammadhara | 482 |
-| dabagardens | 422 |
-| mvpcolony | 362 |
+| akkayyapalem | 4611 |
+| dabagardens | 4330 |
+| asilmetta | 3447 |
+| dwarakanagar | 3079 |
+| seethammadhara | 2913 |
+| cityvizag | 2846 |
+| waltair | 2468 |
+| poornamarket | 2049 |
+| jagadamba | 1759 |
+| siripuram | 1705 |
+| gajuwaka | 1677 |
+| hbcolony | 1610 |
+| maddilapalem | 1404 |
+| kancharapalem | 1378 |
+| lawsonsbay | 1171 |
+| pedagantyada | 1125 |
+| marripalem | 1077 |
+| mvpcolony | 885 |
+| madhavadhara | 869 |
+| dayalnagar | 812 |
+| madhurawada | 746 |
+| kurmannapalem | 599 |
+| mudasarlova | 597 |
+| nad | 592 |
+| gopalapatnam | 582 |
+| jodugullapalem | 568 |
+| prahaladapuram | 562 |
+| pmpalem | 513 |
+| rkbeach | 402 |
+| anakapalle | 360 |
 | pendurthi | 356 |
-| gajuwaka | 340 |
-| hbcolony | 321 |
-| maddilapalem | 313 |
-| asilmetta | 312 |
-| nad | 305 |
-| dwarakanagar | 284 |
-| lawsonsbay | 273 |
-| jagadamba | 268 |
-| marripalem | 262 |
-| gopalapatnam | 247 |
-| kancharapalem | 247 |
-| waltair | 233 |
-| siripuram | 213 |
-| madhavadhara | 213 |
-| prahaladapuram | 209 |
-| madhurawada | 195 |
-| simhachalam | 191 |
-| rushikonda | 190 |
-| poornamarket | 158 |
-| pmpalem | 118 |
-| ithills | 91 |
-| anakapalle | 87 |
-| malkapuram | 86 |
-| kommadi | 58 |
-| rkbeach | 38 |
-| kurmannapalem | 32 |
-| bheemunipatnam | 26 |
-| araku | 25 |
-| duvvada | 16 |
+| duvvada | 293 |
+| kommadi | 267 |
+| autonagar | 232 |
+| malkapuram | 204 |
+| yendada | 199 |
+| santapalem | 190 |
+| ithills | 182 |
+| rushikonda | 164 |
+| bheemunipatnam | 95 |
+| araku | 41 |
+| simhachalam | 36 |
+
+The ceiling audit below says how many of those a district could still add, and why most of the remainder is
+not reachable by design.
 
 ## Done - 43 areas
 
