@@ -867,7 +867,6 @@ export function Player() {
         {
           rc.set(v.head, v.dir)
           rc.far = want + 0.4
-          rc.camera = camera
           const bh = rc.intersectObjects(scene.children, true).filter((h) => !self(h.object))
           boomClear.current = bh.length ? Math.max(0.35, bh[0].distance - 0.25) : want + 0.4
         }
@@ -891,7 +890,6 @@ export function Player() {
           const len = v.wish.length()
           rc.set(v.goal, v.wish.divideScalar(len))
           rc.far = len - 0.15
-          rc.camera = camera
           const hits = rc.intersectObjects(scene.children, true).filter((h) => !self(h.object))
           occ.current = { n: hits.length, d: hits[0] ? +hits[0].distance.toFixed(2) : null, name: hits[0] ? (hits[0].object.name || hits[0].object.type) + '@' + hits[0].point.y.toFixed(2) : '', posY: +s.pos.y.toFixed(2), groundY: +active.def.ground(s.pos.x, s.pos.z).toFixed(2), camY: +v.goal.y.toFixed(2) }
           if (!hits.length) break
@@ -937,7 +935,6 @@ export function Player() {
           const r2 = new THREE.Raycaster()
           r2.setFromCamera(new THREE.Vector2(0, -0.25), camera)
           r2.far = 40
-          r2.camera = camera
           const hs = r2.intersectObjects(scene.children, true).slice(0, 3)
           ;(window as unknown as { __cut?: unknown }).__cut = hs.map((h) => {
             const mm = (h.object as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined
