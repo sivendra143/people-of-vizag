@@ -14,7 +14,7 @@ import { dockLabel } from './dockLabel'
 import { player } from '../people/bodies'
 import { active, getDistrict, planArrival, walkable as walkableAt, sightClear, setQaRoadGate } from '../districts/active'
 import standsRaw from '../districts/osmkit/stands.json'
-import { districtStands, generatedStand } from './standTable'
+import { districtStands, generatedStand, setDistrictBounds } from './standTable'
 import { ensureTile } from '../districts/tiles'
 import { ensureExtraPlaces, extraPlaces } from '../placeIndex'
 import { pendingMove } from '../player/input'
@@ -301,6 +301,22 @@ export function Places() {
   }, [])
   const listRaw = (places as Record<string, { n: string; w: boolean; c?: string }[]>)[district]
   const list = listRaw ?? []
+  // The district's own footprint, from the positions of the places it lists. The stand loader uses it
+  // to tell a stand of this district from one filed under another; without it the loader falls back
+  // to a 1.5 km radius, which in a rebuilt district deletes good stands at the edge.
+  if (list.length) {
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity
+    for (const p of list) {
+      const x = (p as { x?: number }).x
+      const z = (p as { z?: number }).z
+      if (!Number.isFinite(x) || !Number.isFinite(z)) continue
+      if ((x as number) < minX) minX = x as number
+      if ((x as number) > maxX) maxX = x as number
+      if ((z as number) < minZ) minZ = z as number
+      if ((z as number) > maxZ) maxZ = z as number
+    }
+    if (Number.isFinite(minX) && Number.isFinite(maxX)) setDistrictBounds(district, { minX, maxX, minZ, maxZ })
+  }
   const lm = (landmarks as Record<string, string[]>)[district] ?? []
   // Under pointer lock a click never reaches the HUD, so the panel needs a key of its own.
   // The shop rows resolve through businesses(), which is empty until loadPlots() has imported the
