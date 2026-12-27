@@ -94,6 +94,27 @@ const LOADERS: Record<OsmSlug, () => Promise<{ default: unknown }>> = {
 
 type Built = ReturnType<typeof makeOsmDistrict>
 const loaded = new Map<string, Built>()
+/**
+ * How many built worlds stay in memory.
+ *
+ * Every district ever visited used to be kept forever so a return would be instant, and the price
+ * was a tab that got fatter and slower with every switch: measured on 9b4b1c9, six switches took
+ * 17.0 s, 34.2 s, 57.8 s, 67.0 s, 82.5 s and 59.0 s while the heap climbed from 264 MB to 610 MB and
+ * never came back down. Keeping the district on screen and the one before it covers the only case
+ * that matters (going back where you came from); everything older is rebuilt on demand.
+ */
+const MAX_RESIDENT = 2
+const resident: string[] = []
+function remember(slug: string, built: Built) {
+  loaded.set(slug, built)
+  const at = resident.indexOf(slug)
+  if (at >= 0) resident.splice(at, 1)
+  resident.push(slug)
+  while (resident.length > MAX_RESIDENT) {
+    const gone = resident.shift()
+    if (gone) loaded.delete(gone)
+  }
+}
 export const getOsm = (slug: string) => loaded.get(slug)
 /**
  * The download in flight, per slug. A prefetch and a tap used to start two imports of the same chunk
@@ -144,6 +165,6 @@ export async function loadOsm(slug: string): Promise<void> {
         ? (await import('../jagadamba/zone')).JAGADAMBA_ZONE
         : undefined
   if (qa) qa.osmMakeStart = performance.now()
-  loaded.set(slug, makeOsmDistrict(slug as DistrictId, m.default, LABELS[slug], zone))
+  remember(slug, makeOsmDistrict(slug as DistrictId, m.default, LABELS[slug], zone))
   if (qa) qa.osmMakeEnd = performance.now()
 }
