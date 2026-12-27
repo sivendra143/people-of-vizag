@@ -40,8 +40,8 @@ describe('dockLabel', () => {
     expect(dockLabel(43, 82, true)).toBe('43 OF 82 WALKABLE')
   })
 
-  it('shows a visitor how many of how many', () => {
-    expect(dockLabel(43, 82, false)).toBe('43 OF 82')
+  it('names what the denominator is, so it cannot read as a city total', () => {
+    expect(dockLabel(43, 82, false)).toBe('43 OF 82 LISTED')
   })
 
   it('never claims a fraction is all walkable without saying so', () => {
