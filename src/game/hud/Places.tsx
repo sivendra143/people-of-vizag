@@ -41,6 +41,9 @@ function whyUnreachable(district: string, name: string): string | null {
 }
 const standKey = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '')
 /** The authored stand point for a row, or null when the row has none. */
+// How far a name match may sit from the row's own stand and still be that row's place.
+const MATCH_RADIUS = 300
+
 function standFor(district: string, name: string): Stand | null {
   const s = districtStands(district, STANDS[district])?.[standKey(name)]
   if (s && Number.isFinite(s.x) && Number.isFinite(s.z)) return s
@@ -448,10 +451,19 @@ export function Places() {
     // branches, one distance and one bearing. A real spelling difference is a couple of words, not
     // half the name, so the shorter key has to be at least three quarters of the longer one.
     const near = (a: string, b: string) => Math.min(a.length, b.length) / Math.max(a.length, b.length) >= 0.75
-    return (
+    const hit =
       all.find((b) => key(b.name) === k) ??
       all.find((b) => key(b.name).length > 4 && near(k, key(b.name)) && (k.startsWith(key(b.name)) || key(b.name).startsWith(k)))
-    )
+    // A name is not a place. "HDFC Bank ATM" matched a same-named branch on the other side of the
+    // city, so the row carried a position 7 km from its own stand: the arrival refused it and the
+    // list still offered the walk, which sent a visitor across Vizag. A match is this row's place
+    // only if it stands near the row's own stand point; a name that resolves 7 km away is not a
+    // match at all. A row with no stand keeps the name match, because there is nothing to measure
+    // it against, and that row's own walk verdict still decides whether it is offered.
+    if (!hit) return undefined
+    const st = standFor(district, n)
+    if (!st) return hit
+    return Math.hypot(hit.x - st.x, hit.z - st.z) <= MATCH_RADIUS ? hit : undefined
   }
   // A record that publishes a coordinate for the named place is a position, and a row with no position
   // was the only thing keeping 13 of these places off the map. This is not a derivation: the numbers are
@@ -1185,7 +1197,11 @@ export function Places() {
                     : st && Number.isFinite(st.px) && Number.isFinite(st.pz)
                       ? { x: st.px as number, z: st.pz as number }
                       : null
-              if (!tgt) return inner
+              // A coordinate is not a walk. A row the arrival refuses used to keep its Go button and
+              // its distance, so a tap set a waypoint to that row's stand - 7 km across the city for
+              // a row matched to a same-named shop. The dock already holds this verdict, so the
+              // button and its distance appear only where the row actually walks.
+              if (!tgt || walkMap.get(row.n) !== true) return inner
               return (
                 <div
                   className="places-item"
