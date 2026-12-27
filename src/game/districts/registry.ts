@@ -3,7 +3,7 @@ import { C } from '../../lib/palette'
 // The districts of the city (CLAUDE.md Phase 6). Built one at a time —
 // unbuilt districts show as "coming soon" at the portal.
 
-export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'santapalem' | 'jodugullapalem' | 'yendada' | 'autonagar' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony' | 'kommadi' | 'waltair' | 'pmpalem' | 'poornamarket' | 'asilmetta' | 'dabagardens' | 'pedagantyada' | 'malkapuram' | 'ithills' | 'prahaladapuram' | 'dayalnagar'
+export type DistrictId = 'koramangala' | 'hsr' | 'bellandur' | 'whitefield' | 'domlur' | 'rkbeach' | 'jagadamba' | 'rushikonda' | 'lawsonsbay' | 'araku' | 'mvpcolony' | 'maddilapalem' | 'nad' | 'siripuram' | 'dwarakanagar' | 'gajuwaka' | 'simhachalam' | 'cityvizag' | 'gopalapatnam' | 'seethammadhara' | 'santapalem' | 'jodugullapalem' | 'yendada' | 'mudasarlova' | 'autonagar' | 'madhurawada' | 'kancharapalem' | 'akkayyapalem' | 'pendurthi' | 'kurmannapalem' | 'duvvada' | 'anakapalle' | 'bheemunipatnam' | 'madhavadhara' | 'marripalem' | 'hbcolony' | 'kommadi' | 'waltair' | 'pmpalem' | 'poornamarket' | 'asilmetta' | 'dabagardens' | 'pedagantyada' | 'malkapuram' | 'ithills' | 'prahaladapuram' | 'dayalnagar'
 export type DistrictInfo = {
   id: DistrictId
   /** Matches a profile's `location`. */
@@ -37,6 +37,7 @@ export const DISTRICTS: DistrictInfo[] = [
   { id: 'santapalem', name: 'Santapalem', title: 'SANTAPALEM', kn: 'సంతపాలెం', identity: 'Central city · Streets and shops', accent: '#6B5B95', built: true, places: true },
   { id: 'jodugullapalem', name: 'Jodugullapalem', title: 'JODUGULLAPALEM', kn: 'జోడుగుళ్ళపాలెం', identity: 'Harbour · Fishing village', accent: '#2F6F6B', built: true, places: true },
   { id: 'yendada', name: 'Yendada', title: 'YENDADA', kn: 'యెండాడ', identity: 'North coast · Colleges and the college road', accent: '#4C7A5A', built: true, places: true },
+  { id: 'mudasarlova', name: 'Mudasarlova', title: 'MUDASARLOVA', kn: 'ముదసర్లోవ', identity: 'West city · Reservoir and colonies', accent: '#3F6E7A', built: true, places: true },
   { id: 'autonagar', name: 'Auto Nagar', title: 'AUTO NAGAR', kn: 'ఆటో నగర్', identity: 'West city · Workshops and depots', accent: '#8A5A2B', built: true, places: true },
   { id: 'madhurawada', name: 'Madhurawada', title: 'MADHURAWADA', kn: 'మధురవాడ', identity: 'North city · IT corridor and colleges', accent: '#3D6B8C', built: true, places: true },
   { id: 'kancharapalem', name: 'Kancharapalem', title: 'KANCHARAPALEM', kn: 'కంచరపాలెం', identity: 'Old town · Railway colony and markets', accent: '#7A5C2E', built: true, places: true },
