@@ -125,6 +125,19 @@ export const getOsm = (slug: string) => loaded.get(slug)
  */
 const inflight = new Map<string, Promise<unknown>>()
 
+/**
+ * Hold a district in memory while it is being activated. The cap keeps two worlds; without this the
+ * one being switched to could be evicted between its load and its activation by a prefetch of
+ * another, and the switch would then fail silently - the visitor stays where they were with no error.
+ */
+export function pinDistrict(slug: string) {
+  const at = resident.indexOf(slug)
+  if (at >= 0) {
+    resident.splice(at, 1)
+    resident.push(slug)
+  }
+}
+
 export async function prefetchOsm(slug: string): Promise<void> {
   if (!isOsmSlug(slug) || loaded.has(slug)) return
   let p = inflight.get(slug)
