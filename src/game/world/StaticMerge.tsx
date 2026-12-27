@@ -98,8 +98,13 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       let sliced = 0
       let sliceStart = performance.now()
       let bakedFrames = 0
+      // Draw nothing while the bake runs. The warp overlay covers the screen during a switch, and
+      // the unmerged scene costs about 1.7 s a frame: with the bake sliced, every frame between
+      // slices was drawing 13,842 meshes, which is why slicing alone made the switch slower
+      // (40.6 s against 18.1 s) instead of smoother.
+      root.visible = false
       for (const m of candidates) {
-      if (cancelled) return
+      if (cancelled) { root.visible = true; return }
       if (Array.isArray(m.material)) continue // already filtered when collected; keeps the narrow here
       m.geometry.boundingSphere ?? m.geometry.computeBoundingSphere()
       const center = m.geometry.boundingSphere!.center.clone().applyMatrix4(m.matrixWorld)
@@ -150,7 +155,7 @@ export function StaticMerge({ children }: { children: ReactNode }) {
         bakedFrames++
       }
       }
-      if (cancelled) return
+      if (cancelled) { root.visible = true; return }
 
     let mergedGroups = 0
     for (const g of groups.values()) {
@@ -227,8 +232,9 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       o.matrixWorldAutoUpdate = false
     }
     for (const s of sources) s.matrixAutoUpdate = false
-    if (cancelled) return
+    if (cancelled) { root.visible = true; return }
     setMerged(out)
+    root.visible = true
     }
 
     void run()
