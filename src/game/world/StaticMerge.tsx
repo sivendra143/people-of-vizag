@@ -65,6 +65,11 @@ export function StaticMerge({ children }: { children: ReactNode }) {
     let cancelled = false
     const out: THREE.Mesh[] = []
     const retired: THREE.Object3D[] = []
+    // Every kit piece this bake consumed. Held out here so the cleanup can dispose their GPU
+    // resources when the district leaves: they are built with useMemo and passed as props, so
+    // React-three-fiber never disposes them itself. Measured on 36b6bcb, a district unmounting
+    // left about 3300 geometries allocated on the GPU with nothing in the scene pointing at them.
+    const sources: THREE.Object3D[] = []
     const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
 
     const run = async () => {
@@ -73,7 +78,6 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       const inv = root.matrixWorld.clone().invert()
       const tmp = new THREE.Matrix4()
       const groups = new Map<string, { mat: THREE.Material; cast: boolean; geos: THREE.BufferGeometry[] }>()
-      const sources: THREE.Object3D[] = []
 
       const candidates: THREE.Mesh[] = []
       root.traverse((o) => {
@@ -217,6 +221,22 @@ export function StaticMerge({ children }: { children: ReactNode }) {
         o.matrixWorldAutoUpdate = true
       }
       out.forEach((m) => m.geometry.dispose())
+      // The world is gone by now, so nothing can still be drawing these. Shared kit geometries and
+      // materials are module-level, and disposing one only frees its GPU buffers: three uploads it
+      // again the next time another district uses it, which costs a re-upload rather than a break.
+      for (const o of sources) {
+        const m = o as THREE.Mesh
+        if (!m.isMesh) continue
+        m.geometry?.dispose()
+        const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : []
+        for (const mat of mats) {
+          for (const value of Object.values(mat as unknown as Record<string, unknown>)) {
+            if (value && (value as THREE.Texture).isTexture) (value as THREE.Texture).dispose()
+          }
+          mat.dispose()
+        }
+      }
+      sources.length = 0
     }
   }, [])
 
