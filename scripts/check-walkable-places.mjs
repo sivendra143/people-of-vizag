@@ -33,7 +33,13 @@ const FLOOR = { rkbeach: 10, recorded: '2026-12-14', listedNames: 16 }
 
 const key = (v) => v.toLowerCase().replace(/[^a-z0-9]+/g, '')
 const unreachable = stands._unreachable ?? {}
-const districts = Object.keys(stands).filter((d) => !d.startsWith('_'))
+// Every district that has places or landmarks must be checked, not only the ones that happen to
+// have a stands entry: a district with places and no stands is the worst case, not an exempt one.
+const districts = [...new Set([
+  ...Object.keys(stands).filter((d) => !d.startsWith('_')),
+  ...Object.keys(places).filter((d) => !d.startsWith('_')),
+  ...Object.keys(landmarks).filter((d) => !d.startsWith('_')),
+])].sort()
 
 const missing = []
 const shared = []
