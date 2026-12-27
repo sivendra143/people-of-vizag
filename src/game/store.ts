@@ -74,6 +74,8 @@ type GameState = {
   /** Business panel: a row id, or the words on a shopfront's board when there is no row. */
   business: { id?: string; sign?: string; category?: string; unplaced?: boolean } | null
   setDistrict: (d: DistrictId) => Promise<boolean>
+  /** The work behind setDistrict, serialised by the chain above; not for callers. */
+  switchTo: (d: DistrictId) => Promise<boolean>
   setPortalOpen: (open: boolean) => void
   setCityOpen: (open: boolean) => void
   setNearPortal: (near: boolean) => void
@@ -123,6 +125,17 @@ const releaseMouse = () => {
 // The view captured when a card opens, restored when it closes. Module-level because the capture must
 // happen in the same tick as the open, not in the card's mount, which is a frame or two later.
 let heldView: HeldView | null = null
+/**
+ * One district switch at a time.
+ *
+ * Two switches in flight used to race: the second tap started its own load while the first was
+ * still building, both called activateDistrict, and the render after the second activation threw
+ * inside React. The app was replaced by the framework's error page and stayed dead - the gate
+ * reproduced it from RK Beach with a 1.5 s and a 0.37 s gap between taps. A switch now waits for
+ * the one before it, so the screen is only ever handed to a district whose build has finished, and
+ * a switch that fails leaves the visitor on the map they were already standing on.
+ */
+let switchChain: Promise<unknown> = Promise.resolve()
 
 export const useGame = create<GameState>((set, get) => ({
   phase: 'intro',
@@ -160,7 +173,12 @@ export const useGame = create<GameState>((set, get) => ({
   business: null,
   /** The height the landmark panel had when it handed over, so the shop card does not snap shorter. */
   businessMinH: 0,
-  setDistrict: async (requested) => {
+  setDistrict: (requested) => {
+    const run = switchChain.then(() => get().switchTo(requested))
+    switchChain = run.catch(() => undefined)
+    return run
+  },
+  switchTo: async (requested) => {
     // QA: the press path, stamped so a performance run can attribute the seconds. __t is read by
     // the screenshot rig only; nothing in the app depends on it.
     const qa = typeof window !== 'undefined' ? (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {}) : null
@@ -168,6 +186,10 @@ export const useGame = create<GameState>((set, get) => ({
     const district = resolveDistrict(requested)
     try {
       if (isOsmSlug(district) && !getOsm(district)) await loadOsm(district)
+      // A district whose world never finished building must not be activated: the render that
+      // follows would read a district with no world and throw, and a thrown render is the error
+      // page, not a message. Staying on the current map is the recovery.
+      if (isOsmSlug(district) && !getOsm(district)) return false
       if (!activateDistrict(district)) return false
       // Before anything asks for a nearest row: the corridor rows only speak for their own district.
       setBusinessDistrict(district)
