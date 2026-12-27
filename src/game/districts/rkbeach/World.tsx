@@ -2342,6 +2342,17 @@ export const RKBeachWorld = memo(function RKBeachWorld() {
   // first render of the district: the gap between this mark and scene:ready is geometry, materials
   // and the first drawn frames. Marked once, after the first commit - a mark during render fired on
   // every render, so the boot timeline carried three of them.
+  // Release what this world put on the GPU when it goes away. The texture cache is module-level, so
+  // without this a switch back into this district mounts on top of textures the world before it is
+  // still holding: measured on 155299d, every switch into RK Beach after any other district had
+  // drawn lost the WebGL context and fell to the error page (7.5 s, 9.1 s, 9.3 s, 13.8 s). Disposing
+  // costs a rebuild of the textures on the next visit, which is cheaper than a dead tab.
+  useEffect(() => {
+    return () => {
+      for (const t of texCache.values()) t.dispose()
+      texCache.clear()
+    }
+  }, [])
   const setStreetReady = useGame((s) => s.setStreetReady)
   useEffect(() => {
     try {
