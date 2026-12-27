@@ -16,7 +16,22 @@
 export type Stand = { x: number; z: number; px?: number; pz?: number; gen?: { rule: string; d: number; gap: number | null; build: string } }
 
 const LIMIT = 1500
+/** How far outside a district's own place footprint a stand may sit and still be its stand. */
+const FOOTPRINT_MARGIN = 250
+export type Bounds = { minX: number; maxX: number; minZ: number; maxZ: number }
+const bounds = new Map<string, Bounds>()
 const cache = new Map<string, Record<string, Stand>>()
+
+/**
+ * Give the loader the district's own footprint, taken from the positions of the places it lists.
+ * Called once the register rows are known; the cache is cleared because the filter depends on it.
+ */
+export function setDistrictBounds(district: string, b: Bounds): void {
+  const had = bounds.get(district)
+  if (had && had.minX === b.minX && had.maxX === b.maxX && had.minZ === b.minZ && had.maxZ === b.maxZ) return
+  bounds.set(district, b)
+  cache.delete(district)
+}
 
 export function districtStands<T extends Stand>(district: string, table: Record<string, T> | undefined): Record<string, T> {
   if (!table) return {}
@@ -32,14 +47,25 @@ export function districtStands<T extends Stand>(district: string, table: Record<
   const zs = pts.map((s) => s.z).sort((a, b) => a - b)
   const mx = xs[Math.floor(xs.length / 2)]
   const mz = zs[Math.floor(zs.length / 2)]
+  const box = bounds.get(district)
   const out: Record<string, T> = {}
   let dropped = 0
   for (const [k, s] of Object.entries(table)) {
-    if (!Number.isFinite(s.x) || !Number.isFinite(s.z) || Math.hypot(s.x - mx, s.z - mz) <= LIMIT) out[k] = s
+    if (!Number.isFinite(s.x) || !Number.isFinite(s.z)) { dropped++; continue }
+    // Two tests, and the footprint wins where we have it. The radius was the only test for a while,
+    // and in a rebuilt district wider than 3 km it deleted good stands: Rushikonda lost 65 of them,
+    // every one 1.5 to 2 km from the median, which is inside the district and outside the radius.
+    // The footprint is the district's own register positions with a margin, so a stand at the edge of
+    // the district survives and a stand filed under the wrong district still does not.
+    const inside = box
+      ? s.x >= box.minX - FOOTPRINT_MARGIN && s.x <= box.maxX + FOOTPRINT_MARGIN &&
+        s.z >= box.minZ - FOOTPRINT_MARGIN && s.z <= box.maxZ + FOOTPRINT_MARGIN
+      : Math.hypot(s.x - mx, s.z - mz) <= LIMIT
+    if (inside) out[k] = s
     else dropped++
   }
   // Loud, once per district: a stand in the wrong frame must not become a plausible distance.
-  if (dropped) console.error(`[frames] ${district}: dropped ${dropped} stands more than ${LIMIT} m from the district's own median stand`)
+  if (dropped) console.error(`[frames] ${district}: dropped ${dropped} stands outside the district (${box ? 'its own footprint' : `more than ${LIMIT} m from its median stand`})`)
   cache.set(district, out as Record<string, Stand>)
   return out
 }
