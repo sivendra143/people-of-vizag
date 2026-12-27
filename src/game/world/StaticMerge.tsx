@@ -82,6 +82,11 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       const candidates: THREE.Mesh[] = []
       root.traverse((o) => {
         const m = o as THREE.Mesh
+        // Everything that draws is remembered for disposal, including the pieces the bake skips:
+        // people, vehicles and effects are skinned or instanced, they are built per mount and passed
+        // as props, and they were the ~88 geometries a district still left behind per visit after the
+        // merged pieces were being disposed.
+        if (m.isMesh) sources.push(m)
         if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh || (m as THREE.SkinnedMesh).isSkinnedMesh) return
         if (Array.isArray(m.material) || m.userData.noMerge) return
         candidates.push(m)
