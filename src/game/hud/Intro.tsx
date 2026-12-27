@@ -78,7 +78,11 @@ export function Intro() {
     requestLook() // still inside the click, so the browser grants the mouse
     // Bounded: if the district load stalls - a request blocked, a tile that never arrives - the
     // visitor must not be left on a button that appears to do nothing. Twelve seconds, then words.
-    const ok = await Promise.race([landing, new Promise<boolean>((r) => setTimeout(() => r(false), 12000))])
+    // The budget used to be twelve seconds, and a district switch legitimately takes twenty to sixty:
+    // every slow success was reported as a failure, the card cleared and the visitor was left on the
+    // map they started on, which reads exactly like "it switched and then went back". Wait for the
+    // real outcome, and give a stalled load a budget that a real one cannot exceed.
+    const ok = await Promise.race([landing, new Promise<boolean>((r) => setTimeout(() => r(false), 120000))])
     if (!ok) {
       setEntering(false)
       setEntryError(true)
