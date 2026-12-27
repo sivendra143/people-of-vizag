@@ -700,8 +700,13 @@ export function Places() {
       // The verdict comes from the map, not from whether this row carries a coordinate: a researched
       // name with no frontage still walks when the stands table has its OSM position, and gating on
       // `place` here is what made the probe report 47 while the dock, reading the same map, said 48.
-      const walks = walkMap.get(r.n) ?? false
-      const res = { ok: walks, reason: walks ? null : rowWalks(r).reason }
+      // The live rule, asked directly. Reading it back out of the memo gave a probe that said 0 while
+      // the dock beside it said 107: the memo's value at the pass that dumped the probe was not the
+      // one the dock had counted, so the QA dump and the visible number disagreed on the same screen.
+      // A probe that can contradict the number it is supposed to explain is worse than no probe.
+      const verdict = rowWalks(r)
+      const walks = verdict.ok
+      const res = { ok: walks, reason: walks ? null : verdict.reason }
       const st = standFor(district, r.n)
       return {
         n: r.n,
@@ -717,6 +722,12 @@ export function Places() {
       }
     })
     ;(window as unknown as { __rowprobe?: unknown }).__rowprobe = out
+    // The numbers the dock shows, dumped with the rows so the two can never be read apart.
+    ;(window as unknown as { __rowprobeCounts?: unknown }).__rowprobeCounts = {
+      walkable: out.filter((r) => r.ok).length,
+      total: out.length,
+      dock: `${walkable} OF ${rows.length}`,
+    }
   }
   // QA: &standprobe=1 tests every candidate in a row's stand record and reports which one a body can
   // actually stand on with the place in sight. This is how a stand point is chosen: by the same test
