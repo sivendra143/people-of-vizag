@@ -3,6 +3,7 @@
 import { lazy, useEffect, useState } from 'react'
 import { useGame } from '../store'
 import { getOsm } from '../districts/osmkit/all'
+import { setCurrentDistrict } from './mergeCache'
 import { RKBeachWorld } from '../districts/rkbeach/World'
 
 const CityWorld = lazy(() => import('../districts/city/CityWorld').then((m) => ({ default: m.CityWorld })))
@@ -48,6 +49,8 @@ export function DistrictWorld() {
   // During the gap frame there is deliberately no world at all.
   if (show === null) return null
   const district2 = hasWorld(show) ? show : lastDrawable ?? show
+  // The bake files its result under the district being mounted, and a repeat visit reads it back.
+  setCurrentDistrict(district2)
   if (district2 === 'rkbeach') return <RKBeachWorld key="rkbeach" />
   if (district2 === 'cityvizag') return <CityWorld key="cityvizag" />
   const osm = getOsm(district2)
