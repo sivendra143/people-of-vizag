@@ -1087,6 +1087,11 @@ export default function Game() {
   const level = useQuality((s) => s.level)
   const emergency = useQuality((s) => s.emergency)
   const step = useQuality((s) => s.step)
+  // While the travel cover is closed, nothing on screen can be seen: the panels are opaque and the
+  // district swap has not started yet. Rendering the outgoing world underneath it costs about 1.7 s
+  // a frame, and the cover waits two frames before it swaps, so that wait alone was 17.3 s of a
+  // 20.3 s switch. Stop the loop for the length of the cover and start it again for the card.
+  const covering = useGame((s) => s.travel?.stage === 'cover')
   return (
     <div
       className="game-root"
@@ -1096,6 +1101,7 @@ export default function Game() {
       }}
     >
       <Canvas
+        frameloop={covering ? 'never' : 'always'}
         shadows={liteMode || !QA_SHADOWS ? false : { type: THREE.PCFShadowMap }}
         /* `flat` was here, and flat means NoToneMapping: every value went straight to the screen with
            no filmic roll-off, which is why the paving blew out to a single grey and the sky clipped to
