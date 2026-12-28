@@ -13,7 +13,7 @@ import fs from "node:fs";
 const FILE = "public/people/index.html";
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const shotcap = "No photograph yet - we publish only our own, or one the person gives us";
-const note = "These first stories are samples, written to show the shape of a page. They are not real people. The first real story goes up as soon as one is written and approved.";
+const note = "These opening stories are each built from a published article, and the source is named on every page. New stories wait for the person's own yes before they go up.";
 
 const src = fs.readFileSync(FILE, "utf8");
 const m = src.match(/<script type="application\/json" id="stories">([\s\S]*?)<\/script>/);
