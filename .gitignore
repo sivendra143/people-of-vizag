@@ -4,3 +4,6 @@ out
 .env.local
 tsconfig.tsbuildinfo
 own3.png
+
+# generated at build time by scripts/copy-osm.mjs
+public/osm/
