@@ -23,9 +23,6 @@ if ! git diff --quiet || ! git diff --cached --quiet; then B="$B-dirty"; fi
 # deploy shipped a page whose meta said ed59cf7 under a build-id.txt that said b9b1f54: a stale page
 # with a fresh marker is worse than a stale marker, because the marker is what everyone checks.
 rm -rf out
-# The Worker fetches each district's extract from public/osm/, so the copies have to exist before
-# the export is written. Generated, not committed: the source of truth stays src/game/districts/*/osm.json.
-node scripts/copy-osm.mjs
 npx tsc --noEmit
 STATIC_EXPORT=1 NEXT_PUBLIC_BUILD_ID="$B" npx next build > /tmp/build-last.log 2>&1
 rc=$?
