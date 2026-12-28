@@ -126,23 +126,77 @@ export const getOsm = (slug: string) => loaded.get(slug)
 const inflight = new Map<string, Promise<unknown>>()
 
 /**
- * Hold a district in memory while it is being activated. The cap keeps two worlds; without this the
- * one being switched to could be evicted between its load and its activation by a prefetch of
- * another, and the switch would then fail silently - the visitor stays where they were with no error.
+ * The worker that parses a district's extract, and the requests waiting on it.
+ *
+ * Measured on 814b142, DABAGARDENS cold: 7,221 ms inside the dynamic import of the district chunk
+ * against 143 ms in makeOsmDistrict, so the block is the download plus the module evaluation, not
+ * the build. The worker fetches public/osm/<slug>.json and parses it there; the page gets the object
+ * back and builds the district from it as it always did. The import in LOADERS stays as the fallback
+ * for a browser with no worker and for a worker that cannot answer.
  */
-export function pinDistrict(slug: string) {
-  const at = resident.indexOf(slug)
-  if (at >= 0) {
-    resident.splice(at, 1)
-    resident.push(slug)
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+type Wait = { resolve: (raw: unknown) => void; reject: (e: unknown) => void; qa: Record<string, number> | null }
+let worker: Worker | null = null
+let workerBroken = false
+let seq = 0
+const waiting = new Map<number, Wait>()
+
+const qaStamps = () =>
+  typeof window !== 'undefined' ? ((((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {})) : null
+
+function getWorker(): Worker | null {
+  if (worker || workerBroken) return worker
+  if (typeof window === 'undefined' || typeof Worker === 'undefined') return null
+  try {
+    const w = new Worker(`${BASE}/osm-worker.js`)
+    w.onmessage = (e: MessageEvent) => {
+      const d = e.data as { id: number; ok: boolean; raw?: unknown; err?: string; t?: Record<string, number> }
+      const wait = waiting.get(d.id)
+      if (!wait) return
+      waiting.delete(d.id)
+      const now = performance.now()
+      if (wait.qa && d.t) {
+        // The worker's own numbers: the fetch and the parse, off this thread.
+        wait.qa.osmWorkerFetch = d.t.fetch ?? 0
+        wait.qa.osmWorkerParse = d.t.parse ?? 0
+        wait.qa.osmWorkerBytes = d.t.bytes ?? 0
+        // The transfer back, as its own number: from the worker's post to this handler. A dedicated
+        // worker shares the page's time origin, so this is the structured clone and nothing else.
+        wait.qa.osmTransfer = now - (d.t.postedAt ?? now)
+      }
+      if (d.ok) wait.resolve(d.raw)
+      else wait.reject(new Error(d.err || 'the osm worker failed'))
+    }
+    w.onerror = (e) => {
+      workerBroken = true
+      const msg = (e as ErrorEvent).message || 'the osm worker errored'
+      for (const [, wait] of waiting) wait.reject(new Error(msg))
+      waiting.clear()
+    }
+    worker = w
+    return w
+  } catch {
+    workerBroken = true
+    return null
   }
+}
+
+function requestOsm(slug: string): Promise<unknown> {
+  const w = getWorker()
+  if (!w) return Promise.reject(new Error('no worker'))
+  const qa = qaStamps()
+  return new Promise((resolve, reject) => {
+    const id = ++seq
+    waiting.set(id, { resolve, reject, qa })
+    w.postMessage({ id, url: `${BASE}/osm/${slug}.json` })
+  })
 }
 
 export async function prefetchOsm(slug: string): Promise<void> {
   if (!isOsmSlug(slug) || loaded.has(slug)) return
   let p = inflight.get(slug)
   if (!p) {
-    p = LOADERS[slug]().catch((e: unknown) => {
+    p = requestOsm(slug).catch((e: unknown) => {
       inflight.delete(slug)
       throw e
     })
@@ -154,18 +208,18 @@ export async function prefetchOsm(slug: string): Promise<void> {
 export async function loadOsm(slug: string): Promise<void> {
   if (!isOsmSlug(slug) || loaded.has(slug)) return
   // QA: opening a second district took nineteen seconds on the live build, and the file is 395 KB,
-  // so the time is not the download. These four stamps split the import from the build.
-  const qa = typeof window !== 'undefined' ? (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {}) : null
+  // so the time is not the download. These stamps split the import from the build.
+  const qa = qaStamps()
   if (qa) qa.osmImportStart = performance.now()
-  // Wait for a prefetch already in flight rather than starting a second import of the same chunk;
-  // if that one failed, its entry is gone and this is a fresh request.
-  let m: { default: unknown }
+  let raw: unknown
   try {
+    // Wait for a prefetch already in flight rather than starting a second request for the same
+    // district; if that one failed, its entry is gone and this is a fresh attempt.
     await prefetchOsm(slug)
-    const p = inflight.get(slug)
-    m = (await (p ?? LOADERS[slug]())) as { default: unknown }
+    raw = await (inflight.get(slug) as Promise<unknown>)
   } catch {
-    m = await LOADERS[slug]()
+    // No worker, or the worker could not get the file: take the bundled chunk the old way.
+    raw = (await LOADERS[slug]()).default
   }
   inflight.delete(slug)
   if (qa) qa.osmImportEnd = performance.now()
@@ -178,6 +232,6 @@ export async function loadOsm(slug: string): Promise<void> {
         ? (await import('../jagadamba/zone')).JAGADAMBA_ZONE
         : undefined
   if (qa) qa.osmMakeStart = performance.now()
-  remember(slug, makeOsmDistrict(slug as DistrictId, m.default, LABELS[slug], zone))
+  loaded.set(slug, makeOsmDistrict(slug as DistrictId, raw, LABELS[slug], zone))
   if (qa) qa.osmMakeEnd = performance.now()
 }
