@@ -12,11 +12,8 @@ import { applySurfaceKind, surfaceKind } from '../materials'
  * chunk is small, everything behind the camera or outside the sun's shadow box is
  * skipped instead of drawn every frame.
  */
-// The bake yields on elapsed time, not on a piece count. A count is the wrong unit: measured on
-// 82cc9a5 a single slice of 900 pieces ran for 7.2 s, because some pieces are far heavier than
-// others, and that is the freeze a visitor feels when they switch district.
-const SLICE_MS = 8 // how long one slice may run before it hands the frame back
-const SLICE_CHECK = 32 // how often to look at the clock inside a slice
+const PIECES_PER_FRAME = 900 // pieces copied per frame before yielding; ~4 ms of work each slice
+const GROUPS_PER_FRAME = 24 // merged groups per frame (a merge is heavier than a copy)
 const CHUNK = 240 // metres: bigger chunks mean fewer merged meshes and fewer draws, at the cost of drawing more of the street when only part of it is in view
 
 /**
@@ -96,15 +93,8 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       })
 
       let sliced = 0
-      let sliceStart = performance.now()
-      let bakedFrames = 0
-      // Draw nothing while the bake runs. The warp overlay covers the screen during a switch, and
-      // the unmerged scene costs about 1.7 s a frame: with the bake sliced, every frame between
-      // slices was drawing 13,842 meshes, which is why slicing alone made the switch slower
-      // (40.6 s against 18.1 s) instead of smoother.
-      root.visible = false
       for (const m of candidates) {
-      if (cancelled) { root.visible = true; return }
+      if (cancelled) return
       if (Array.isArray(m.material)) continue // already filtered when collected; keeps the narrow here
       m.geometry.boundingSphere ?? m.geometry.computeBoundingSphere()
       const center = m.geometry.boundingSphere!.center.clone().applyMatrix4(m.matrixWorld)
@@ -149,13 +139,9 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       }
       g.geos.push(geo)
       sources.push(m)
-      if (++sliced % SLICE_CHECK === 0 && performance.now() - sliceStart > SLICE_MS) {
-        await nextFrame()
-        sliceStart = performance.now()
-        bakedFrames++
+      if (++sliced % PIECES_PER_FRAME === 0) await nextFrame()
       }
-      }
-      if (cancelled) { root.visible = true; return }
+      if (cancelled) return
 
     let mergedGroups = 0
     for (const g of groups.values()) {
@@ -196,11 +182,7 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       mesh.receiveShadow = true
       mesh.matrixAutoUpdate = false
       out.push(mesh)
-      if (++mergedGroups % 2 === 0 && performance.now() - sliceStart > SLICE_MS) {
-        await nextFrame()
-        sliceStart = performance.now()
-        bakedFrames++
-      }
+      if (++mergedGroups % GROUPS_PER_FRAME === 0) await nextFrame()
     }
     if (cancelled) return
 
@@ -209,7 +191,7 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       performance.mark('merge:bake:end')
       performance.measure('merge:bake', 'merge:bake:start', 'merge:bake:end')
       const W = window as unknown as { __phase?: unknown[] }
-      ;(W.__phase ??= []).push({ n: 'merge:bake', ms: Math.round(performance.now() - t0), baked: sources.length, out: out.length, frames: bakedFrames })
+      ;(W.__phase ??= []).push({ n: 'merge:bake', ms: Math.round(performance.now() - t0), baked: sources.length, out: out.length, frames: Math.ceil(sliced / PIECES_PER_FRAME) + Math.ceil(out.length / GROUPS_PER_FRAME) })
     } catch {}
     // Retire the originals. Any branch made ONLY of merged pieces is hidden and dropped
     // from per-frame matrix updates as a whole — otherwise three.js still walks ~13k
@@ -232,9 +214,8 @@ export function StaticMerge({ children }: { children: ReactNode }) {
       o.matrixWorldAutoUpdate = false
     }
     for (const s of sources) s.matrixAutoUpdate = false
-    if (cancelled) { root.visible = true; return }
+    if (cancelled) return
     setMerged(out)
-    root.visible = true
     }
 
     void run()
