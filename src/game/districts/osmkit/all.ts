@@ -117,6 +117,21 @@ function remember(slug: string, built: Built) {
 }
 export const getOsm = (slug: string) => loaded.get(slug)
 /**
+ * Pin a district so the resident cap cannot evict the one being activated.
+ *
+ * The cap keeps the district on screen and the one before it. A switch into a district that was
+ * already built but is third-oldest would have been evicted in the same tick it was asked for, and
+ * the switch then rebuilt it. Pinning moves it to the back of the queue, which is where `remember`
+ * puts it anyway, but doing it before the world mounts means nothing can evict it in between.
+ */
+export function pinDistrict(slug: string) {
+  const at = resident.indexOf(slug)
+  if (at >= 0) {
+    resident.splice(at, 1)
+    resident.push(slug)
+  }
+}
+/**
  * The download in flight, per slug. A prefetch and a tap used to start two imports of the same chunk
  * and neither knew about the other: measured on the live build, two of twelve fresh-session first
  * entries failed with "The city did not finish loading" and every retry worked. One promise per
