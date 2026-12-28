@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { applySurfaceKind, surfaceKind } from '../materials'
+import { getCurrentDistrict, readEntry, rebuildMeshes, serializeMerged, writeEntry } from './mergeCache'
 
 /**
  * The city is authored as thousands of small kit pieces. Once mounted, this
@@ -73,6 +74,29 @@ export function StaticMerge({ children }: { children: ReactNode }) {
     const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
 
     const run = async () => {
+      // A district that has been baked before is drawn straight from the cache: no traversal, no
+      // per-piece copy, no merge. Measured on 0bb7d34 the bake was about 13 s of a 45 s switch, and
+      // that is what this removes. The kit still mounts (people, the portal and the horizon live
+      // outside this component), so the district's data still loads; that block is a separate fix.
+      const district = getCurrentDistrict()
+      if (district) {
+        const entry = await readEntry(district)
+        if (entry && !cancelled) {
+          try {
+            const cachedMeshes = await rebuildMeshes(entry)
+            if (!cancelled) {
+              setMerged(cachedMeshes)
+              root.visible = false
+              const W = window as unknown as { __phase?: unknown[] }
+              ;(W.__phase ??= []).push({ n: 'merge:cache', ms: Math.round(performance.now() - t0), meshes: entry.header.meshes, pieces: entry.header.pieces })
+              return
+            }
+            cachedMeshes.forEach((m) => m.geometry.dispose())
+          } catch {
+            // a broken or stale entry falls through to the bake below rather than drawing nothing
+          }
+        }
+      }
       try { performance.mark('merge:bake:start') } catch {}
       root.updateMatrixWorld(true)
       const inv = root.matrixWorld.clone().invert()
@@ -216,6 +240,17 @@ export function StaticMerge({ children }: { children: ReactNode }) {
     for (const s of sources) s.matrixAutoUpdate = false
     if (cancelled) return
     setMerged(out)
+    if (district) {
+      let tris = 0
+      let verts = 0
+      for (const m of out) {
+        const pos = m.geometry.getAttribute('position')
+        verts += pos ? pos.count : 0
+        tris += (m.geometry.index ? m.geometry.index.count : pos ? pos.count : 0) / 3
+      }
+      const entry = serializeMerged(district, out, sources.length, Math.round(tris), verts)
+      if (entry) void writeEntry(district, entry)
+    }
     }
 
     void run()
