@@ -978,7 +978,12 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       })
       const tex = new THREE.CanvasTexture(cv)
       tex.colorSpace = THREE.SRGBColorSpace
-      tex.anisotropy = 4
+      tex.anisotropy = 8
+      // Mipmapped text behind an alpha test speckles: as the mip averages the glyph with the
+      // transparent cell, alpha drops under the test and the letters dissolve into scattered
+      // pixels. No mips and a linear filter keep the glyph's own alpha intact.
+      tex.generateMipmaps = false
+      tex.minFilter = THREE.LinearFilter
       boardAtlas = tex
     }
     // Rooftop water tanks: the uniform flat tops read as unfinished; a dark tank
@@ -1129,7 +1134,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       shops: join(shopG),
       shopMat: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }),
       boards: join(boardG),
-      boardMat: new THREE.MeshStandardMaterial({ map: boardAtlas, vertexColors: true, roughness: 0.8, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }),
+      boardMat: new THREE.MeshStandardMaterial({ map: boardAtlas, vertexColors: true, roughness: 0.8, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide }),
       tanks: merged(tankG),
       tankMat: new THREE.MeshStandardMaterial({ color: '#2B2B33', roughness: 0.7 }),
       paras: merged(paraG),
