@@ -1245,7 +1245,15 @@ export default function Game() {
            compiled under NoToneMapping and kept a second program each. `flat` is the only tone-mapping
            shortcut this version of the canvas has, and it sets NoToneMapping, so this is set directly.
            A value read at compile time has to be true before the first compile, not the first frame. */
-        onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping }}
+        /* Both renderer-wide values are set here, before anything can compile, because a program is
+           built from whatever they are at that moment. Measured on the district: 67 physical programs
+           fall into 9 combinations of colour space, env map and texture slots, and 16 of them are one
+           material compiled under srgb-linear and again under srgb. A renderer value read at compile
+           time has to be true before the first compile, not before the first frame. */
+        onCreated={({ gl }) => {
+          gl.toneMapping = THREE.ACESFilmicToneMapping
+          gl.outputColorSpace = THREE.SRGBColorSpace
+        }}
         camera={{ fov: 56, near: 0.2, far: WALK_FAR, position: [40, 16, 30] }}
       >
         {/* starting colours of the hour; Lighting keeps them moving with the clock */}
