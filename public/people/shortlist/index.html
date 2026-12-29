@@ -46,24 +46,21 @@
     <h2>Jagan Car Wash</h2>
     <div class="role">Sector 12 &middot; car wash, one man and a hose</div>
     <p class="why">A car wash is a person standing in water for ten hours. Nobody has ever asked him what the day looks like.</p>
-    <a class="tel" href="tel:+919866044149">+91 98660 44149</a>
-    <a class="go" id="wa1" href="#">Send the ask on WhatsApp</a>
+    <p class="go-note">Number held outside this repo. Paste it into WhatsApp by hand before sending.</p>
   </section>
 
   <section class="who">
     <h2>Book Magic Library</h2>
     <div class="role">Lawsons Bay Colony &middot; lending library</div>
     <p class="why">A lending library in 2026 is somebody's stubbornness made physical. Ask who reads what, and who has been coming for years.</p>
-    <a class="tel" href="tel:+918520005444">+91 85200 05444</a>
-    <a class="go" id="wa2" href="#">Send the ask on WhatsApp</a>
+    <p class="go-note">Number held outside this repo. Paste it into WhatsApp by hand before sending.</p>
   </section>
 
   <section class="who">
     <h2>Book Mark</h2>
     <div class="role">Pandurangapuram &middot; bookshop</div>
     <p class="why">A bookshop owner knows what the city reads better than any publisher. That is a story and a map of Vizag at once.</p>
-    <a class="tel" href="tel:+918919687937">+91 89196 87937</a>
-    <a class="go" id="wa3" href="#">Send the ask on WhatsApp</a>
+    <p class="go-note">Number held outside this repo. Paste it into WhatsApp by hand before sending.</p>
   </section>
 
   <p class="warn">These numbers come from the map data in our own repo, not from a call we have made. Check the number before sending; if it is dead or the place has closed, drop it and take the next one. Do not send the same ask twice.</p>
@@ -72,15 +69,9 @@
 </main>
 
 <script>
-(function () {
-  var ask = "Namaste, I'm Sarswathi from Vizag Updates. We're starting a page called People of Vizag, one person from the city every day. We'd like to sit with you for twenty minutes, take two photos, and write your story. You read it before it goes up. Would this week suit?";
-  ["wa1:+919866044149", "wa2:+918520005444", "wa3:+918919687937"].forEach(function (pair) {
-    var p = pair.split(":");
-    var el = document.getElementById(p[0]);
-    el.href = "https://wa.me/" + p[1].replace(/\D/g, "") + "?text=" + encodeURIComponent(ask);
-    el.target = "_blank"; el.rel = "noopener";
-  });
-})();
+/* The three numbers for this shortlist are deliberately NOT in this file. This repo is public, so a
+   number committed here is a number published, whether or not the site serves the page. Keep them
+   in the working folder outside the repo and paste one in by hand when you send the ask. */
 </script>
 </body>
 </html>
