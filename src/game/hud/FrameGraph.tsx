@@ -25,6 +25,10 @@ export function RenderStats() {
       exposure: gl.toneMappingExposure,
       caps: { maxTex: gl.capabilities.maxTextureSize },
     })
+    // QA, read-only, and not load-bearing: the renderer itself, so a run can read the shader
+    // program list (gl.info.programs, each with its cacheKey) instead of only the count. It is
+    // exposed on purpose and nothing in the app reads it; do not hang behaviour off this.
+    ;(window as unknown as { __gl?: unknown }).__gl = gl
   }, [gl])
   // runs before this frame renders, so it reads (then clears) the previous frame's totals
   useFrame(() => {
