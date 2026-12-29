@@ -1,0 +1,42 @@
+name: build
+
+# A build for every branch that is not the one that deploys.
+#
+# Why: the deploy workflow is pinned to the daily-story branch, so a commit on any other branch is
+# invisible to CI - an agent can push a change that does not compile and nobody finds out until it
+# lands on the branch that ships. On 29 Dec that is exactly what happened to the deploy branch
+# itself: a type error sat on it until a push-triggered build caught it a minute later.
+#
+# This runs the same build and publishes nothing. It has no gh-pages step, no secrets and no write
+# permission, so it cannot put anything live however it is triggered. The deploy stays a separate,
+# single-branch workflow on purpose: a side branch going live is an accident that costs a day.
+on:
+  push:
+    branches-ignore: [feat/people-of-vizag-daily-story]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: install
+        run: npm ci
+
+      - name: build
+        run: sh scripts/build.sh || (echo "---- build log ----"; cat /tmp/build-last.log; exit 1)
