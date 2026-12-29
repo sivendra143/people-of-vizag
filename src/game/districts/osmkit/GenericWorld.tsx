@@ -711,7 +711,10 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
           let bw = 0
           for (const q of b.p) bw = Math.max(bw, Math.abs(q[0] - b.p[0][0]) + Math.abs(q[1] - b.p[0][1]))
           const vv = bw >= 12 ? 2 : Math.floor(((hsh * 7) % 1) * 2)
-          part.setAttribute('aVar', new THREE.BufferAttribute(new Float32Array(grp.count).fill(vv), 1))
+          // The high bit of aVar marks a building too short to carry its board at 3.50-4.20; the wall
+          // shader reads it as vShort and the board and the awning below follow the same rule.
+          const vvA = vv + (b.h < 4.4 ? 4 : 0)
+          part.setAttribute('aVar', new THREE.BufferAttribute(new Float32Array(grp.count).fill(vvA), 1))
         }
         ;(grp.materialIndex === 0 ? roofG : sideG).push(part)
       }
@@ -753,10 +756,14 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       // ribbon stuck on the wall above the openings, whatever the shops under it did. The wall shader
       // already decides each bay's opening width from that bay's own seed, so each awning follows the
       // same seed and the same 3.2 m cell: it spans its own opening and stops at its own pier.
-      const out = 2.0
-      // Just above the name board's head: low enough to read as a shop awning from the pavement.
-      const y0 = Math.min(b.h - 0.4, 3.45)
-      const y1 = y0 - 1.0
+      // A canopy never hangs in front of a board. On a building tall enough to carry its board at
+      // 3.50-4.20 the canopy stays where it was, tucked just under that board. On a shorter one the
+      // board keeps its old place, so the canopy drops below it instead: shallower and less deep,
+      // because at this height a 2 m projection would be a lid over the pavement.
+      const shortB = b.h < 4.4
+      const out = shortB ? 1.4 : 2.0
+      const y0 = shortB ? 0 : Math.min(b.h - 0.4, 3.45)
+      const y1 = shortB ? 0 : y0 - 1.0
       const pale = new THREE.Color('#F0E9DA')
       const hshA = Math.abs(Math.sin(b.p[0][0] * 12.9898 + b.p[0][1] * 78.233)) % 1
       let bwid = 0
@@ -776,9 +783,13 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         const seed = fract1(Math.sin((bxi + vv * 13.7) * 12.9898 + (-1 + vv * 13.7) * 78.233) * 43758.5453)
         const gfA = 0.12 + seed * 0.10 + vv * 0.02
         const gfB = 1.0 - (0.12 + fract1(seed * 7.31) * 0.10 + vv * 0.02)
+        const gfTopB = 2.30 + vv * 0.08 + fract1(seed * 3.7) * 0.36
         const dA = Math.max(dLo, bxi * 3.2 + gfA * 3.2)
         const dB = Math.min(dHi, bxi * 3.2 + gfB * 3.2)
         if (dB - dA < 0.5) continue
+        // Short building: the canopy hangs below its board, from the head of the opening outward.
+        const yy0 = shortB ? gfTopB - 0.05 : y0
+        const yy1 = shortB ? yy0 - 0.9 : y1
         const t0 = (dA - du0) / dSpan
         const t1 = (dB - du0) / dSpan
         const ax0 = q[0] + (w[0] - q[0]) * t0
@@ -801,8 +812,8 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
           const px1 = ax0 + (ax1 - ax0) * u1
           const pz1 = az0 + (az1 - az0) * u1
           pos.set([
-            px0, y0, pz0, px1, y0, pz1, px1 + nx * out, y1, pz1 + nz * out,
-            px0, y0, pz0, px1 + nx * out, y1, pz1 + nz * out, px0 + nx * out, y1, pz0 + nz * out,
+            px0, yy0, pz0, px1, yy0, pz1, px1 + nx * out, yy1, pz1 + nz * out,
+            px0, yy0, pz0, px1 + nx * out, yy1, pz1 + nz * out, px0 + nx * out, yy1, pz0 + nz * out,
           ], s * 18)
           const c = s % 2 ? pale : main
           for (let k = 0; k < 6; k++) {
@@ -909,7 +920,8 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
               }
               const t0 = (dA - du0) / dSpan
               const t1 = (dB - du0) / dSpan
-              const yA = gfTop + 0.15
+              // Tall buildings hang the name above the canopy; the short ones keep it on the low board.
+              const yA = b.h < 4.4 ? gfTop + 0.15 : 3.65
               const hg = 0.42
               let ax = q[0] + uxE * bl * t0
               let az = q[1] + uzE * bl * t0
@@ -1147,8 +1159,8 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         m.onBeforeCompile = (sh, r) => {
           prev(sh as never, r)
           sh.vertexShader = sh.vertexShader
-            .replace('#include <common>', '#include <common>\nattribute float aVar;\nvarying float vVar;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
-            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvVar = aVar;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvWNrm = normalize(mat3(modelMatrix) * objectNormal);')
+            .replace('#include <common>', '#include <common>\nattribute float aVar;\nvarying float vVar;\nvarying float vShort;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShort = step(3.5, aVar);\nvVar = aVar - vShort * 4.0;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvWNrm = normalize(mat3(modelMatrix) * objectNormal);')
             .replace('#include <uv_vertex>', `#include <uv_vertex>
   {
     // Window rows are anchored to the ground, not to this building's own roof. ExtrudeGeometry gives a
@@ -1158,10 +1170,13 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
     vec3 wq = (modelMatrix * vec4(position, 1.0)).xyz;
     vec3 wn = normalize(mat3(modelMatrix) * normal);
     float du = abs(wn.x) >= abs(wn.z) ? wq.z : wq.x;
-    vMapUv = vec2(du, wq.y - 2.9) / 12.8;
+    // Raised 1.16 m with the board: a tall building now carries its nameboard at 3.50 to 4.20, and
+    // the first window row used to start at 3.89, so it would have been painted across the board.
+    // The shift is the same on every building, so neighbours' rows still line up.
+    vMapUv = vec2(du, wq.y - 4.06) / 12.8;
   }`)
           sh.fragmentShader = sh.fragmentShader
-            .replace('#include <common>', '#include <common>\nvarying float vVar;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
+            .replace('#include <common>', '#include <common>\nvarying float vVar;\nvarying float vShort;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
             .replace(
               '#include <color_fragment>',
               `#include <color_fragment>
@@ -1264,7 +1279,10 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
   // Nameboard: one board per shop, sitting on top of that shop's own opening and no wider than it.
   // It used to run the full width of the bay and across every bay, so a row of shops carried one
   // continuous band, which read as a ribbon stuck on the wall rather than a sign over a door.
-  float gfLo = gfTop + 0.04;
+  // A canopy never hangs in front of a board. A building tall enough to carry its board above the
+  // canopy paints it at 3.50; a shorter one keeps the board where it always was and drops its canopy
+  // below it instead, so the name still reads from a walking eye. vShort rides in aVar's high bit.
+  float gfLo = mix(3.50, gfTop + 0.04, vShort);
   float gfHi = gfLo + 0.70 + vVar * 0.06;
   float gfNbW = step(gfA - 0.015, f.x) * step(f.x, gfB + 0.015);
   float gfNbHas = step(0.12, fract(shopSeed * 11.3));
