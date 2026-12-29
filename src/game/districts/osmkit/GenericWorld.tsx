@@ -1146,7 +1146,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       shops: join(shopG),
       shopMat: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }),
       boards: join(boardG),
-      boardMat: new THREE.MeshStandardMaterial({ map: boardAtlas, vertexColors: true, roughness: 0.8, transparent: true, alphaTest: 0.25, side: THREE.DoubleSide }),
+      boardMat: new THREE.MeshStandardMaterial({ map: boardAtlas, vertexColors: true, roughness: 0.8, transparent: true, alphaTest: 0.15, side: THREE.DoubleSide }),
       tanks: merged(tankG),
       tankMat: new THREE.MeshStandardMaterial({ color: '#2B2B33', roughness: 0.7 }),
       paras: merged(paraG),
