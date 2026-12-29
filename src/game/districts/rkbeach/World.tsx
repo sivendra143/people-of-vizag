@@ -2354,13 +2354,19 @@ export const RKBeachWorld = memo(function RKBeachWorld() {
     }
   }, [])
   const setStreetReady = useGame((s) => s.setStreetReady)
+  const setCompiling = useGame((s) => s.setCompiling)
   useEffect(() => {
     try {
       performance.mark('district:first-render')
     } catch {}
     ;(window as unknown as { __streetReady?: boolean }).__streetReady = true
+    // Hold the render loop and compile every material before the first frame is drawn. Compiling
+    // lazily on the first render is what made the visitor wait: ~71 programs linked back to back
+    // on the main thread, ~10.5 s on the gate machine, identical cold and warm. CompileAhead in
+    // Game.tsx runs the compile (parallel where the driver supports it) and releases the loop.
+    setCompiling(true)
     setStreetReady()
-  }, [setStreetReady])
+  }, [setStreetReady, setCompiling])
   return (
     <>
       <Horizon />
