@@ -589,6 +589,50 @@ function EntryDistrictPrefetch() {
   return null
 }
 
+/**
+ * Compile every shader the district needs while the render loop is held, then let frames start.
+ *
+ * Why this exists: the world used to compile lazily on its first rendered frame, which meant the
+ * visitor waited through ~71 programs linked back to back on the main thread (~10.5 s on the gate
+ * machine, identical cold and warm). Holding the loop and compiling first moves that work off the
+ * critical path: with KHR_parallel_shader_compile the driver links off-thread, and the last drawn
+ * frame or the cover stays on screen throughout.
+ *
+ * The fallback is deliberately not silent: without the extension three's compileAsync falls back to
+ * a blocking compile. That is still better than a first-frame stall, because it happens while the
+ * cover is up rather than on the frame the visitor is waiting for, but `__t.compileParallel` records
+ * false so a QA run can see which path the machine took.
+ */
+function CompileAhead() {
+  const compiling = useGame((s) => s.compiling)
+  const setCompiling = useGame((s) => s.setCompiling)
+  const gl = useThree((s) => s.gl)
+  const scene = useThree((s) => s.scene)
+  const camera = useThree((s) => s.camera)
+  useEffect(() => {
+    if (!compiling) return
+    let cancelled = false
+    const qa = (((window as unknown as Record<string, unknown>).__t as Record<string, number | boolean>) ||= {})
+    const parallel = !!gl.getContext().getExtension('KHR_parallel_shader_compile')
+    qa.compileParallel = parallel
+    qa.compileStart = performance.now()
+    if (!parallel) console.warn('[compile] KHR_parallel_shader_compile missing: compiling blocking, cover held')
+    const done = () => {
+      qa.compileEnd = performance.now()
+      qa.compiledPrograms = gl.info.programs ? gl.info.programs.length : 0
+      if (!cancelled) setCompiling(false)
+    }
+    const p = gl.compileAsync ? gl.compileAsync(scene, camera) : (gl.compile(scene, camera), Promise.resolve())
+    p.then(done, done)
+    return () => {
+      // Never leave the loop held: if this unmounts mid-compile the flag must come back down.
+      cancelled = true
+      setCompiling(false)
+    }
+  }, [compiling, gl, scene, camera, setCompiling])
+  return null
+}
+
 function FrameBudgetGuard() {
   const start = useRef(0)
   const frames = useRef(0)
@@ -1118,6 +1162,7 @@ export default function Game() {
   // a frame, and the cover waits two frames before it swaps, so that wait alone was 17.3 s of a
   // 20.3 s switch. Stop the loop for the length of the cover and start it again for the card.
   const covering = useGame((s) => s.travel?.stage === 'cover')
+  const compiling = useGame((s) => s.compiling)
   return (
     <div
       className="game-root"
@@ -1128,7 +1173,9 @@ export default function Game() {
     >
       <EntryDistrictPrefetch />
       <Canvas
-        frameloop={covering ? 'never' : 'always'}
+        /* `compiling` holds the loop while CompileAhead links the district's shaders, so the
+           first frame the visitor sees is already compiled instead of compiling. */
+        frameloop={covering || compiling ? 'never' : 'always'}
         shadows={liteMode || !QA_SHADOWS ? false : { type: THREE.PCFShadowMap }}
         /* `flat` was here, and flat means NoToneMapping: every value went straight to the screen with
            no filmic roll-off, which is why the paving blew out to a single grey and the sky clipped to
@@ -1143,6 +1190,7 @@ export default function Game() {
         <fog attach="fog" args={[daylight.look.fog, 170, 1100]} />
         {/* adaptive quality: step down if this device can't hold ~45fps, back up when it can */}
         {/* renderer counters always collected (cheap); exposed read-only for QA as window.__perf */}
+        <CompileAhead />
         <RenderStats />
         {/* The camera, readable at any phase including the landing orbit. &dump=1 only exists once
             play has started, so the orbit could not be frozen and reproduced: __camNow returns the
