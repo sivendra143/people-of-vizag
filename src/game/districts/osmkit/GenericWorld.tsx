@@ -560,6 +560,53 @@ function GenericFascia({ buildings, pois }: { buildings: GBuilding[]; pois: { n:
   return <mesh geometry={built.geo} material={built.mat} />
 }
 
+// A board cell is 512 px wide and the glyph is 94 px: a name that measures wider than the cell can
+// hold has to go onto two or three lines, which means a taller board on that bay. The wall shader
+// needs the same answer (it paints the board), so the test lives here, once, and both use it.
+const BOARD_CELL_W = 512
+const BOARD_GLYPH_ONE = 94
+let boardMeasure: CanvasRenderingContext2D | null | undefined
+function boardCtx() {
+  if (boardMeasure === undefined) {
+    boardMeasure = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null
+  }
+  return boardMeasure
+}
+function boardFitsOne(nm: string) {
+  const c = boardCtx()
+  if (!c) return true
+  c.font = `bold ${BOARD_GLYPH_ONE}px sans-serif`
+  return c.measureText(nm.toUpperCase()).width <= BOARD_CELL_W - 24
+}
+// A long name is wrapped at BOARD_GLYPH_MULTI px into as many lines as it needs, never sliced and
+// never abbreviated: three lines or fewer sit on a 0.63 m board, four on a 0.84 m one, and a name
+// that still overflows four lines is drawn smaller until it fits, not cut.
+const BOARD_GLYPH_MULTI = 55
+function boardLayout(nm: string) {
+  const c = boardCtx()
+  const label = nm.toUpperCase()
+  if (!c) return { lines: [label], size: BOARD_GLYPH_MULTI }
+  let size = BOARD_GLYPH_MULTI
+  let lines: string[] = []
+  for (; size >= 44; size -= 2) {
+    c.font = `bold ${size}px sans-serif`
+    lines = []
+    let cur = ''
+    for (const word of label.split(/\s+/).filter(Boolean)) {
+      const t = cur ? cur + ' ' + word : word
+      if (!cur || c.measureText(t).width <= BOARD_CELL_W - 24) cur = t
+      else { lines.push(cur); cur = word }
+    }
+    if (cur) lines.push(cur)
+    if (lines.length <= 4) break
+  }
+  return { lines, size: Math.max(44, size) }
+}
+function boardClass(nm: string) {
+  if (boardFitsOne(nm)) return 0
+  return boardLayout(nm).lines.length <= 3 ? 1 : 2
+}
+
 export function GenericWorld({ data, portal, zone }: { data: DistrictData; portal: { x: number; z: number; face: number }; zone?: Zone }) {
   // QA: ?qaosm=1 exposes the lights and the materials of an OSM district, because the black
   // facades show here and ?comp=1 only exists in RK Beach. Read-only except paint() and hemi(),
@@ -713,7 +760,8 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
           const vv = bw >= 12 ? 2 : Math.floor(((hsh * 7) % 1) * 2)
           // The high bit of aVar marks a building too short to carry its board at 3.50-4.20; the wall
           // shader reads it as vShort and the board and the awning below follow the same rule.
-          const vvA = vv + (b.h < 4.4 ? 4 : 0)
+          const cls = b.shops.reduce((m, nm) => Math.max(m, boardClass(nm)), 0)
+          const vvA = vv + (b.h < 4.4 ? 4 : 0) + (cls >= 1 ? 8 : 0) + (cls >= 2 ? 16 : 0)
           part.setAttribute('aVar', new THREE.BufferAttribute(new Float32Array(grp.count).fill(vvA), 1))
         }
         ;(grp.materialIndex === 0 ? roofG : sideG).push(part)
@@ -855,34 +903,44 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
     // belong to. One canvas atlas plus one merged quad mesh, so a street of shops costs a single draw call.
     const boardG: THREE.BufferGeometry[] = []
     const boardNames: string[] = []
-    // PACKED ATLAS. A fixed grid of 96 cells of 512 px ran out partway down a street: Maddilapalem has
-    // 149 distinct names among the buildings that carry a board, so the last third of its bays got no
-    // board at all. Cells are allocated one at a time and packed into rows, and a name that needs more
-    // than 488 px gets a double-width cell instead of a smaller glyph.
+    // PACKED ATLAS, ONE CELL WIDTH ONLY. A fixed grid of 96 cells of 512 px ran out partway down a
+    // street, so cells are now packed into rows. The width stays 512 px for every cell: a wider cell
+    // would be mapped onto the same ~2.1 m bay, which squashes the glyph sideways and thins every
+    // stroke (a 1024 px cell drew strokes 1.8x thinner than they are tall). A name that does not fit
+    // 488 px at the full glyph goes onto two or three lines in a 512 x 224 cell instead, and its bay
+    // carries a taller board so the letters keep their height.
     const ATLAS_W = 2048
-    const CELL_H = 112
     const CELL_W = 512
-    const CELL_W_WIDE = 1024
+    const CELL_H_ONE = 112
+    const CELL_H_THREE = 168
+    const CELL_H_FOUR = 224
+    const GLYPH_ONE = Math.round(CELL_H_ONE * 0.84)
     const MAX_ROWS = 96
-    const GLYPH = Math.round(CELL_H * 0.84)
     const measureCtx = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null
-    if (measureCtx) measureCtx.font = `bold ${GLYPH}px sans-serif`
+    if (measureCtx) measureCtx.font = `bold ${GLYPH_ONE}px sans-serif`
     type Cell = { x: number; y: number; w: number; h: number }
     const boardCells = new Map<string, Cell>()
     const boardQuads: { geo: THREE.BufferGeometry; rect: Cell }[] = []
+    // One packer, rows of four cells, a row as tall as its tallest cell: a one-line cell in a row that
+    // also holds a two-line one leaves half a cell empty, which is cheaper than two stacks that would
+    // have to know each other's height before the first cell is placed.
     let cursorX = 0
     let cursorY = 0
-    let boardRows = 0
+    let rowH = 0
+    let rows = 0
     const allocCell = (nm: string): Cell | null => {
-      const w = measureCtx && measureCtx.measureText(nm).width > CELL_W - 24 ? CELL_W_WIDE : CELL_W
-      if (cursorX + w > ATLAS_W) {
-        if (boardRows >= MAX_ROWS) return null
+      const cls = boardClass(nm)
+      const h = cls === 0 ? CELL_H_ONE : cls === 1 ? CELL_H_THREE : CELL_H_FOUR
+      if (cursorX + CELL_W > ATLAS_W) {
+        if (rows >= MAX_ROWS) return null
         cursorX = 0
-        cursorY += CELL_H
-        boardRows++
+        cursorY += rowH || CELL_H_ONE
+        rowH = 0
+        rows++
       }
-      const rect = { x: cursorX, y: cursorY, w, h: CELL_H }
-      cursorX += w
+      const rect = { x: cursorX, y: cursorY, w: CELL_W, h }
+      cursorX += CELL_W
+      rowH = Math.max(rowH, h)
       return rect
     }
     {
@@ -953,7 +1011,9 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
               const t1 = (dB - du0) / dSpan
               // Tall buildings hang the name above the canopy; the short ones keep it on the low board.
               const yA = b.h < 4.4 ? gfTop + 0.15 : 3.65
-              const hg = 0.42
+              // A two-line cell carries a 0.84 m board, so its 70 px glyph is the same 0.26 m as a
+              // 112 px cell's 94 px glyph on a 0.42 m board: 3.75 mm per px either way.
+              const hg = rect.h === CELL_H_FOUR ? 0.84 : rect.h === CELL_H_THREE ? 0.63 : 0.42
               let ax = q[0] + uxE * bl * t0
               let az = q[1] + uzE * bl * t0
               let bx2 = q[0] + uxE * bl * t1
@@ -981,7 +1041,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       }
     }
     let boardAtlas: THREE.Texture | null = null
-    const atlasH = Math.max(CELL_H, (boardRows + 1) * CELL_H)
+    const atlasH = Math.max(CELL_H_ONE, cursorY + (rowH || CELL_H_ONE))
     for (const { geo, rect } of boardQuads) {
       const u0 = rect.x / ATLAS_W
       const u1 = (rect.x + rect.w) / ATLAS_W
@@ -1003,16 +1063,30 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       cx2.fillStyle = '#FFFFFF'
       boardNames.forEach((nm) => {
         const r = boardCells.get(nm)!
-        // The glyph fills the cell it is drawn in. Height is what the eye needs, so the font starts at
-        // 84% of the cell and shrinks only when the name does not fit the width it was given.
         const label = nm.toUpperCase()
-        cx2.font = `bold ${GLYPH}px sans-serif`
-        const wide = cx2.measureText(label).width
-        const size = wide > r.w - 24 ? Math.max(20, Math.round(GLYPH * ((r.w - 24) / wide))) : GLYPH
-        cx2.font = `bold ${size}px sans-serif`
-        cx2.lineWidth = Math.max(4, Math.round(size * 0.13))
-        cx2.strokeText(label, r.x + r.w / 2, r.y + r.h / 2, r.w - 24)
-        cx2.fillText(label, r.x + r.w / 2, r.y + r.h / 2, r.w - 24)
+        if (r.h !== CELL_H_ONE) {
+          // Long name: two or three lines at 70 px, or the largest size down to 58 px that fits three.
+          // 70 px on a 0.84 m board is the same 0.26 m of letter as 94 px on a 0.42 m board.
+          const { lines, size } = boardLayout(label)
+          cx2.font = `bold ${size}px sans-serif`
+          cx2.lineWidth = Math.max(4, Math.round(size * 0.13))
+          const mid = r.y + r.h / 2
+          const first = mid - ((lines.length - 1) * size) / 2
+          lines.forEach((ln, k) => {
+            cx2.strokeText(ln, r.x + r.w / 2, first + k * size, r.w - 24)
+            cx2.fillText(ln, r.x + r.w / 2, first + k * size, r.w - 24)
+          })
+        } else {
+          // One line: the glyph fills the cell. Height is what the eye needs, so the font starts at
+          // 84% of the cell and shrinks only when the name does not fit the width it was given.
+          cx2.font = `bold ${GLYPH_ONE}px sans-serif`
+          const wide = cx2.measureText(label).width
+          const size = wide > r.w - 24 ? Math.max(20, Math.round(GLYPH_ONE * ((r.w - 24) / wide))) : GLYPH_ONE
+          cx2.font = `bold ${size}px sans-serif`
+          cx2.lineWidth = Math.max(4, Math.round(size * 0.13))
+          cx2.strokeText(label, r.x + r.w / 2, r.y + r.h / 2, r.w - 24)
+          cx2.fillText(label, r.x + r.w / 2, r.y + r.h / 2, r.w - 24)
+        }
       })
       const tex = new THREE.CanvasTexture(cv)
       tex.colorSpace = THREE.SRGBColorSpace
@@ -1027,7 +1101,10 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       // in megapixels and megabytes at four bytes a pixel.
       ;(window as unknown as { __boardAtlas?: unknown }).__boardAtlas = {
         names: boardNames.length,
-        rows: boardRows + 1,
+        oneLines: boardNames.filter((n) => boardCells.get(n)!.h === CELL_H_ONE).length,
+        threeLine: boardNames.filter((n) => boardCells.get(n)!.h === CELL_H_THREE).length,
+        fourLine: boardNames.filter((n) => boardCells.get(n)!.h === CELL_H_FOUR).length,
+        rows,
         w: ATLAS_W,
         h: atlasH,
         mp: +((ATLAS_W * atlasH) / 1e6).toFixed(2),
@@ -1195,8 +1272,8 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         m.onBeforeCompile = (sh, r) => {
           prev(sh as never, r)
           sh.vertexShader = sh.vertexShader
-            .replace('#include <common>', '#include <common>\nattribute float aVar;\nvarying float vVar;\nvarying float vShort;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
-            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShort = step(3.5, aVar);\nvVar = aVar - vShort * 4.0;\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvWNrm = normalize(mat3(modelMatrix) * objectNormal);')
+            .replace('#include <common>', '#include <common>\nattribute float aVar;\nvarying float vVar;\nvarying float vShort;\nvarying float vTall63;\nvarying float vTall84;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
+            .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShort = step(3.5, mod(aVar, 8.0));\nvTall63 = step(7.5, mod(aVar, 16.0));\nvTall84 = step(15.5, aVar);\nvVar = mod(aVar, 4.0);\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvWNrm = normalize(mat3(modelMatrix) * objectNormal);')
             .replace('#include <uv_vertex>', `#include <uv_vertex>
   {
     // Window rows are anchored to the ground, not to this building's own roof. ExtrudeGeometry gives a
@@ -1212,7 +1289,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
     vMapUv = vec2(du, wq.y - 4.06) / 12.8;
   }`)
           sh.fragmentShader = sh.fragmentShader
-            .replace('#include <common>', '#include <common>\nvarying float vVar;\nvarying float vShort;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
+            .replace('#include <common>', '#include <common>\nvarying float vVar;\nvarying float vShort;\nvarying float vTall63;\nvarying float vTall84;\nvarying vec3 vWPos;\nvarying vec3 vWNrm;')
             .replace(
               '#include <color_fragment>',
               `#include <color_fragment>
@@ -1319,7 +1396,8 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
   // canopy paints it at 3.50; a shorter one keeps the board where it always was and drops its canopy
   // below it instead, so the name still reads from a walking eye. vShort rides in aVar's high bit.
   float gfLo = mix(3.50, gfTop + 0.04, vShort);
-  float gfHi = gfLo + 0.70 + vVar * 0.06;
+  // A bay whose name needs two or three lines carries a taller board, so the glyph keeps its height.
+  float gfHi = gfLo + mix(mix(0.70 + vVar * 0.06, 0.91, vTall63), 1.12, vTall84);
   float gfNbW = step(gfA - 0.015, f.x) * step(f.x, gfB + 0.015);
   float gfNbHas = step(0.12, fract(shopSeed * 11.3));
   float gfNb = step(gfLo, wy) * (1.0 - step(gfHi, wy)) * gfNbW * gfNbHas;
