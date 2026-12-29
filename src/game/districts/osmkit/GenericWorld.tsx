@@ -961,10 +961,20 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         cx2.lineWidth = 9
         cx2.strokeStyle = 'rgba(0,0,0,0.55)'
         cx2.fillStyle = '#FFFFFF'
-        cx2.font = 'bold 68px sans-serif'
-        const t = nm.toUpperCase()
-        cx2.strokeText(t, x + CW / 2, yy + CH / 2, CW - 24)
-        cx2.fillText(t, x + CW / 2, yy + CH / 2, CW - 24)
+        // The glyph fills the cell it is drawn in. It was a fixed 68 px in a 112 px cell, so a 0.42 m
+        // board carried a 0.255 m name - readable at about 15 m against about 40 m for the city's
+        // 8 x 1.5 m boards, which is why a district street read as unreadable next to the city view.
+        // Height is what the eye needs, so the font starts at 84% of the cell and shrinks only when a
+        // long name would not fit the width. The board's own proportions do not change.
+        const label = nm.toUpperCase()
+        const maxH = Math.round(CH * 0.84)
+        cx2.font = `bold ${maxH}px sans-serif`
+        const wide = cx2.measureText(label).width
+        const size = wide > CW - 24 ? Math.max(20, Math.round(maxH * ((CW - 24) / wide))) : maxH
+        cx2.font = `bold ${size}px sans-serif`
+        cx2.lineWidth = Math.max(4, Math.round(size * 0.13))
+        cx2.strokeText(label, x + CW / 2, yy + CH / 2, CW - 24)
+        cx2.fillText(label, x + CW / 2, yy + CH / 2, CW - 24)
       })
       const tex = new THREE.CanvasTexture(cv)
       tex.colorSpace = THREE.SRGBColorSpace
