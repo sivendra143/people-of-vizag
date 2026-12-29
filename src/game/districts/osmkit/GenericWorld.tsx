@@ -1093,12 +1093,6 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       const tex = new THREE.CanvasTexture(cv)
       tex.colorSpace = THREE.SRGBColorSpace
       tex.anisotropy = 8
-      // Two bytes a pixel, not four. The atlas is white text with a dark outline on transparent, so
-      // luminance plus alpha carries everything the material reads: GL returns (l, l, l, a) for a
-      // luminance-alpha texture, which is exactly what the map's rgb and the alpha test want. This
-      // halves the atlas, which is the biggest texture this scene carries.
-      tex.format = THREE.LuminanceAlphaFormat
-      tex.type = THREE.UnsignedByteType
       // Mipmapped text behind an alpha test speckles: as the mip averages the glyph with the
       // transparent cell, alpha drops under the test and the letters dissolve into scattered
       // pixels. No mips and a linear filter keep the glyph's own alpha intact.
@@ -1116,7 +1110,7 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
         w: ATLAS_W,
         h: atlasH,
         mp: +((ATLAS_W * atlasH) / 1e6).toFixed(2),
-        mb: +((ATLAS_W * atlasH * 2) / 1048576).toFixed(1),
+        mb: +((ATLAS_W * atlasH * 4) / 1048576).toFixed(1),
       }
     }
     // Rooftop water tanks: the uniform flat tops read as unfinished; a dark tank
