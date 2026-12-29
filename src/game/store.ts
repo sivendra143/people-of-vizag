@@ -88,6 +88,9 @@ type GameState = {
   businessMinH: number
   setReady: () => void
   setStreetReady: () => void
+  /** True while the district's shaders are being compiled ahead of the first frame. */
+  compiling: boolean
+  setCompiling: (v: boolean) => void
   enter: () => void
   /** Open "become visible" (character creation + profile). */
   startCreate: () => void
@@ -141,6 +144,7 @@ export const useGame = create<GameState>((set, get) => ({
   phase: 'intro',
   ready: false,
   streetReady: false,
+  compiling: false,
   enteredAt: 0,
   landmark: '5TH BLOCK',
   pointerLocked: false,
@@ -228,6 +232,7 @@ export const useGame = create<GameState>((set, get) => ({
     }
   },
   setReady: () => set({ ready: true }),
+  setCompiling: (v: boolean) => set({ compiling: v }),
   setStreetReady: () => {
     if (typeof window !== 'undefined') {
       const qa = (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {})
