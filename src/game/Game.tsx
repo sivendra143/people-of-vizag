@@ -589,102 +589,6 @@ function EntryDistrictPrefetch() {
   return null
 }
 
-/**
- * Compile every shader the district needs while the render loop is held, then let frames start.
- *
- * Why this exists: the world used to compile lazily on its first rendered frame, which meant the
- * visitor waited through ~71 programs linked back to back on the main thread (~10.5 s on the gate
- * machine, identical cold and warm). Holding the loop and compiling first moves that work off the
- * critical path: with KHR_parallel_shader_compile the driver links off-thread, and the last drawn
- * frame or the cover stays on screen throughout.
- *
- * The fallback is deliberately not silent: without the extension three's compileAsync falls back to
- * a blocking compile. That is still better than a first-frame stall, because it happens while the
- * cover is up rather than on the frame the visitor is waiting for, but `__t.compileParallel` records
- * false so a QA run can see which path the machine took.
- */
-function CompileAhead() {
-  const compiling = useGame((s) => s.compiling)
-  const setCompiling = useGame((s) => s.setCompiling)
-  const gl = useThree((s) => s.gl)
-  const scene = useThree((s) => s.scene)
-  const camera = useThree((s) => s.camera)
-  useEffect(() => {
-    if (!compiling) return
-    let cancelled = false
-    const qa = (((window as unknown as Record<string, unknown>).__t as Record<string, number | boolean>) ||= {})
-    const parallel = !!gl.getContext().getExtension('KHR_parallel_shader_compile')
-    qa.compileParallel = parallel
-    qa.compileStart = performance.now()
-    if (!parallel) console.warn('[compile] KHR_parallel_shader_compile missing: compiling blocking, cover held')
-    const done = () => {
-      qa.compileEnd = performance.now()
-      qa.compiledPrograms = gl.info.programs ? gl.info.programs.length : 0
-      if (!cancelled) setCompiling(false)
-    }
-    // WHAT TO COMPILE. compileAsync walks every object in the scene it is handed, so handing it the
-    // whole scene means creating every program on the main thread - which is what a 8.6 s task in the
-    // entry turned out to be. Hand it the opening shot instead: one proxy per material the camera can
-    // actually see, and let the rest compile lazily as it comes into view. three's compile() takes
-    // materials from the first argument and lights from the third, so the proxies carry no lights of
-    // their own and the real scene's lighting still decides the program.
-    const all = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('compileall')
-    let root: THREE.Object3D = scene
-    if (!all) {
-      // The frustum is only as good as the camera's matrices, and before the first frame neither is
-      // guaranteed to be current: a stale one would compile the wrong set, or nothing at all.
-      camera.updateMatrixWorld()
-      camera.matrixWorldInverse.copy(camera.matrixWorld).invert()
-      const frustum = new THREE.Frustum().setFromProjectionMatrix(
-        new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
-      )
-      const near = new THREE.Group()
-      const seen = new Set<unknown>()
-      const sphere = new THREE.Sphere()
-      scene.traverseVisible((o) => {
-        const m = o as THREE.Mesh
-        if (!(m.isMesh || (o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || (o as THREE.Line).isLine)) return
-        if (m.geometry) {
-          if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere()
-          const bs = m.geometry.boundingSphere
-          if (bs) {
-            sphere.copy(bs).applyMatrix4(o.matrixWorld)
-            if (!frustum.intersectsSphere(sphere)) return
-          }
-        }
-        const mat = m.material
-        if (!mat || seen.has(mat)) return
-        seen.add(mat)
-        if ((o as THREE.Sprite).isSprite) near.add(new THREE.Sprite(mat as THREE.SpriteMaterial))
-        else near.add(new THREE.Mesh(m.geometry, mat as THREE.Material))
-      })
-      qa.compileNearMaterials = seen.size
-      // An empty frustum means the camera's matrices or the scene's bounds were not what we assumed.
-      // Compiling nothing would hand the whole cost back to the first frame with no sign that it
-      // happened, so say so and fall back to the old scope rather than pretend.
-      if (!seen.size) {
-        qa.compileEmpty = true
-        console.warn('[compile] opening shot matched no materials: compiling the whole scene')
-      } else root = near
-    }
-    const total = new Set<unknown>()
-    scene.traverseVisible((o) => {
-      const mat = (o as THREE.Mesh).material
-      if (mat) total.add(mat)
-    })
-    qa.compileTotalMaterials = total.size
-    qa.compileScopeAll = all
-    const p = gl.compileAsync ? gl.compileAsync(root, camera, scene) : (gl.compile(root, camera, scene), Promise.resolve())
-    p.then(done, done)
-    return () => {
-      // Never leave the loop held: if this unmounts mid-compile the flag must come back down.
-      cancelled = true
-      setCompiling(false)
-    }
-  }, [compiling, gl, scene, camera, setCompiling])
-  return null
-}
-
 function FrameBudgetGuard() {
   const start = useRef(0)
   const frames = useRef(0)
@@ -1220,7 +1124,6 @@ export default function Game() {
   useEffect(() => {
     ;(window as unknown as { __store?: unknown }).__store = useGame
   }, [])
-  const compiling = useGame((s) => s.compiling)
   return (
     <div
       className="game-root"
@@ -1231,9 +1134,7 @@ export default function Game() {
     >
       <EntryDistrictPrefetch />
       <Canvas
-        /* `compiling` holds the loop while CompileAhead links the district's shaders, so the
-           first frame the visitor sees is already compiled instead of compiling. */
-        frameloop={covering || compiling ? 'never' : 'always'}
+        frameloop={covering ? 'never' : 'always'}
         shadows={liteMode || !QA_SHADOWS ? false : { type: THREE.PCFShadowMap }}
         /* `flat` was here, and flat means NoToneMapping: every value went straight to the screen with
            no filmic roll-off, which is why the paving blew out to a single grey and the sky clipped to
@@ -1248,7 +1149,6 @@ export default function Game() {
         <fog attach="fog" args={[daylight.look.fog, 170, 1100]} />
         {/* adaptive quality: step down if this device can't hold ~45fps, back up when it can */}
         {/* renderer counters always collected (cheap); exposed read-only for QA as window.__perf */}
-        <CompileAhead />
         <RenderStats />
         {/* The camera, readable at any phase including the landing orbit. &dump=1 only exists once
             play has started, so the orbit could not be frozen and reproduced: __camNow returns the
