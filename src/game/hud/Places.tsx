@@ -6,6 +6,7 @@ import { useGame } from '../store'
 import { visitorReason } from './visitorCopy'
 import { PlaceGo } from './PlaceGo'
 import places from '../districts/osmkit/places.json'
+import placesSupplement from '../districts/osmkit/places-supplement.json'
 import landmarks from '../districts/osmkit/landmarks.json'
 import { businesses, nearestBusiness, nearestPlot, businessNearPlot, plotDistance, plotAt, SHOP_IN_FRONT_MAX } from '../businesses'
 import { allRecords, recordFor, recordLine, type VenueRecord } from './records'
@@ -35,12 +36,52 @@ type Stand = {
   gen?: { rule: string; d: number; gap: number | null; build: string }
 }
 type StandsFile = Record<string, Record<string, Stand>> & { _unreachable?: Record<string, Record<string, string>> }
-const STANDS = standsRaw as unknown as StandsFile
+/**
+ * The rows added to the place table after places.json was last generated, kept in their own small
+ * file so a correction does not have to go through the six-megabyte table. Merge order is places.json
+ * first and the supplement after it: a stand key in both is the supplement's, and a place row already
+ * in places.json is skipped rather than added twice, so re-running the fill is safe.
+ */
+type SupplementRow = { n: string; w: boolean; x: number; z: number; src?: string; c?: string; street?: string }
+const SUPPLEMENT = placesSupplement as unknown as {
+  places: Record<string, SupplementRow[]>
+  stands: Record<string, Record<string, Stand>>
+}
+function withSupplement(table: StandsFile): StandsFile {
+  const out: StandsFile = { ...table }
+  for (const [district, stands] of Object.entries(SUPPLEMENT.stands)) {
+    out[district] = { ...(table[district] ?? {}), ...stands }
+  }
+  return out
+}
+const STANDS = withSupplement(standsRaw as unknown as StandsFile)
 /** Why a row has no stand point, where that has been decided. Shown instead of a bare refusal. */
 function whyUnreachable(district: string, name: string): string | null {
   return STANDS._unreachable?.[district]?.[name] ?? null
 }
 const standKey = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '')
+
+/**
+ * A row's identity for the merge: its folded name and where it stands, to the metre. Name alone is
+ * not enough - the city carries a Hindustan Petroleum in Pendurthi and another 13 km away, and a
+ * second place of the same name is a second place.
+ */
+const rowKey = (r: { n: string; x: number; z: number }) => `${standKey(r.n)}@${Math.round(r.x)}:${Math.round(r.z)}`
+/** The whole-city table is the union of the districts, so it gets every supplement row. */
+const CITY_DISTRICT = 'cityvizag'
+function withSupplementRows(rows: SupplementRow[], district: string): SupplementRow[] {
+  const add = district === CITY_DISTRICT ? Object.values(SUPPLEMENT.places).flat() : SUPPLEMENT.places[district] ?? []
+  if (!add.length) return rows
+  const seen = new Set(rows.map(rowKey))
+  const out = rows.slice()
+  for (const r of add) {
+    const k = rowKey(r)
+    if (seen.has(k)) continue
+    seen.add(k)
+    out.push(r)
+  }
+  return out
+}
 /** The authored stand point for a row, or null when the row has none. */
 // How far a name match may sit from the row's own stand and still be that row's place.
 const MATCH_RADIUS = 300
@@ -303,8 +344,7 @@ export function Places() {
       stop = true
     }
   }, [])
-  const listRaw = (places as Record<string, { n: string; w: boolean; c?: string }[]>)[district]
-  const list = listRaw ?? []
+  const list = withSupplementRows((places as Record<string, SupplementRow[]>)[district] ?? [], district)
   // The district's own footprint, from the positions of the places it lists. The stand loader uses it
   // to tell a stand of this district from one filed under another; without it the loader falls back
   // to a 1.5 km radius, which in a rebuilt district deletes good stands at the edge.
