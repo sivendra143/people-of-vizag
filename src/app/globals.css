@@ -565,6 +565,25 @@ body:has(.touch-pause) .hud-status {
   font-weight: 800;
   font-size: 17px;
   letter-spacing: 0.1em;
+  /* The district compiles its shaders with the render loop held, and that takes about ten seconds on a
+     two-core machine. The line above finishes filling in 1.6 s, so without this the cover sits perfectly
+     still for the rest of it and reads as a frozen page. This is opacity on its own layer and no
+     JavaScript, so it keeps moving even while the main thread is inside the compile - which is exactly
+     when a visitor needs to see that something is still happening. */
+  animation: loader-breathe 1.8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes loader-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-label {
+    animation: none;
+  }
 }
 
 /* --- Character select ----------------------------------------------------- */
