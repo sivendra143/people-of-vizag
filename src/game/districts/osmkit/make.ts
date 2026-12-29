@@ -6,6 +6,46 @@ import type { V2 } from '../rkbeach/osm'
 import type { Zone } from '../dwarakanagar/zone'
 
 /** Register an OSM-built district. Data (c) OpenStreetMap contributors, ODbL. Heights INFERRED unless tagged. */
+/** How far a spawn may sit from a modelled road before it is moved onto one. */
+const SPAWN_ON_ROAD_MAX = 20
+
+/**
+ * The nearest point on a modelled carriageway.
+ *
+ * Two faults share this fix. An extract that declares no spawn at all falls back to its own origin,
+ * and one extract - Bheemunipatnam - declares (0,0) with the nearest road 26.8 m away. Both leave the
+ * visitor standing in a field or in the sea at the moment they arrive, which is the same bug wearing
+ * two hats. Measured across all 40 districts that declare a spawn: every one but Bheemunipatnam sits
+ * at 0.0 m from a road, so this rule touches exactly one district today and covers the next extract
+ * that ships without a spawn.
+ */
+function nearestRoadPoint(roads: { k: string; p: [number, number][] }[], x: number, z: number) {
+  let best = Infinity
+  let bx = x
+  let bz = z
+  for (const r of roads) {
+    if (r.k === 'footway' || r.k === 'steps' || r.k === 'cycleway' || r.k === 'path') continue
+    const p = r.p
+    for (let i = 1; i < p.length; i++) {
+      const [ax, az] = p[i - 1]
+      const [cx, cz] = p[i]
+      const dx = cx - ax
+      const dz = cz - az
+      const L2 = dx * dx + dz * dz || 1
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2))
+      const px = ax + dx * t
+      const pz = az + dz * t
+      const d = Math.hypot(x - px, z - pz)
+      if (d < best) {
+        best = d
+        bx = px
+        bz = pz
+      }
+    }
+  }
+  return { x: bx, z: bz, d: best }
+}
+
 export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zone?: Zone) {
   const data = buildData(raw as Raw)
   if (zone) {
@@ -31,7 +71,12 @@ export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zon
       }
     }
   }
-  const [sx, sz] = data.spawn
+  // A spawn has to be on the street the visitor can walk. An extract with no spawn falls back to its
+  // own origin, which may be a field or the sea; Bheemunipatnam declares (0,0) with the nearest road
+  // 26.8 m away. Both are moved onto the nearest carriageway rather than left where they land.
+  const declared = (data.spawn ?? [0, 0]) as [number, number]
+  const road = nearestRoadPoint(data.roads, declared[0], declared[1])
+  const [sx, sz] = !zone && road.d > SPAWN_ON_ROAD_MAX ? [road.x, road.z] : declared
   const xs: number[] = [sx]
   const zs: number[] = [sz]
   const eat = (p: V2[]) => p.forEach((q) => { xs.push(q[0]); zs.push(q[1]) })
