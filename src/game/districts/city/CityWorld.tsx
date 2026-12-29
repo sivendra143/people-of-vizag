@@ -881,6 +881,19 @@ function FasciaNames({ list }: { list: Front[] }) {
   const built = useMemo(() => {
     if (!rows.length || !list.length || typeof document === 'undefined') return null
     const bays = fasciaBays(list, rows)
+    // QA, read-only, not load-bearing: how many bays carry a name, per tile and in total. A tile
+    // that returns fronts and no named bays is the honest answer for a building with no shopfront,
+    // and a number settles in one line what a screenshot cannot. Read window.__fascia after a walk.
+    if (typeof window !== 'undefined') {
+      const qa = (((window as unknown as Record<string, unknown>).__fascia as {
+        tiles: number
+        bays: number
+        perTile: number[]
+      }) ||= { tiles: 0, bays: 0, perTile: [] })
+      qa.tiles += 1
+      qa.bays += bays.length
+      qa.perTile.push(bays.length)
+    }
     if (!bays.length) return null
     const COLS = 4
     const CW = 512
