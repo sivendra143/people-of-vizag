@@ -244,6 +244,26 @@ export function Player() {
     }
   }, [])
 
+  // QA: ?at=x,z[,yawDeg] puts the visitor exactly where a shot needs them, so a frame of a named place
+  // does not depend on walking a district from its spawn. Applied on mount and on every district change;
+  // the walk keys take over from there, so it cannot pin a visitor in place.
+  const atDistrict = useGame((s) => s.district)
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const at = new URLSearchParams(window.location.search).get('at')
+    if (!at) return
+    const [x, z, yawDeg] = at.split(',').map(Number)
+    if (!Number.isFinite(x) || !Number.isFinite(z)) return
+    const s = st.current
+    s.pos.set(x, s.pos.y, z)
+    s.camPos.set(x, 2.2, z + 4.2)
+    s.lookAt.set(x, 1.5, z - 6)
+    if (Number.isFinite(yawDeg)) {
+      look.yaw = (yawDeg * Math.PI) / 180
+      look.pitch = 0
+    }
+  }, [atDistrict])
+
   // QA: ?qaosm=1 exposes the same collision readout in a production build, because the walk-through
   // a wall was reported on the live site and a dev-only hook cannot see it there.
   useEffect(() => {
