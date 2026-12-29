@@ -1240,6 +1240,12 @@ export default function Game() {
            and a photograph before any other light change. */
         dpr={profile(level).dpr}
         gl={{ antialias: true, powerPreference: 'high-performance', stencil: false }}
+        /* The tone mapping is set here, on the renderer, before anything can compile: the renderer
+           reported ACES by the time play started, but 45 of the district's programs had already been
+           compiled under NoToneMapping and kept a second program each. `flat` is the only tone-mapping
+           shortcut this version of the canvas has, and it sets NoToneMapping, so this is set directly.
+           A value read at compile time has to be true before the first compile, not the first frame. */
+        onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping }}
         camera={{ fov: 56, near: 0.2, far: WALK_FAR, position: [40, 16, 30] }}
       >
         {/* starting colours of the hour; Lighting keeps them moving with the clock */}
