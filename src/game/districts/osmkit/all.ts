@@ -104,6 +104,26 @@ const loaded = new Map<string, Built>()
  * that matters (going back where you came from); everything older is rebuilt on demand.
  */
 const MAX_RESIDENT = 2
+/**
+ * What a return visit costs, measured 29 Dec on build 081d49d, district nad:
+ *
+ * A district still inside this cap comes back instantly - the built world is reused and nothing is
+ * compiled. A district that has been evicted pays the whole build again, and with it every shader
+ * program: the renderer held 72-75 programs in nad, 46 in siripuram, and 73 again on returning to
+ * nad, because the programs die with the materials they belong to.
+ *
+ * Two things to know before trying to make that cheaper:
+ *
+ * 1. Programs are created as geometry mounts, not all at once. Measured on the same build: 46
+ *    programs at 30 s into the load, 72-75 by about a minute, still climbing as the district
+ *    streamed in. Anything that compiles once at the start - renderer.compileAsync was tried and
+ *    reverted - cannot cover a set that keeps growing behind it. Compile per mount, or not at all.
+ *
+ * 2. The programs are not one shader wearing hats. Steady state in nad: 36 physical, 14 basic, 9
+ *    depth, and a tail of one- and two-off custom shaders. The physical family varies across 107
+ *    cache-key positions, mostly texture and colour-space flags rather than a single boolean, so
+ *    merging them is a materials job in the district build and not a free win.
+ */
 const resident: string[] = []
 function remember(slug: string, built: Built) {
   loaded.set(slug, built)
