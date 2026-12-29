@@ -855,6 +855,36 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
     // belong to. One canvas atlas plus one merged quad mesh, so a street of shops costs a single draw call.
     const boardG: THREE.BufferGeometry[] = []
     const boardNames: string[] = []
+    // PACKED ATLAS. A fixed grid of 96 cells of 512 px ran out partway down a street: Maddilapalem has
+    // 149 distinct names among the buildings that carry a board, so the last third of its bays got no
+    // board at all. Cells are allocated one at a time and packed into rows, and a name that needs more
+    // than 488 px gets a double-width cell instead of a smaller glyph.
+    const ATLAS_W = 2048
+    const CELL_H = 112
+    const CELL_W = 512
+    const CELL_W_WIDE = 1024
+    const MAX_ROWS = 96
+    const GLYPH = Math.round(CELL_H * 0.84)
+    const measureCtx = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null
+    if (measureCtx) measureCtx.font = `bold ${GLYPH}px sans-serif`
+    type Cell = { x: number; y: number; w: number; h: number }
+    const boardCells = new Map<string, Cell>()
+    const boardQuads: { geo: THREE.BufferGeometry; rect: Cell }[] = []
+    let cursorX = 0
+    let cursorY = 0
+    let boardRows = 0
+    const allocCell = (nm: string): Cell | null => {
+      const w = measureCtx && measureCtx.measureText(nm).width > CELL_W - 24 ? CELL_W_WIDE : CELL_W
+      if (cursorX + w > ATLAS_W) {
+        if (boardRows >= MAX_ROWS) return null
+        cursorX = 0
+        cursorY += CELL_H
+        boardRows++
+      }
+      const rect = { x: cursorX, y: cursorY, w, h: CELL_H }
+      cursorX += w
+      return rect
+    }
     {
       const withShops = data.BUILDINGS.filter((b) => b.shops.length > 0 && b.h >= 3.2)
         .map((b) => ({ b, d: Math.hypot((b.bb[0] + b.bb[1]) / 2 - data.spawn[0], (b.bb[2] + b.bb[3]) / 2 - data.spawn[1]) }))
@@ -909,13 +939,14 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
               const dA = Math.max(lo, bxi * 3.2 + gfA * 3.2 + 0.12)
               const dB = Math.min(hi, bxi * 3.2 + gfB * 3.2 - 0.12)
               if (dB - dA < 0.5) continue
-              if (boardNames.length >= 96) break
               const nm = b.shops[si % b.shops.length]
               si++
-              let cell = boardNames.indexOf(nm)
-              if (cell < 0) {
-                if (boardNames.length >= 96) break
-                cell = boardNames.length
+              let rect = boardCells.get(nm)
+              if (!rect) {
+                const made = allocCell(nm)
+                if (!made) break
+                rect = made
+                boardCells.set(nm, rect)
                 boardNames.push(nm)
               }
               const t0 = (dA - du0) / dSpan
@@ -933,19 +964,16 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
               const az3 = az + nz * off
               const bx3 = bx2 + nx * off
               const bz3 = bz2 + nz * off
-              const u0 = (cell % 4) / 4
-              const v0 = 1 - (Math.floor(cell / 4) + 1) / 24
               const quad = new THREE.BufferGeometry()
               quad.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
                 ax3, yA, az3, bx3, yA, bz3, bx3, yA + hg, bz3,
                 ax3, yA, az3, bx3, yA + hg, bz3, ax3, yA + hg, az3,
               ]), 3))
               quad.setAttribute('normal', new THREE.BufferAttribute(new Float32Array([nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz, nx, 0, nz]), 3))
-              quad.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([
-                u0, v0, u0 + 0.25, v0, u0 + 0.25, v0 + 1 / 24,
-                u0, v0, u0 + 0.25, v0 + 1 / 24, u0, v0 + 1 / 24,
-              ]), 2))
               quad.setAttribute('color', new THREE.BufferAttribute(new Float32Array(18).fill(1), 3))
+              // A cell's rect is not final until every name is packed, because the atlas grows downward
+              // as rows fill, so the uv is written after the loop when the atlas height is known.
+              boardQuads.push({ geo: quad, rect })
               boardG.push(quad)
             }
           }
@@ -953,40 +981,38 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       }
     }
     let boardAtlas: THREE.Texture | null = null
+    const atlasH = Math.max(CELL_H, (boardRows + 1) * CELL_H)
+    for (const { geo, rect } of boardQuads) {
+      const u0 = rect.x / ATLAS_W
+      const u1 = (rect.x + rect.w) / ATLAS_W
+      const v1 = 1 - rect.y / atlasH
+      const v0 = 1 - (rect.y + rect.h) / atlasH
+      geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([u0, v0, u1, v0, u1, v1, u0, v0, u1, v1, u0, v1]), 2))
+    }
     if (boardNames.length && typeof document !== 'undefined') {
-      const COLS = 4
-      const ROWS = 24
-      const CW = 512
-      const CH = 112
       const cv = document.createElement('canvas')
-      cv.width = COLS * CW
-      cv.height = ROWS * CH
+      cv.width = ATLAS_W
+      cv.height = atlasH
       const cx2 = cv.getContext('2d')!
       // Text only, on a transparent cell: the board behind it is painted by the wall shader in the
       // shop's own colour, so the name sits on that board instead of on a dark plate over it.
       cx2.clearRect(0, 0, cv.width, cv.height)
-      boardNames.forEach((nm, i) => {
-        const x = (i % COLS) * CW
-        const yy = Math.floor(i / COLS) * CH
-        cx2.textAlign = 'center'
-        cx2.textBaseline = 'middle'
-        cx2.lineWidth = 9
-        cx2.strokeStyle = 'rgba(0,0,0,0.55)'
-        cx2.fillStyle = '#FFFFFF'
-        // The glyph fills the cell it is drawn in. It was a fixed 68 px in a 112 px cell, so a 0.42 m
-        // board carried a 0.255 m name - readable at about 15 m against about 40 m for the city's
-        // 8 x 1.5 m boards, which is why a district street read as unreadable next to the city view.
-        // Height is what the eye needs, so the font starts at 84% of the cell and shrinks only when a
-        // long name would not fit the width. The board's own proportions do not change.
+      cx2.textAlign = 'center'
+      cx2.textBaseline = 'middle'
+      cx2.strokeStyle = 'rgba(0,0,0,0.55)'
+      cx2.fillStyle = '#FFFFFF'
+      boardNames.forEach((nm) => {
+        const r = boardCells.get(nm)!
+        // The glyph fills the cell it is drawn in. Height is what the eye needs, so the font starts at
+        // 84% of the cell and shrinks only when the name does not fit the width it was given.
         const label = nm.toUpperCase()
-        const maxH = Math.round(CH * 0.84)
-        cx2.font = `bold ${maxH}px sans-serif`
+        cx2.font = `bold ${GLYPH}px sans-serif`
         const wide = cx2.measureText(label).width
-        const size = wide > CW - 24 ? Math.max(20, Math.round(maxH * ((CW - 24) / wide))) : maxH
+        const size = wide > r.w - 24 ? Math.max(20, Math.round(GLYPH * ((r.w - 24) / wide))) : GLYPH
         cx2.font = `bold ${size}px sans-serif`
         cx2.lineWidth = Math.max(4, Math.round(size * 0.13))
-        cx2.strokeText(label, x + CW / 2, yy + CH / 2, CW - 24)
-        cx2.fillText(label, x + CW / 2, yy + CH / 2, CW - 24)
+        cx2.strokeText(label, r.x + r.w / 2, r.y + r.h / 2, r.w - 24)
+        cx2.fillText(label, r.x + r.w / 2, r.y + r.h / 2, r.w - 24)
       })
       const tex = new THREE.CanvasTexture(cv)
       tex.colorSpace = THREE.SRGBColorSpace
@@ -997,6 +1023,16 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       tex.generateMipmaps = false
       tex.minFilter = THREE.LinearFilter
       boardAtlas = tex
+      // Read-out for the memory and coverage numbers: names that got a cell, rows used, and the atlas
+      // in megapixels and megabytes at four bytes a pixel.
+      ;(window as unknown as { __boardAtlas?: unknown }).__boardAtlas = {
+        names: boardNames.length,
+        rows: boardRows + 1,
+        w: ATLAS_W,
+        h: atlasH,
+        mp: +((ATLAS_W * atlasH) / 1e6).toFixed(2),
+        mb: +((ATLAS_W * atlasH * 4) / 1048576).toFixed(1),
+      }
     }
     // Rooftop water tanks: the uniform flat tops read as unfinished; a dark tank
     // on ~45% of taller roofs (nearest 220 to the spawn) breaks the silhouette.
