@@ -1240,11 +1240,6 @@ export default function Game() {
            and a photograph before any other light change. */
         dpr={profile(level).dpr}
         gl={{ antialias: true, powerPreference: 'high-performance', stencil: false }}
-        /* Set once, at creation, and not left to a default that arrives later: the renderer reported
-           ACES by the time play started, but 45 of the district's programs had already been compiled
-           under NoToneMapping and kept a second program each. A value that is read at compile time has
-           to be true before the first compile, not before the first frame. */
-        toneMapping={THREE.ACESFilmicToneMapping}
         camera={{ fov: 56, near: 0.2, far: WALK_FAR, position: [40, 16, 30] }}
       >
         {/* starting colours of the hour; Lighting keeps them moving with the clock */}
