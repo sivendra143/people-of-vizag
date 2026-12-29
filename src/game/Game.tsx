@@ -562,6 +562,32 @@ import { qualityDrop } from './frameBudget'
 import { setWorldReady, useBootFlag } from './boot'
 import { ENTRY_DISTRICT } from './districts'
 import { StaticMerge } from './scene/StaticMerge'
+import { prefetchDistrict } from './districts/prefetch'
+import type { DistrictId } from './districts/registry'
+
+/**
+ * Fetch the district the visitor is about to enter while the cover is still up.
+ *
+ * Why: the press-to-enter window is, measured end to end, entirely the district's own osm.json
+ * being fetched and parsed at the moment of entry - 5,705 ms on one cold run and 7,311 ms on
+ * another, with the build step after it at 16 ms. The district is known at boot (ENTRY_DISTRICT),
+ * so the download does not have to wait for the press. It starts here, once the first world is up
+ * and the cover is showing, so it never competes with the boot bundle for bandwidth.
+ *
+ * This only warms the download. Nothing here activates a district, touches the store or builds a
+ * world; if it fails, the press starts a clean request of its own.
+ */
+function EntryDistrictPrefetch() {
+  const streetReady = useGame((s) => s.streetReady)
+  const done = useRef(false)
+  useEffect(() => {
+    if (!streetReady || done.current) return
+    done.current = true
+    if (!ENTRY_DISTRICT) return
+    prefetchDistrict(ENTRY_DISTRICT as DistrictId)
+  }, [streetReady])
+  return null
+}
 
 function FrameBudgetGuard() {
   const start = useRef(0)
@@ -1100,6 +1126,7 @@ export default function Game() {
         if (!isTouch && e.target instanceof HTMLCanvasElement && useGame.getState().phase === 'play') requestLook(true)
       }}
     >
+      <EntryDistrictPrefetch />
       <Canvas
         frameloop={covering ? 'never' : 'always'}
         shadows={liteMode || !QA_SHADOWS ? false : { type: THREE.PCFShadowMap }}
