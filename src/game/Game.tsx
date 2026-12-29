@@ -1250,10 +1250,9 @@ export default function Game() {
            fall into 9 combinations of colour space, env map and texture slots, and 16 of them are one
            material compiled under srgb-linear and again under srgb. A renderer value read at compile
            time has to be true before the first compile, not before the first frame. */
-        /* CONTROL BUILD ONLY - the two renderer pins removed so their effect on the program count can
-           be measured against the pinned build. Never to be merged: it renders under NoToneMapping. */
         onCreated={({ gl }) => {
-          void gl
+          gl.toneMapping = THREE.ACESFilmicToneMapping
+          gl.outputColorSpace = THREE.SRGBColorSpace
         }}
         camera={{ fov: 56, near: 0.2, far: WALK_FAR, position: [40, 16, 30] }}
       >
