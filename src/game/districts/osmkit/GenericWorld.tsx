@@ -1070,8 +1070,10 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
           const { lines, size } = boardLayout(label)
           cx2.font = `bold ${size}px sans-serif`
           cx2.lineWidth = Math.max(4, Math.round(size * 0.13))
-          const mid = r.y + r.h / 2
-          const first = mid - ((lines.length - 1) * size) / 2
+          // Bottom-aligned: the board grew upward to fit the lines, so the name sits down near the
+          // canopy rather than floating in the middle of the taller board.
+          const last = r.y + r.h - Math.round(size * 0.55)
+          const first = last - (lines.length - 1) * size
           lines.forEach((ln, k) => {
             cx2.strokeText(ln, r.x + r.w / 2, first + k * size, r.w - 24)
             cx2.fillText(ln, r.x + r.w / 2, first + k * size, r.w - 24)
