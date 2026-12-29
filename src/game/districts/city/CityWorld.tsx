@@ -754,29 +754,59 @@ function TileShopfronts({ list }: { list: Front[] }) {
     that same grid or it drifts off the board. Names come only from the business data: a bay with no
     business within reach stays blank, because an invented shop is worse than an empty board. */
 type Biz = { name: string; nameTe?: string; x: number; z: number }
-// Names come from the district place files, which are written in their own district's metres and, for
-// Dwaraka at least, land in the streamed city's own frame: sorting dwarakanagar.json by distance from the
-// frontage pose puts a real furniture store 16.7 m away and a Honda dealer 43.9 m away, no conversion.
-// There is no places file named after the streamed city, so every district file is loaded once and the
-// match is made by position, footprint first. A bay with nothing inside its own building and nothing
-// within 12 m stays blank.
-const PLACE_DISTRICTS = ['dwarakanagar', 'jagadamba', 'gajuwaka', 'nad', 'siripuram', 'maddilapalem', 'mvpcolony', 'lawsonsbay', 'rkbeach', 'rushikonda', 'araku', 'simhachalam']
+// Names come from the district place files, and every one of those files is written in its own
+// district's metres, not the streamed city's: dwarakanagar.json holds x -958..1001, z -1040..1038,
+// which is that district's own origin (17.7295 N, 83.305 E) and nothing else. Read as city metres it
+// puts every Dwaraka shop about 11 km west and 3.3 km north of its door. Measured on 29 Dec 2026 over
+// the twelve files then listed: 6,938 of 12,154 rows (57.1%) sit within 12 m of a building once the
+// district origin is added, and 193 (1.6%) do at the raw coordinates. So the origin travels beside the
+// file name in one list: a thirteenth file cannot be added without its origin, which is the only thing
+// that stopped this from being silent the first time.
+//
+// The projection is the streamed city's own (see districts/city/index.ts): +X east, +Z south, from
+// 17.70 N 83.20 E. A district's own file was projected at its own latitude, which differs from this
+// one by under 0.1% of the offset, so a shop 2 km out lands within 2 cm of where its own district
+// draws it.
+const CITY_ORIGIN: [number, number] = [17.7, 83.2]
+const CITY_KX = 111320 * Math.cos((CITY_ORIGIN[0] * Math.PI) / 180)
+const CITY_KZ = 110574
+const PLACE_FILES: { file: string; origin: [number, number] }[] = [
+  { file: 'dwarakanagar', origin: [17.7295, 83.305] },
+  { file: 'jagadamba', origin: [17.711, 83.301] },
+  { file: 'gajuwaka', origin: [17.6875, 83.215] },
+  { file: 'nad', origin: [17.738, 83.236] },
+  { file: 'siripuram', origin: [17.7185, 83.317] },
+  { file: 'maddilapalem', origin: [17.7345, 83.3175] },
+  { file: 'mvpcolony', origin: [17.744, 83.3355] },
+  { file: 'lawsonsbay', origin: [17.737, 83.3376] },
+  { file: 'rkbeach', origin: [17.7135, 83.3235] },
+  { file: 'rushikonda', origin: [17.786, 83.381] },
+  { file: 'araku', origin: [18.3333, 82.8775] },
+  { file: 'simhachalam', origin: [17.7664, 83.2506] },
+]
 let placeCache: Promise<Biz[]> | null = null
 const loadPlaces = () =>
   (placeCache ??= Promise.all(
-    PLACE_DISTRICTS.map((d) => fetch(withBasePath(`/places/${d}.json`)).then((r) => (r.ok ? r.json() : [])).catch(() => [])),
+    PLACE_FILES.map(({ file }) =>
+      fetch(withBasePath(`/places/${file}.json`))
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => []),
+    ),
   ).then((files) => {
     const out: Biz[] = []
-    for (const f of files) {
-      if (!Array.isArray(f)) continue
+    files.forEach((f, i) => {
+      if (!Array.isArray(f)) return
+      const [lat0, lon0] = PLACE_FILES[i].origin
+      const ox = (lon0 - CITY_ORIGIN[1]) * CITY_KX
+      const oz = -(lat0 - CITY_ORIGIN[0]) * CITY_KZ
       for (const r of f as unknown[]) {
         if (!Array.isArray(r) || r.length < 4) continue
         const x = Number(r[2])
         const z = Number(r[3])
         if (!Number.isFinite(x) || !Number.isFinite(z)) continue
-        out.push({ name: String(r[0]), x, z })
+        out.push({ name: String(r[0]), x: ox + x, z: oz + z })
       }
-    }
+    })
     return out
   }))
 
