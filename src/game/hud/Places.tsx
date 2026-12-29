@@ -11,6 +11,7 @@ import { businesses, nearestBusiness, nearestPlot, businessNearPlot, plotDistanc
 import { allRecords, recordFor, recordLine, type VenueRecord } from './records'
 import { projectLatLon } from '../geo'
 import { dockLabel } from './dockLabel'
+import { districtInfo } from '../districts/registry'
 import { player } from '../people/bodies'
 import { active, getDistrict, planArrival, walkable as walkableAt, sightClear, setQaRoadGate } from '../districts/active'
 import standsRaw from '../districts/osmkit/stands.json'
@@ -1001,15 +1002,22 @@ export function Places() {
   return (
     <div className="places-dock">
       <button className="slant hud-find" onClick={() => setOpen(!open)}>
-        {/* Two numbers, because one was a lie: 50 researched names is what the list holds, but the
-            modelled street can only walk you to the rows with coordinates, and a single count read
-            as "fifty places you can visit". */}
+        {/* One number, and it says what it counts. It used to read "2 OF 2889 LISTED": the numerator
+            was the rows whose stand landed on ground the app had registered, and in the whole-city
+            district that is only ever the nine tiles around the player, so it read 2 of everything
+            while the district was working perfectly. "How many can I walk to right now" is a fair
+            question in a district that is one tile set and a meaningless one in a district that
+            streams the city in as you walk, so the dock now names the district and counts what the
+            district lists - the same number the district list shows, from the same file. */}
         <span className="unslant">
-          {/* A visitor is told what they can walk to, not what fraction of a build exists. The
-              fraction invites "what are the other 57", which is a question about the build rather
-              than about Vizag, so it lives behind ?qa=1 and in the reports. */}
+          {/* The walkable fraction still exists for QA, where "what are the others" is a question
+              about the build and someone is there to answer it. */}
           {!isTouch && <span className="keycap">P</span>} PLACES
-          {state === 'ok' ? ` (${dockLabel(walkable, rows.length, QA)})` : state === 'failed' ? '' : ''}
+          {state === 'ok'
+            ? QA
+              ? ` (${dockLabel(walkable, rows.length, true)})`
+              : ` · ${list.length.toLocaleString('en-IN')} IN ${districtInfo(district).title}`
+            : ''}
           {state === 'ok'
             ? ''
             : state === 'failed'
