@@ -76,10 +76,10 @@
         <label for="num">Their number</label>
         <input id="num" name="num" type="tel" inputmode="tel" placeholder="10-digit mobile number" autocomplete="off" enterkeyhint="send" />
       </div>
-      <button class="send" type="submit">Send on WhatsApp</button>
+      <button class="send" type="submit">Send by email</button>
       <div class="err" id="err" role="alert"></div>
     </form>
-    <p class="or">Or call us on <a id="c-tel" href="tel:+919515575706">+91 95155 75706</a></p>
+    <p class="or">Or email us at <a id="c-tel" href="mailto:hello@itprior.com">hello@itprior.com</a></p>
   </section>
 
   <footer>
@@ -292,8 +292,8 @@
     city: "VIZAG",
     walkLabel: "Walk the beach",
     walkHref: "../",
-    contact: "919515575706",                       // where submissions land, digits only
-    contactLabel: "+91 95155 75706",
+    contact: "hello@itprior.com",                  // where submissions land, the project address
+    contactLabel: "hello@itprior.com",
     footer: "People of Vizag is one story a day from Visakhapatnam: the fisher at Lawsons Bay, the welder at the shipyard, the dosa master at Siripuram."
   };
 
@@ -354,7 +354,7 @@
   $("c-walk2").textContent = CITY.walkLabel.toLowerCase();
   $("c-walk2").href = CITY.walkHref;
   $("c-tel").textContent = CITY.contactLabel;
-  $("c-tel").href = "tel:+" + CITY.contact;
+  $("c-tel").href = "mailto:" + CITY.contact;
   $("c-foot").textContent = CITY.footer;
   document.title = CITY.name + " \u2014 one story a day";
 
@@ -436,7 +436,9 @@
     $("today").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  // Submission: a name and a number, straight to WhatsApp. No backend, nothing stored.
+  // Submission: a name and a number, into the reader's own mail app addressed to the project.
+  // No backend and nothing stored, and no personal mobile anywhere in the page: the address is
+  // the project inbox, and the subject names the person so a reply is useful when it arrives.
   var form = $("form"), who = $("who"), num = $("num"), err = $("err");
 
   form.addEventListener("submit", function (ev) {
@@ -462,8 +464,10 @@
     num.removeAttribute("aria-invalid");
 
     var text = "New person for " + CITY.name + "\n\nName: " + name + "\nNumber: +" + digits;
-    window.open("https://wa.me/" + CITY.contact + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-    err.textContent = "Opening WhatsApp \u2014 press send there and it reaches us.";
+    var subject = "New person for " + CITY.name + ": " + name;
+    window.location.href = "mailto:" + CITY.contact + "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(text);
+    err.textContent = "Opening your email \u2014 press send there and it reaches us.";
   });
 
 
