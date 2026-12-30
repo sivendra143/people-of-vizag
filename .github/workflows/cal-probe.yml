@@ -1,0 +1,58 @@
+name: cal probe
+
+# Calibrates the gate's visual assertions on two builds of the same district: the good one (7b098ae)
+# and the one that rendered bare ground (6330a25). Same district, same viewport, same pixel ratio, and
+# two camera setups each: the build's own spawn, and a fixed ?at point so the camera is identical
+# across builds. Publishes nothing.
+on:
+  push:
+    branches: [gate-probe]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  good:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7b098ae
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: sh scripts/build.sh
+      - run: npm i --no-save --no-package-lock playwright@1 pngjs
+      - run: npx playwright install --with-deps chromium
+      - name: probe good
+        env:
+          PROBE_LABEL: good-7b098ae
+        run: |
+          git show origin/gate-probe:scripts/cal-probe.mjs > ./cal-probe.mjs
+          node ./cal-probe.mjs out /people-of-vizag
+
+  broken:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6330a25
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: sh scripts/build.sh
+      - run: npm i --no-save --no-package-lock playwright@1 pngjs
+      - run: npx playwright install --with-deps chromium
+      - name: probe broken
+        env:
+          PROBE_LABEL: broken-6330a25
+        run: |
+          git show origin/gate-probe:scripts/cal-probe.mjs > ./cal-probe.mjs
+          node ./cal-probe.mjs out /people-of-vizag
