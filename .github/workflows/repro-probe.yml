@@ -1,7 +1,8 @@
 name: repro probe
 
-# Reproduces the camera-boom TDZ on two builds with the same test: put the visitor where the boom ray
-# hits buildings (?at places him among them) and see whether the component throws. Publishes nothing.
+# The camera-boom TDZ, before and after the fix, on the same build that actually broke: 9f89816.
+# Before = 9f89816 as it shipped. After = 9f89816 with only src/game/player/Player.tsx taken from
+# the fixed branch, which is the whole change. Publishes nothing.
 on:
   push:
     branches: [gate-probe]
@@ -16,43 +17,46 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feat/people-of-vizag-daily-story
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+      - name: check out the build that broke district entry
+        run: git checkout 9f89816
       - run: npm ci
-      - run: sh scripts/build.sh
+      - run: sh scripts/build.sh --allow-dirty
       - run: npm i --no-save --no-package-lock playwright@1
       - run: npx playwright install --with-deps chromium
       - name: probe before
         env:
-          PROBE_LABEL: before-21037dc
-          PROBE_PORT: '4173'
+          PROBE_LABEL: before-9f89816
         run: |
           git show origin/gate-probe:scripts/repro-probe.mjs > ./repro-probe.mjs
-          node ./repro-probe.mjs out /people-of-vizag
+          node ./repro-probe.mjs out /people-of-vizag ''
 
   after:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: gate-probe
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
+      - name: same build, with only the player fix applied
+        run: |
+          git checkout 9f89816
+          git show origin/gate-probe:src/game/player/Player.tsx > src/game/player/Player.tsx
+          git diff --stat
       - run: npm ci
-      - run: sh scripts/build.sh
+      - run: sh scripts/build.sh --allow-dirty
       - run: npm i --no-save --no-package-lock playwright@1
       - run: npx playwright install --with-deps chromium
       - name: probe after
         env:
-          PROBE_LABEL: after-fixed
-          PROBE_PORT: '4174'
+          PROBE_LABEL: after-9f89816-plus-fix
         run: |
           git show origin/gate-probe:scripts/repro-probe.mjs > ./repro-probe.mjs
-          node ./repro-probe.mjs out /people-of-vizag
+          node ./repro-probe.mjs out /people-of-vizag ''
