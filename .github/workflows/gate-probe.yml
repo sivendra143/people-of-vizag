@@ -1,0 +1,39 @@
+name: gate probe
+
+# A probe, not a gate. It builds the site, serves the export, and prints what the built page actually
+# does in headless chromium: which WebGL contexts exist, what the page says after load, after Enter and
+# after a click, and every console line. It publishes nothing, has no write permission and never runs
+# on the deploy branch. Delete it once the gate is settled.
+on:
+  push:
+    branches: [gate-probe]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gate-probe
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: build
+        run: sh scripts/build.sh
+      - run: npm i --no-save --no-package-lock playwright@1
+      - run: npx playwright install --with-deps chromium
+      - name: probe
+        run: node scripts/gate-probe.mjs out /people-of-vizag
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-probe-frame
+          path: gate-probe.png
+          if-no-files-found: ignore
