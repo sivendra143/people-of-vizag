@@ -264,8 +264,14 @@ export function Player() {
     }
   }, [atDistrict])
 
-  // QA: ?qaosm=1 exposes the same collision readout in a production build, because the walk-through
-  // a wall was reported on the live site and a dev-only hook cannot see it there.
+  // QA: ?qaosm=1 exposes the collision readout and a pose setter in a production build, because the
+  // walk-through a wall was reported on the live site and a dev-only hook cannot see it there.
+  //
+  // What a visitor can do with it: move their own camera and read their own collision data, in their
+  // own tab. setPose writes the same three vectors the ?at override writes (position, camera, look
+  // point) and touches no server state, no account and no other visitor - the map is client-side.
+  // It exists so a gate can put two builds on the same camera and compare them; a shot taken from a
+  // different standing place measures the camera, not the world.
   useEffect(() => {
     if (typeof window === 'undefined' || !new URLSearchParams(window.location.search).has('qaosm')) return
     ;(window as unknown as { __coll?: unknown }).__coll = {
@@ -274,6 +280,19 @@ export function Player() {
       colliderCount: () => active.def.colliders.length,
       blockedAt: (x: number, z: number) => !!active.def.blocked?.(x, z),
       solidAt: (x: number, z: number) => insideSolid(x, 1, z),
+      // Put the visitor at an exact pose and return the pose that was actually written, so a caller
+      // can compare it with what it asked for instead of being told what it wanted to hear.
+      setPose: (x: number, z: number, yawDeg?: number) => {
+        const s = st.current
+        s.pos.set(x, s.pos.y, z)
+        s.camPos.set(x, 2.2, z + 4.2)
+        s.lookAt.set(x, 1.5, z - 6)
+        if (typeof yawDeg === 'number' && Number.isFinite(yawDeg)) {
+          look.yaw = (yawDeg * Math.PI) / 180
+          look.pitch = 0
+        }
+        return s.pos.toArray().map((n) => +n.toFixed(2))
+      },
     }
   }, [])
 
