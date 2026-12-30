@@ -62,12 +62,18 @@ jobs:
           mkdir -p out/.github/workflows
           cp .github/workflows/deploy.yml out/.github/workflows/deploy.yml
 
-      # THE GATE. It exists because two failures on 30 Dec were both "I checked something adjacent
-      # to the thing": a rule test that ran a copy of the logic instead of the shipped bundle, and a
-      # stale CDN build-id read judged as live. A type-check passed on the broken commit as well,
-      # because the fault was in the emitted chunk and not in the types. So this loads the artifact
-      # that is about to be published, in a browser, the way a person opens the site. Do not remove
-      # it to save a minute or two.
+      # THE CHEAP GATE. It exists because two failures on 30 Dec were both "I checked something
+      # adjacent to the thing": a rule test that ran a copy of the logic instead of the shipped
+      # bundle, and a stale CDN build-id read judged as live. A type-check passed on the broken
+      # commit as well, because the fault was in the emitted chunk and not in the types. So this
+      # loads the artifact that is about to be published, in a browser, the way a person opens the
+      # site. Do not remove it to save a minute or two.
+      #
+      # It is the CHEAP of two gates, and it cannot see a rendering fault: the runner has no GPU and
+      # chromium falls back to SwiftShader, which drew a full 572,216 triangles for e462a21, the
+      # build that rendered bare ground for a real visitor. A CI gate would have gone green on
+      # e462a21. Green here means "the bundle loads and the app runs", not "the site looks right".
+      # The real-browser gate is described in GATE.md at the repo root. Run that one too.
       - name: gate - load the built page and enter a district
         run: |
           npm i --no-save --no-package-lock playwright@1
