@@ -61,6 +61,10 @@ jobs:
           # copy that actually runs, so that is the copy that gets published.
           mkdir -p out/.github/workflows
           cp .github/workflows/deploy.yml out/.github/workflows/deploy.yml
+          # preview.yml comes across for the same reason: gh-pages is the default branch, so a
+          # workflow only appears in the Actions list - and can only be dispatched from it - once a
+          # copy of the file is on gh-pages. It has no push trigger, so living there starts nothing.
+          cp .github/workflows/preview.yml out/.github/workflows/preview.yml
 
       # THE CHEAP GATE. It exists because two failures on 30 Dec were both "I checked something
       # adjacent to the thing": a rule test that ran a copy of the logic instead of the shipped
