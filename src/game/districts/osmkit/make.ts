@@ -53,15 +53,24 @@ function portalPoint(x: number, z: number, footprints: { p?: [number, number][] 
   const clears = (px: number, pz: number) => clearanceFromBuildings(px, pz, footprints) >= SPAWN_CLEARANCE
   if (clears(x + 14, z)) return { x: x + 14, z }
   if (clears(x, z)) return { x, z }
-  for (let r = SPAWN_CLEARANCE; r <= 24; r += 3) {
-    for (let i = 0; i < 16; i++) {
-      const a = (i / 16) * Math.PI * 2
+  // Ring out to forty metres. Sixteen points at three-metre steps left seethammadhara at 2.39 m and
+  // dayalnagar at 4.31 m, because both spawns sit in blocks where every sampled point was still close
+  // to a wall; at two-metre steps and twenty-four angles with the ring out to forty, seethammadhara
+  // clears at 6.71 m thirty-eight metres out and dayalnagar at 6.78 m twenty-four metres out, and no
+  // district of the forty is left inside six metres. Failing everything, the widest point found wins
+  // rather than the spawn, so the number can only improve.
+  let best = { x, z, d: clearanceFromBuildings(x, z, footprints) }
+  for (let r = SPAWN_CLEARANCE; r <= 40; r += 2) {
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2
       const px = x + Math.cos(a) * r
       const pz = z + Math.sin(a) * r
-      if (clears(px, pz)) return { x: px, z: pz }
+      const d = clearanceFromBuildings(px, pz, footprints)
+      if (d >= SPAWN_CLEARANCE) return { x: px, z: pz }
+      if (d > best.d) best = { x: px, z: pz, d }
     }
   }
-  return { x, z }
+  return { x: best.x, z: best.z }
 }
 
 /**
