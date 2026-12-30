@@ -1,0 +1,61 @@
+name: cal2 probe
+
+# Two builds, one camera: setPose on the ?qaosm hook, read back before measuring. Good = the branch
+# head (which ships setPose), broken = 6330a25 with only Player.tsx taken from the head, so the world
+# is the broken one and the hook is identical. Publishes nothing.
+on:
+  push:
+    branches: [gate-probe]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  good:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/people-of-vizag-daily-story
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: sh scripts/build.sh
+      - run: npm i --no-save --no-package-lock playwright@1 pngjs
+      - run: npx playwright install --with-deps chromium
+      - name: probe good
+        env:
+          PROBE_LABEL: good-head
+        run: |
+          git show origin/gate-probe:scripts/cal2-probe.mjs > ./cal2-probe.mjs
+          node ./cal2-probe.mjs out /people-of-vizag
+
+  broken:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: the broken world, with the same hook
+        run: |
+          git checkout 6330a25
+          git show origin/feat/people-of-vizag-daily-story:src/game/player/Player.tsx > src/game/player/Player.tsx
+          git diff --stat
+      - run: npm ci
+      - run: sh scripts/build.sh --allow-dirty
+      - run: npm i --no-save --no-package-lock playwright@1 pngjs
+      - run: npx playwright install --with-deps chromium
+      - name: probe broken
+        env:
+          PROBE_LABEL: broken-6330a25
+        run: |
+          git show origin/gate-probe:scripts/cal2-probe.mjs > ./cal2-probe.mjs
+          node ./cal2-probe.mjs out /people-of-vizag
