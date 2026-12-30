@@ -884,20 +884,22 @@ export function Player() {
         // The boom's own ray: from the head along the direction the camera sits in. This is the ray the
         // third-person camera needs and did not have - the one below only asks whether the camera can
         // see the visitor's feet, which misses an arch beside him entirely.
-        {
-          rc.set(v.head, v.dir)
-          rc.far = want + 0.4
-          rc.camera = camera
-        // `self` has to be declared before the filter below uses it. The filter runs its callback
-        // synchronously, so a const arrow declared after it is still in its temporal dead zone the
+        // `self` has to be declared before the filters below use it. They run their callbacks
+        // synchronously, so a const arrow declared after them is still in its temporal dead zone the
         // moment the boom ray actually hits something: on 30 Dec that threw "Cannot access 'n' before
         // initialization" for any visitor whose camera boom hit a wall, and the compiler cannot see
-        // it because a callback may legitimately run later. Do not move this back down.
+        // it because a callback may legitimately run later. It must stay in this scope: inside the
+        // block below it would be invisible to the second filter, which is what the type check caught.
+        // Do not move this back down.
         const self = (o: THREE.Object3D) => {
           for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === avatarHide.current || q === blob.current) return true
           return false
         }
 
+        {
+          rc.set(v.head, v.dir)
+          rc.far = want + 0.4
+          rc.camera = camera
           const bh = rc.intersectObjects(scene.children, true).filter((h) => !self(h.object))
           boomClear.current = bh.length ? Math.max(0.35, bh[0].distance - 0.25) : want + 0.4
         }
