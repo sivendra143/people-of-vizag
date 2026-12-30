@@ -18,8 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7b098ae
           fetch-depth: 0
+      - name: check out the good build
+        run: git checkout 7b098ae
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -40,8 +41,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6330a25
           fetch-depth: 0
+      - name: check out the broken build
+        run: git checkout 6330a25
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
