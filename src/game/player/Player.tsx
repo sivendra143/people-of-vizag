@@ -884,6 +884,18 @@ export function Player() {
         // The boom's own ray: from the head along the direction the camera sits in. This is the ray the
         // third-person camera needs and did not have - the one below only asks whether the camera can
         // see the visitor's feet, which misses an arch beside him entirely.
+        // `self` has to be declared before the filters below use it. They run their callbacks
+        // synchronously, so a const arrow declared after them is still in its temporal dead zone the
+        // moment the boom ray actually hits something: on 30 Dec that threw "Cannot access 'n' before
+        // initialization" for any visitor whose camera boom hit a wall, and the compiler cannot see
+        // it because a callback may legitimately run later. It must stay in this scope: inside the
+        // block below it would be invisible to the second filter, which is what the type check caught.
+        // Do not move this back down.
+        const self = (o: THREE.Object3D) => {
+          for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === avatarHide.current || q === blob.current) return true
+          return false
+        }
+
         {
           rc.set(v.head, v.dir)
           rc.far = want + 0.4
@@ -892,10 +904,6 @@ export function Player() {
           boomClear.current = bh.length ? Math.max(0.35, bh[0].distance - 0.25) : want + 0.4
         }
         const foot = v.target.set(s.pos.x, s.pos.y + 0.05, s.pos.z)
-        const self = (o: THREE.Object3D) => {
-          for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === avatarHide.current || q === blob.current) return true
-          return false
-        }
         // Cull what is in the camera's near field rather than giving up the boom. At the RK Beach
         // spawn the sea-wall parapet stands about half a metre behind the player, so no camera
         // behind him at any sane height can see over it: the wall has to go, not the view. Only
