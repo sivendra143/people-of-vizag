@@ -10,6 +10,61 @@ import type { Zone } from '../dwarakanagar/zone'
 const SPAWN_ON_ROAD_MAX = 20
 
 /**
+ * How close the portal plaza may stand to a building wall.
+ *
+ * On 30 Dec a flat sheet of pavement with no street and no avatar was read as a rendering fault in the
+ * "spawn where the buildings are" rule. It was neither: the rule picked -683.01, 629.61, a point that
+ * renders a full street, and the portal was then placed fourteen metres east of it, unconditionally,
+ * one metre from a wall. The visitor arrives at the portal, so the visitor arrived facing the wall.
+ * Measured over the 40 extracts, six districts placed their portal inside six metres of a wall.
+ */
+const SPAWN_CLEARANCE = 6
+
+/** Distance from a point to the nearest building edge, over the extract's own footprints. */
+function clearanceFromBuildings(x: number, z: number, footprints: { p?: [number, number][] }[]) {
+  let best = Infinity
+  for (const b of footprints) {
+    const p = b.p
+    if (!p || p.length < 3) continue
+    for (let i = 0; i < p.length; i++) {
+      const [ax, az] = p[i]
+      const [bx, bz] = p[(i + 1) % p.length]
+      const dx = bx - ax
+      const dz = bz - az
+      const L2 = dx * dx + dz * dz || 1
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2))
+      const d = Math.hypot(x - (ax + dx * t), z - (az + dz * t))
+      if (d < best) best = d
+    }
+  }
+  return best
+}
+
+/**
+ * Where the portal plaza goes, decided by what is actually there.
+ *
+ * In order: fourteen metres east of the spawn, as it always was, if that point clears the walls; the
+ * spawn itself if that clears; then sixteen points on a ring, three metres apart from six to
+ * twenty-four, first one that clears. Measured over the 40 extracts this leaves zero districts with a
+ * portal within six metres of a wall, against six before, and moves six districts: five back to their
+ * own spawn, gajuwaka to a ring point six metres out.
+ */
+function portalPoint(x: number, z: number, footprints: { p?: [number, number][] }[]) {
+  const clears = (px: number, pz: number) => clearanceFromBuildings(px, pz, footprints) >= SPAWN_CLEARANCE
+  if (clears(x + 14, z)) return { x: x + 14, z }
+  if (clears(x, z)) return { x, z }
+  for (let r = SPAWN_CLEARANCE; r <= 24; r += 3) {
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2
+      const px = x + Math.cos(a) * r
+      const pz = z + Math.sin(a) * r
+      if (clears(px, pz)) return { x: px, z: pz }
+    }
+  }
+  return { x, z }
+}
+
+/**
  * The nearest point on a modelled carriageway.
  *
  * Two faults share this fix. An extract that declares no spawn at all falls back to its own origin,
@@ -46,6 +101,36 @@ function nearestRoadPoint(roads: { k: string; p: [number, number][] }[], x: numb
   return { x: bx, z: bz, d: best }
 }
 
+/** Buildings within this radius of a point: the measure the spawn rule is judged on. */
+const SPAWN_NEAR = 250
+
+/**
+ * The visitor arrives where the district's buildings are.
+ *
+ * What this is for, measured across all 40 districts: the declared spawn sits a median 746 m from the
+ * median building (max 4,382 m at malkapuram) and leaves the visitor a median 43 buildings within
+ * 250 m. Taking the median building centre, snapping it to the nearest carriageway, and using that
+ * point only where it puts strictly more buildings within 250 m moves 22 districts and takes the
+ * total from 2,820 to 5,721 (median 43 to 77.5), with no district losing any.
+ *
+ * It is a placement improvement, not a bug fix: on 30 Dec it was blamed for a bare-ground frame that
+ * turned out to be one observation in one browser, and the same-camera calibration cleared it (at
+ * the dense pose both builds draw the same world, triangles within 5%).
+ */
+function denserSpawn(buildings: { bb: [number, number, number, number] }[], roads: { k: string; p: V2[] }[], x: number, z: number) {
+  if (!buildings.length || !roads.length) return { x, z }
+  const cx = (b: { bb: [number, number, number, number] }) => (b.bb[0] + b.bb[1]) / 2
+  const cz = (b: { bb: [number, number, number, number] }) => (b.bb[2] + b.bb[3]) / 2
+  const near = (px: number, pz: number) => buildings.reduce((n, b) => (Math.hypot(cx(b) - px, cz(b) - pz) <= SPAWN_NEAR ? n + 1 : n), 0)
+  const med = (v: number[]) => {
+    const s = [...v].sort((a, b) => a - b)
+    const m = s.length >> 1
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
+  }
+  const snap = nearestRoadPoint(roads, med(buildings.map(cx)), med(buildings.map(cz)))
+  return near(snap.x, snap.z) > near(x, z) ? { x: snap.x, z: snap.z } : { x, z }
+}
+
 export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zone?: Zone) {
   const data = buildData(raw as Raw)
   if (zone) {
@@ -76,7 +161,11 @@ export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zon
   // 26.8 m away. Both are moved onto the nearest carriageway rather than left where they land.
   const declared = (data.spawn ?? [0, 0]) as [number, number]
   const road = nearestRoadPoint(data.roads, declared[0], declared[1])
-  const [sx, sz] = !zone && road.d > SPAWN_ON_ROAD_MAX ? [road.x, road.z] : declared
+  const onRoad = !zone && road.d > SPAWN_ON_ROAD_MAX ? [road.x, road.z] : declared
+  // ...and it has to be where the buildings are, not wherever the extract declared (see denserSpawn).
+  const dense = denserSpawn(data.BUILDINGS, data.roads, onRoad[0], onRoad[1])
+  const sx = dense.x
+  const sz = dense.z
   const xs: number[] = [sx]
   const zs: number[] = [sz]
   const eat = (p: V2[]) => p.forEach((q) => { xs.push(q[0]); zs.push(q[1]) })
@@ -87,7 +176,10 @@ export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zon
   const bbox: [number, number, number, number] = [Math.min(...xs) - M, Math.max(...xs) + M, Math.min(...zs) - M, Math.max(...zs) + M]
   // The portal plaza hangs off the district's own spawn, not off the raw extract's, because a zone
   // district may place its spawn inside its zone box while the extract's centre sits elsewhere.
-  const portal = { x: (zone ? zone.spawn.x : sx) + 14, z: zone ? zone.spawn.z : sz, face: Math.PI }
+  // The plaza hangs off the district's own spawn, and now it is placed by what is there rather than by
+  // a fixed fourteen metres east. A zone district keeps its own spawn: the zone box is authored.
+  const pp = zone ? { x: zone.spawn.x + 14, z: zone.spawn.z } : portalPoint(sx, sz, data.buildings)
+  const portal = { x: pp.x, z: pp.z, face: Math.PI }
   const at = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('at') : null // QA: ?at=x,z,face
   const atv = at ? at.split(',').map(Number) : null
   const home = zone ? zone.spawn : { x: sx, z: sz, face: data.face ?? 0 }
