@@ -64,6 +64,10 @@ jobs:
           rm -f out/maptest.html out/svtest.html
           mkdir -p out/.github/workflows
           cp .github/workflows/deploy.yml out/.github/workflows/deploy.yml
+          # This file has to come across too. The first run of this workflow published gh-pages
+          # without it, and the workflow disappeared from the Actions list until the next deploy put
+          # it back - a preview that deletes itself is not a preview.
+          cp .github/workflows/preview.yml out/.github/workflows/preview.yml
 
       - name: build the requested commit under /preview/
         run: |
