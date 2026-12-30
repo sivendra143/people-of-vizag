@@ -1,0 +1,33 @@
+name: tdz probe
+
+# Why did 9f89816 break district entry? It builds THAT commit with production source maps and loads it,
+# so the pageerror names the real file and line instead of a minified offset. Publishes nothing.
+on:
+  push:
+    branches: [gate-probe]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tdz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: check out the commit that broke district entry
+        run: git checkout 9f89816
+      - run: npm ci
+      - name: build with source maps
+        run: |
+          node -e "const fs=require('fs');let s=fs.readFileSync('next.config.ts','utf8');s=s.replace('...(STATIC ? { output:','...(STATIC ? { productionBrowserSourceMaps: true, output:');fs.writeFileSync('next.config.ts',s)"
+          sh scripts/build.sh --allow-dirty
+      - run: npm i --no-save --no-package-lock playwright@1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/tdz-probe.mjs out /people-of-vizag
