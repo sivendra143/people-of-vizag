@@ -33,5 +33,5 @@ jobs:
       - name: probe
         run: |
           # 9f89816 predates the probe script, so take it from the branch that carries it.
-          git show origin/gate-probe:scripts/tdz-probe.mjs > /tmp/tdz-probe.mjs
-          node /tmp/tdz-probe.mjs out /people-of-vizag
+          git show origin/gate-probe:scripts/tdz-probe.mjs > ./tdz-probe.mjs
+          node ./tdz-probe.mjs out /people-of-vizag
