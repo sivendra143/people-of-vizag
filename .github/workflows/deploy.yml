@@ -62,6 +62,27 @@ jobs:
           mkdir -p out/.github/workflows
           cp .github/workflows/deploy.yml out/.github/workflows/deploy.yml
 
+      # THE GATE. It exists because two failures on 30 Dec were both "I checked something adjacent
+      # to the thing": a rule test that ran a copy of the logic instead of the shipped bundle, and a
+      # stale CDN build-id read judged as live. A type-check passed on the broken commit as well,
+      # because the fault was in the emitted chunk and not in the types. So this loads the artifact
+      # that is about to be published, in a browser, the way a person opens the site: the page
+      # loads, a district entry produces no uncaught error, and the HUD names the district it
+      # entered. Do not remove it to save a minute or two.
+      - name: gate - load the built page and enter a district
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          node scripts/gate-load.mjs out /people-of-vizag
+
+      - name: keep the gate frame, pass or fail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-frame
+          path: gate-frame.png
+          if-no-files-found: ignore
+
       - name: publish to gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
