@@ -46,37 +46,6 @@ function nearestRoadPoint(roads: { k: string; p: [number, number][] }[], x: numb
   return { x: bx, z: bz, d: best }
 }
 
-/** Buildings within this radius of a point: the measure the spawn rule is judged on. */
-const SPAWN_NEAR = 250
-
-/**
- * The visitor arrives where the district's buildings are.
- *
- * Measured across all 40 districts: the declared spawn sits a median 746 m from the median building
- * and leaves the visitor a median 43 buildings within 250 m. Taking the median building centre,
- * snapping it to the nearest carriageway, and using that point only where it puts strictly more
- * buildings within 250 m moves 22 districts and takes the total from 2,820 to 5,721 (median 43 to
- * 77.5), with no district losing any. Distance is the wrong trigger: malkapuram is the farthest at
- * 4,382 m and gains three buildings. Density is what the visitor experiences.
- *
- * It also puts the visitor among geometry, which is how the camera-boom TDZ in Player.tsx surfaced on
- * 30 Dec. That crash is fixed; this rule is what walked into it, and the pre-publish gate now enters
- * a district on every deploy, so the same path is exercised before anything is published.
- */
-function denserSpawn(buildings: { bb: [number, number, number, number] }[], roads: { k: string; p: V2[] }[], x: number, z: number) {
-  if (!buildings.length || !roads.length) return { x, z }
-  const cx = (b: { bb: [number, number, number, number] }) => (b.bb[0] + b.bb[1]) / 2
-  const cz = (b: { bb: [number, number, number, number] }) => (b.bb[2] + b.bb[3]) / 2
-  const near = (px: number, pz: number) => buildings.reduce((n, b) => (Math.hypot(cx(b) - px, cz(b) - pz) <= SPAWN_NEAR ? n + 1 : n), 0)
-  const med = (v: number[]) => {
-    const s = [...v].sort((a, b) => a - b)
-    const m = s.length >> 1
-    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2
-  }
-  const snap = nearestRoadPoint(roads, med(buildings.map(cx)), med(buildings.map(cz)))
-  return near(snap.x, snap.z) > near(x, z) ? { x: snap.x, z: snap.z } : { x, z }
-}
-
 export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zone?: Zone) {
   const data = buildData(raw as Raw)
   if (zone) {
@@ -107,11 +76,7 @@ export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zon
   // 26.8 m away. Both are moved onto the nearest carriageway rather than left where they land.
   const declared = (data.spawn ?? [0, 0]) as [number, number]
   const road = nearestRoadPoint(data.roads, declared[0], declared[1])
-  const onRoad = !zone && road.d > SPAWN_ON_ROAD_MAX ? [road.x, road.z] : declared
-  // ...and it has to be where the buildings are, not wherever the extract declared (see denserSpawn).
-  const dense = denserSpawn(data.BUILDINGS, data.roads, onRoad[0], onRoad[1])
-  const sx = dense.x
-  const sz = dense.z
+  const [sx, sz] = !zone && road.d > SPAWN_ON_ROAD_MAX ? [road.x, road.z] : declared
   const xs: number[] = [sx]
   const zs: number[] = [sz]
   const eat = (p: V2[]) => p.forEach((q) => { xs.push(q[0]); zs.push(q[1]) })
