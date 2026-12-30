@@ -888,14 +888,20 @@ export function Player() {
           rc.set(v.head, v.dir)
           rc.far = want + 0.4
           rc.camera = camera
-          const bh = rc.intersectObjects(scene.children, true).filter((h) => !self(h.object))
-          boomClear.current = bh.length ? Math.max(0.35, bh[0].distance - 0.25) : want + 0.4
-        }
-        const foot = v.target.set(s.pos.x, s.pos.y + 0.05, s.pos.z)
+        // `self` has to be declared before the filter below uses it. The filter runs its callback
+        // synchronously, so a const arrow declared after it is still in its temporal dead zone the
+        // moment the boom ray actually hits something: on 30 Dec that threw "Cannot access 'n' before
+        // initialization" for any visitor whose camera boom hit a wall, and the compiler cannot see
+        // it because a callback may legitimately run later. Do not move this back down.
         const self = (o: THREE.Object3D) => {
           for (let q: THREE.Object3D | null = o; q; q = q.parent) if (q === avatarHide.current || q === blob.current) return true
           return false
         }
+
+          const bh = rc.intersectObjects(scene.children, true).filter((h) => !self(h.object))
+          boomClear.current = bh.length ? Math.max(0.35, bh[0].distance - 0.25) : want + 0.4
+        }
+        const foot = v.target.set(s.pos.x, s.pos.y + 0.05, s.pos.z)
         // Cull what is in the camera's near field rather than giving up the boom. At the RK Beach
         // spawn the sea-wall parapet stands about half a metre behind the player, so no camera
         // behind him at any sane height can see over it: the wall has to go, not the view. Only
