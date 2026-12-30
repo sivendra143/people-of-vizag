@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 21037dc
+          ref: feat/people-of-vizag-daily-story
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
