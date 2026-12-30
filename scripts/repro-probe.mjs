@@ -7,7 +7,7 @@ import { chromium } from 'playwright'
 
 const ROOT = resolve(process.argv[2] || 'out')
 const PREFIX = (process.argv[3] || '/people-of-vizag').replace(/\/$/, '')
-const AT = process.argv[4] || '-683.0,629.6,0'
+const AT = process.argv[4] === undefined ? '-683.0,629.6,0' : process.argv[4] // '' means: use the build's own spawn
 const LABEL = process.env.PROBE_LABEL || 'build'
 const PORT = Number(process.env.PROBE_PORT || 4173)
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.map': 'application/json', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' }
@@ -41,8 +41,9 @@ try {
   page.on('pageerror', (e) => { threw++; say('PAGEERROR: ' + (e && e.message) + ' | ' + String(e && e.stack).split('\n')[1]) })
   page.on('console', (m) => { if (m.type() === 'error') say('CONSOLE ERROR: ' + m.text().slice(0, 300)) })
 
-  const url = `http://127.0.0.1:${PORT}${PREFIX}/?at=${AT}&cb=${Date.now()}`
-  say('label: ' + LABEL + ' | url: ?at=' + AT)
+  const q = AT ? `at=${AT}&` : ''
+  const url = `http://127.0.0.1:${PORT}${PREFIX}/?${q}cb=${Date.now()}`
+  say('label: ' + LABEL + ' | at: ' + (AT || '(the build\'s own spawn)'))
   await page.goto(url, { waitUntil: 'load', timeout: 60_000 })
   await page.waitForSelector('canvas', { timeout: 60_000 })
   await page.waitForTimeout(3500)
