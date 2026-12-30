@@ -33,6 +33,29 @@ const server = createServer(async (req, res) => {
 await new Promise((r) => server.listen(PORT, '127.0.0.1', r))
 say('serving ' + ROOT)
 
+
+// The browser does not apply source maps to Error.stack, so map the failing position by hand.
+async function mapPosition() {
+  try {
+    const { readdir } = await import('node:fs/promises')
+    const { SourceMapConsumer } = await import('source-map')
+    const dir = join(ROOT, '_next/static/chunks')
+    const files = (await readdir(dir)).filter((f) => f.endsWith('.js.map'))
+    say('maps found: ' + files.length)
+    for (const f of files) {
+      const raw = JSON.parse(await readFile(join(dir, f), 'utf8'))
+      const c = await new SourceMapConsumer(raw)
+      for (const [line, column] of [[1619, 63996], [1619, 63986]]) {
+        const pos = c.originalPositionFor({ line, column })
+        if (pos && pos.source) say(`map ${f} ${line}:${column} -> ${pos.source}:${pos.line}:${pos.column} ${pos.name || ''}`)
+      }
+      if (c.destroy) c.destroy()
+    }
+  } catch (e) {
+    say('mapping failed: ' + (e && e.message ? e.message : String(e)))
+  }
+}
+
 try {
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--disable-gpu-sandbox', '--no-sandbox'] })
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
@@ -59,5 +82,6 @@ try {
   say('PROBE THREW: ' + (e && e.message ? e.message : String(e)))
 } finally {
   server.close()
+  await mapPosition()
   await summary()
 }
