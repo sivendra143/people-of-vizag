@@ -30,4 +30,8 @@ jobs:
           sh scripts/build.sh --allow-dirty
       - run: npm i --no-save --no-package-lock playwright@1
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/tdz-probe.mjs out /people-of-vizag
+      - name: probe
+        run: |
+          # 9f89816 predates the probe script, so take it from the branch that carries it.
+          git show origin/gate-probe:scripts/tdz-probe.mjs > /tmp/tdz-probe.mjs
+          node /tmp/tdz-probe.mjs out /people-of-vizag
