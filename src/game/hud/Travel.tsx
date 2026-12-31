@@ -73,7 +73,13 @@ export function Travel() {
         <div className="warp-card-kn">{d.kn}</div>
         <div className="warp-card-id">{d.identity}</div>
         <div className="warp-card-n">
-          <span className="np-dot" /> {n} RESIDENT{n === 1 ? '' : 'S'} LIVE HERE
+          {/* What the number counts, in the site's own words. The crowd in the street is demo cast and is
+              not counted here: this is real people who have made themselves visible, from the directory.
+              "0 RESIDENTS LIVE HERE" beside a street full of people read as broken, so zero says what it
+              means and points at the thing the visitor can do about it - the BECOME VISIBLE control they
+              have already seen in the menu. */}
+          <span className="np-dot" />{' '}
+          {n === 0 ? 'NO ONE HAS GONE VISIBLE HERE YET' : `${n} RESIDENT${n === 1 ? '' : 'S'} LIVE HERE`}
         </div>
         <div className="warp-card-load" />
       </div>
