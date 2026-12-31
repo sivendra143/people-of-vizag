@@ -232,7 +232,17 @@ export const useGame = create<GameState>((set, get) => ({
     }
   },
   setReady: () => set({ ready: true }),
-  setCompiling: (v: boolean) => set({ compiling: v }),
+  // The compile holds the render loop and blocks the main thread for seconds on a machine without a
+  // GPU. Starting it in the same tick as the "street ready" flag means React never gets to paint the
+  // button that flag unlocks, so the visitor stares at "loading the city" over a city that is
+  // already drawn behind it. Two frames of grace let that paint land first.
+  setCompiling: (v: boolean) => {
+    if (!v) {
+      set({ compiling: false })
+      return
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => set({ compiling: true })))
+  },
   setStreetReady: () => {
     if (typeof window !== 'undefined') {
       const qa = (((window as unknown as Record<string, unknown>).__t as Record<string, number>) ||= {})
