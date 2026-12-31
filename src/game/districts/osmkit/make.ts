@@ -1,6 +1,7 @@
 import { registerDistrict } from '../active'
 import { buildData, type Raw } from './data'
 import { portalColliders } from '../koramangala'
+import { gatePose } from './gate'
 import type { DistrictId } from '../registry'
 import type { V2 } from '../rkbeach/osm'
 import type { Zone } from '../dwarakanagar/zone'
@@ -189,9 +190,13 @@ export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zon
   // a fixed fourteen metres east. A zone district keeps its own spawn: the zone box is authored.
   const pp = zone ? { x: zone.spawn.x + 14, z: zone.spawn.z } : portalPoint(sx, sz, data.buildings)
   const portal = { x: pp.x, z: pp.z, face: Math.PI }
+  // Where the visitor stands and what they look at. Derived from the gate for every OSM district, and
+  // kept as it was for a zone district, whose box is authored. See gate.ts for why the gate is the
+  // answer: it is the one object already placed where the road and the buildings are.
+  const arrival = zone ? { x: portal.x, z: portal.z - 6.5, face: Math.PI } : gatePose(portal, data.buildings, data.roads)
   const at = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('at') : null // QA: ?at=x,z,face
   const atv = at ? at.split(',').map(Number) : null
-  const home = zone ? zone.spawn : { x: sx, z: sz, face: data.face ?? 0 }
+  const home = zone ? zone.spawn : arrival
   const spawn = atv && atv.length >= 2 && atv.every(Number.isFinite) ? { x: atv[0], z: atv[1], face: atv[2] ?? home.face } : home
   const slot = (dx: number, dz: number): [number, number, number] => [spawn.x + dx, spawn.z + dz, 0]
   // Names straight from OSM tags (as mapped by contributors, not independently verified).
@@ -242,7 +247,7 @@ export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zon
     area: label,
     spawn,
     portal,
-    arrival: { x: portal.x, z: portal.z - 6.5, face: Math.PI },
+    arrival,
     spots: { [`${id}-road`]: { label, blurb: 'On the main road', slots: [slot(4, 2), slot(9, 0), slot(-5, 4)] } },
     breaks: [],
     trees: [],
