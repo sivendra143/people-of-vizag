@@ -533,7 +533,7 @@ function SceneReady() {
   return null
 }
 import { HUD } from './hud/HUD'
-import { Intro } from './hud/Intro'
+import { EnterCurtain, Intro } from './hud/Intro'
 import { Create } from './hud/Create'
 import { Pause } from './hud/Pause'
 import { YouCard, Toast } from './hud/YouCard'
@@ -1336,6 +1336,7 @@ export default function Game() {
       <Net />
       <BootHandoff />
       <Intro />
+      <EnterCurtain />
       {/* After the HUD chrome and before the credits disclosure in the layout: the plates mount here so
           their tab order is authored rather than whatever React appended to <body> last. */}
       <div
