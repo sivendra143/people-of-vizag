@@ -121,7 +121,7 @@ function Traffic({ data, at }: { data: DistrictData; at: [number, number] }) {
       { l: 2, w: 0.7, h: 1.3, c: '#2E4A7D', sp: 9 }, // bike
     ]
     // Where a vehicle sits at a given distance along its road, before the lateral offset.
-    const at = (r: { p: [number, number][]; cum: number[] }, s2: number) => {
+    const pointOn = (r: { p: [number, number][]; cum: number[] }, s2: number) => {
       let j = 1
       while (j < r.cum.length - 1 && r.cum[j] < s2) j++
       const [ax, az] = r.p[j - 1]
@@ -140,7 +140,7 @@ function Traffic({ data, at }: { data: DistrictData; at: [number, number] }) {
       // arrival, so the first seconds are quiet and the traffic arrives on its own rather than the
       // street reading as empty.
       for (let n = 0; n < 80; n++) {
-        const [px, pz] = at(r, s2)
+        const [px, pz] = pointOn(r, s2)
         if (Math.hypot(px - at[0], pz - at[1]) > 14) break
         s2 = s2 + 12 <= r.len ? s2 + 12 : 0
       }
