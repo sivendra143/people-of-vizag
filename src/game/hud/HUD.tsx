@@ -108,7 +108,10 @@ export function HUD() {
             place inside it, which the world prints once, on one sign, facing one way. Standing
             anywhere else you would not know. It can land on that sign at some camera angles, which
             is the price of not losing the name entirely. */}
-        {(cardPlace ?? landmark) && (cardPlace ?? landmark) !== info.title && (
+        {/* While a switch is in flight the chip goes blank rather than naming the place you just
+            left: for fourteen seconds a tester saw Jagadamba Junction over Beach Road. A wrong label
+            is worse than no label. */}
+        {!travel && (cardPlace ?? landmark) && (cardPlace ?? landmark) !== info.title && (
           <div key={cardPlace ?? landmark ?? ''} className="slant hud-landmark" title={cardPlace ?? landmark ?? undefined}>
             <span className="unslant">{cardPlace ?? landmark}</span>
           </div>
