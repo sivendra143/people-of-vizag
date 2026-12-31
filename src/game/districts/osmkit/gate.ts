@@ -15,15 +15,26 @@ import type { V2 } from '../rkbeach/osm'
  * point on a ring around the gate, facing the gate, and the only thing left to decide is which point on
  * the ring has something to see.
  *
- * A candidate has to pass two tests before it is scored at all: it has to stand clear of the walls, and
- * it has to be on a road, because a compound behind a block can see plenty and is still not an arrival.
- * What is scored is the building area inside the opening cone, which is what the visitor actually looks
- * at, with the count of buildings as a secondary term so a row of small shops beats one large shed.
+ * Three tests a candidate has to pass before it is scored at all, each one from a frame that got it
+ * wrong:
+ *
+ * 1. It has to be *outside* every footprint. The first version only measured distance to the nearest
+ *    building edge, and the middle of a large block is ten metres from every edge, so it passed and
+ *    the visitor arrived inside the ground mesh with no horizon in the frame (HB Colony).
+ * 2. Nothing may stand within six metres of it. A wall at arm's length fills half the screen and
+ *    scores enormously on raw area, which is how PM Palem picked a spot with a red block in its face.
+ * 3. It has to be within twelve metres of a carriageway. A compound behind a block can see plenty and
+ *    is still not an arrival.
+ *
+ * What is scored is frontage *at a distance*: each building's area is capped so one large shed cannot
+ * outweigh a row of shops, and weighted down as it gets closer, so the near wall that the old score
+ * loved now contributes almost nothing. The count of buildings is a secondary term, and standing on the
+ * carriageway is preferred over merely clearing a wall.
  */
 export type GatePose = { x: number; z: number; face: number }
 
-/** How far the standing point must clear every wall, in metres. */
-const CLEARANCE = 5.5
+/** Nothing may stand closer than this, in metres: a wall at arm's length is not a street. */
+const PERSONAL_SPACE = 6
 /** Ring radii around the gate, in metres. Eight is outside the gate's own colliders. */
 const RING = [8, 10, 12, 14, 16, 18]
 /** How far ahead the opening view is counted, in metres. */
@@ -32,25 +43,41 @@ const SIGHT = 90
 const HALF_FOV = Math.PI / 5
 /** How far the standing point may sit from a carriageway. Past this it is standing in a yard. */
 const ON_ROAD = 12
+/** No single building may count for more than this much frontage, in m². */
+const AREA_CAP = 300
+/** At or beyond this distance a building counts in full; closer, it is weighted down. */
+const FULL_WEIGHT = 30
 
-/** Distance from a point to the nearest building edge, over the extract's own footprints. */
-function clearance(x: number, z: number, footprints: { p?: V2[] }[]) {
+/** Distance from a point to the nearest edge of one footprint. */
+function edgeDistance(x: number, z: number, p: V2[]) {
   let best = Infinity
-  for (const b of footprints) {
-    const p = b.p
-    if (!p || p.length < 3) continue
-    for (let i = 0; i < p.length; i++) {
-      const [ax, az] = p[i]
-      const [bx, bz] = p[(i + 1) % p.length]
-      const dx = bx - ax
-      const dz = bz - az
-      const L2 = dx * dx + dz * dz || 1
-      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2))
-      const d = Math.hypot(x - (ax + dx * t), z - (az + dz * t))
-      if (d < best) best = d
-    }
+  for (let i = 0; i < p.length; i++) {
+    const [ax, az] = p[i]
+    const [bx, bz] = p[(i + 1) % p.length]
+    const dx = bx - ax
+    const dz = bz - az
+    const L2 = dx * dx + dz * dz || 1
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2))
+    const d = Math.hypot(x - (ax + dx * t), z - (az + dz * t))
+    if (d < best) best = d
   }
   return best
+}
+
+/**
+ * Is the point inside this footprint?
+ *
+ * This is the test the first version was missing. A point in the middle of a block is far from every
+ * edge, so a clearance measure alone says it is clear, and the visitor arrives inside the building.
+ */
+function inside(x: number, z: number, p: V2[]) {
+  let hit = false
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [xi, zi] = p[i]
+    const [xj, zj] = p[j]
+    if (zi > z !== zj > z && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) hit = !hit
+  }
+  return hit
 }
 
 /** Footprint area in m² (shoelace). */
@@ -62,6 +89,39 @@ function area(p: V2[]) {
     a += x1 * z2 - x2 * z1
   }
   return Math.abs(a) / 2
+}
+
+/**
+ * Does any footprint stand between the standing point and the gate?
+ *
+ * The gate is the one object every good arrival view has in it, so "can I see the gate" is a cheap and
+ * honest test of a candidate - and it is the one the eye makes when it calls a frame a wall. Segment
+ * against footprint edge, over the extract's own buildings.
+ */
+function occluded(px: number, pz: number, gx: number, gz: number, footprints: { p?: V2[] }[]) {
+  for (const b of footprints) {
+    const p = b.p
+    if (!p || p.length < 3) continue
+    for (let i = 0; i < p.length; i++) {
+      const [ax, az] = p[i]
+      const [bx, bz] = p[(i + 1) % p.length]
+      if (crosses(px, pz, gx, gz, ax, az, bx, bz)) return true
+    }
+  }
+  return false
+}
+
+/** Two segments crossing, by orientation signs. */
+function crosses(ax: number, ay: number, bx: number, by: number, cx: number, cy: number, dx: number, dy: number) {
+  const o = (px: number, py: number, qx: number, qy: number, rx: number, ry: number) => {
+    const v = (qy - py) * (rx - qx) - (qx - px) * (ry - qy)
+    return v > 1e-9 ? 1 : v < -1e-9 ? -1 : 0
+  }
+  const a = o(ax, ay, bx, by, cx, cy)
+  const b = o(ax, ay, bx, by, dx, dy)
+  const c = o(cx, cy, dx, dy, ax, ay)
+  const d = o(cx, cy, dx, dy, bx, by)
+  return a !== b && c !== d
 }
 
 /** Distance to the nearest carriageway, skipping the ways a visitor cannot stand on. */
@@ -111,7 +171,6 @@ export function gatePose(
     }
   }
   for (const pose of poses) {
-    if (clearance(pose.x, pose.z, footprints) < CLEARANCE) continue
     const on = roadDistance(roads, pose.x, pose.z)
     // The legacy pose is where visitors already stand, so it is judged on what it sees and not on the
     // road test: pedagantyada's own arrival is 27 m from a carriageway and still shows 919 m² of
@@ -123,9 +182,15 @@ export function gatePose(
     const fz = Math.cos(face)
     let seen = 0
     let count = 0
+    let blocked = false
     for (const b of footprints) {
       const p = b.p
       if (!p || p.length < 3) continue
+      // Inside it, or close enough to fill the frame. Either way this is not a place to stand.
+      if (inside(pose.x, pose.z, p) || edgeDistance(pose.x, pose.z, p) < PERSONAL_SPACE) {
+        blocked = true
+        break
+      }
       let cx = 0
       let cz = 0
       for (const q of p) {
@@ -140,9 +205,15 @@ export function gatePose(
       if (d > SIGHT || d < 1) continue
       const cos = (dx * fx + dz * fz) / d
       if (cos < Math.cos(HALF_FOV)) continue
-      seen += Math.min(area(p), 400)
+      // Frontage at a distance: a wall three metres away is worth a fraction of the same wall seen
+      // from across the road, which is the difference between PM Palem's red block and a street.
+      seen += Math.min(area(p), AREA_CAP) * Math.min(1, d / FULL_WEIGHT)
       count++
     }
+    if (blocked) continue
+    // The gate has to be in the picture: a candidate with a building between it and the gate is a
+    // candidate that opens on a wall, whatever the score says.
+    if (occluded(pose.x, pose.z, portal.x, portal.z, footprints)) continue
     // Area is what fills the frame; the count keeps a row of shops ahead of one big shed; the road
     // term prefers a point that stands on the carriageway over one that just clears a wall.
     const score = seen + count * 10 - on * 2
@@ -150,6 +221,30 @@ export function gatePose(
       bestScore = score
       best = { x: pose.x, z: pose.z, face }
     }
+  }
+  // Nothing cleared. Rather than fall back to the pose that is inside a wall, take the least-bad
+  // candidate: the same ring judged with a tighter personal space and no occlusion test, so a dense
+  // district still lands somewhere that is not a shutter.
+  if (bestScore === -Infinity) {
+    let fallback = legacy
+    let fallbackScore = -Infinity
+    for (const pose of poses.slice(1)) {
+      let edge = Infinity
+      for (const b of footprints) {
+        const p = b.p
+        if (!p || p.length < 3) continue
+        if (inside(pose.x, pose.z, p)) {
+          edge = 0
+          break
+        }
+        edge = Math.min(edge, edgeDistance(pose.x, pose.z, p))
+      }
+      if (edge > fallbackScore) {
+        fallbackScore = edge
+        fallback = { x: pose.x, z: pose.z, face: Math.atan2(portal.x - pose.x, portal.z - pose.z) }
+      }
+    }
+    return fallback
   }
   return best
 }
