@@ -1,3 +1,16 @@
+/* The interface must never be invisible because an animation has not run yet.
+ *
+ * .hud fades in from opacity 0 with a 0.9 s delay and `both` fill. On a slow first load the main
+ * thread is blocked for tens of seconds, so the browser paints the first frame of that animation -
+ * fully transparent - and then cannot advance it. A tester on 3G saw exactly this: the city drawing,
+ * every control present in the DOM with readable text, and none of it on screen for twenty seconds.
+ * The slide stays; the hidden start goes. */
+@keyframes hud-in {
+  from {
+    transform: translateY(-8px);
+  }
+}
+
 /* Fixes for what a 390 px screen does with a layout designed at 1280.
  *
  * Kept in its own file because globals.css is 200 KB and a whole-file editor fill at that size fails.
