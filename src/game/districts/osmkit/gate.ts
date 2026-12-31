@@ -45,6 +45,12 @@ const HALF_FOV = Math.PI / 5
 const ON_ROAD = 12
 /** No single building may count for more than this much frontage, in m². */
 const AREA_CAP = 300
+/** A pole this close to the visitor fills the frame, whatever it is doing to the sight line. */
+const POLE_REACH = 14
+/** A pole whose shaft passes within this of the line to the gate covers it. Shaft radius is 0.2 m. */
+const POLE_WIDTH = 0.6
+/** A pole this close to the visitor fills the frame wherever it stands. Arm's reach, in metres. */
+const POLE_NEAR = 2.5
 /** At or beyond this distance a building counts in full; closer, it is weighted down. */
 const FULL_WEIGHT = 30
 
@@ -148,6 +154,91 @@ function roadInfo(roads: { k: string; w?: number; p: V2[] }[], x: number, z: num
   return { d: best, half }
 }
 
+/**
+ * Where the street furniture stands: utility poles and street-light shafts, in metres, in district
+ * coordinates.
+ *
+ * This mirrors the placement in coastkit.ts, which is what actually draws them: utility poles every
+ * 34 m along residential, unclassified, service and living-street roads, alternating sides at half the
+ * road width plus 1.1 m; twin-arm street lights every 42 m along primary, secondary and tertiary roads
+ * at half the width plus 1.6 m. It is duplicated here because the arrival test needs the positions and
+ * coastkit builds geometry, and because both sets are a pure function of the road list. If that
+ * placement changes in coastkit.ts, change it here in the same commit - the arrival test is only as
+ * honest as its copy of the world.
+ */
+function polePoints(roads: { k: string; w?: number; p: V2[] }[]): [number, number][] {
+  const out: [number, number][] = []
+  // Utility poles.
+  let n = 0
+  for (const r of roads) {
+    if (!['residential', 'unclassified', 'service', 'living_street'].includes(r.k)) continue
+    const w = r.w ?? 6
+    let acc = 0
+    for (let i = 1; i < r.p.length; i++) {
+      const [ax, az] = r.p[i - 1]
+      const [bx, bz] = r.p[i]
+      const L = Math.hypot(bx - ax, bz - az)
+      if (L < 0.1) continue
+      const ux = (bx - ax) / L
+      const uz = (bz - az) / L
+      for (let t = 0; t < L; t += 1) {
+        acc += 1
+        if (acc % 34) continue
+        n++
+        const side = n % 2 ? 1 : -1
+        const off = w / 2 + 1.1
+        out.push([ax + ux * t - uz * off * side, az + uz * t + ux * off * side])
+      }
+    }
+  }
+  // Street lights.
+  for (const r of roads) {
+    if (!['primary', 'secondary', 'tertiary'].includes(r.k)) continue
+    const w = r.w ?? 6
+    let acc = 0
+    for (let i = 1; i < r.p.length; i++) {
+      const [ax, az] = r.p[i - 1]
+      const [bx, bz] = r.p[i]
+      const L = Math.hypot(bx - ax, bz - az)
+      if (L < 0.1) continue
+      const ux = (bx - ax) / L
+      const uz = (bz - az) / L
+      for (let t = 0; t < L; t += 1) {
+        acc += 1
+        if (acc % 42) continue
+        out.push([ax + ux * t - uz * (w / 2 + 1.6), az + uz * t + ux * (w / 2 + 1.6)])
+      }
+    }
+  }
+  return out
+}
+
+/**
+ * Is a pole standing between this candidate and the gate?
+ *
+ * The occlusion test above only knows building footprints, and a utility pole is not a footprint: two
+ * districts arrived with a lamp post dead centre, splitting the gate down the middle, because nothing
+ * in the test knew the pole was there. A pole counts when it is close enough to the visitor to fill
+ * the frame and near enough to the line of sight that it covers the gate.
+ */
+function poleInTheWay(px: number, pz: number, gx: number, gz: number, poles: [number, number][]) {
+  const dx = gx - px
+  const dz = gz - pz
+  const L2 = dx * dx + dz * dz || 1
+  for (const [qx, qz] of poles) {
+    const cx = qx - px
+    const cz = qz - pz
+    const d2 = cx * cx + cz * cz
+    if (d2 > POLE_REACH * POLE_REACH) continue
+    if (d2 < POLE_NEAR * POLE_NEAR) return true
+    const t = Math.max(0, Math.min(1, (cx * dx + cz * dz) / L2))
+    const ox = px + dx * t
+    const oz = pz + dz * t
+    if (Math.hypot(qx - ox, qz - oz) < POLE_WIDTH) return true
+  }
+  return false
+}
+
 /** Distance to the nearest carriageway. */
 function roadDistance(roads: { k: string; w?: number; p: V2[] }[], x: number, z: number) {
   return roadInfo(roads, x, z).d
@@ -187,6 +278,13 @@ export function gatePose(
   // and the cone is widened only if it is empty (never back to the pose behind the gate).
   const nx = Math.sin(portal.face)
   const nz = Math.cos(portal.face)
+  // Only the poles that could matter: the ring reaches 18 m and a pole is only tested within 14 m of
+  // the visitor, so anything further than that from the gate can never block the view of it. On a
+  // dense extract this turns twelve thousand candidates into a handful.
+  const reach = Math.max(...RING) + POLE_REACH
+  const poles = polePoints(roads).filter(
+    ([px, pz]) => Math.abs(px - portal.x) <= reach && Math.abs(pz - portal.z) <= reach,
+  )
   const buildPoses = (cone: number): GatePose[] => {
     const out: GatePose[] = []
     for (const r of RING) {
@@ -246,6 +344,8 @@ export function gatePose(
     // The gate has to be in the picture: a candidate with a building between it and the gate is a
     // candidate that opens on a wall, whatever the score says.
     if (occluded(pose.x, pose.z, portal.x, portal.z, footprints)) continue
+    // Nothing may stand in front of the gate either, pole included.
+    if (poleInTheWay(pose.x, pose.z, portal.x, portal.z, poles)) continue
     // Standing in the carriageway is where the traffic is, and arriving inside a passing bus is what
     // the flat salmon slab in two districts turned out to be: the bus is a 10 m red box that runs the
     // primary and secondary roads. So a point inside the road's own width pays a price that no amount
