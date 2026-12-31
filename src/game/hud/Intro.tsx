@@ -15,7 +15,6 @@ import { homeDistrict } from '../districts/registry'
 import { useAccess } from '../access'
 import { useOnboarding } from '../onboarding'
 import { clearEnterRequest, useBootFlag } from '../boot'
-import { LoaderLine } from './LoaderLine'
 
 /** Title screen over a slow cinematic orbit of the block. */
 export function Intro() {
@@ -167,9 +166,6 @@ export function Intro() {
             <span className="loader-label">loading the city</span>
           </div>
         )}
-        {/* the loader is a state of its own: it must never sit in the same frame as a live call to
-            action, which reads as "not ready" and "come in" at once */}
-        {!ready && <LoaderLine label="loading the city" />}
       </div>
       </div>
     </div>
