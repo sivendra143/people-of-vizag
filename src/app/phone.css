@@ -152,3 +152,43 @@ body:has(.osm-credit[open]) .pause {
   cursor: default;
   opacity: 0.75;
 }
+
+/* While a walk is active, the step card owns the bottom strip.
+ *
+ * At 390 the card sits between PLACES and VIEW and they left 59 of its 218 px visible: the line with
+ * the distance and the direction, which is the one thing a person needs while walking, was entirely
+ * covered. The card is the more important of the three while a walk is running, so PLACES yields, VIEW
+ * goes with it, and the hint goes too - the card is the instruction. All three come back the moment the
+ * card does, because the card only exists during a walk. */
+@media (max-width: 640px) {
+  body:has(.beach-walk) .places-dock,
+  body:has(.beach-walk) .vz-bar,
+  body:has(.beach-walk) .hud-hint {
+    display: none;
+  }
+
+  /* Above the minimap, which owns the bottom-left corner, so the card is fully readable at 360 and 390. */
+  body:has(.beach-walk) .beach-walk {
+    bottom: 180px;
+  }
+}
+
+/* A no-match search printed its five suggestions as one sentence: "Try design engineer open to work MVP
+ * Colony design systems founder" reads as prose and as a mistake. Each suggestion is its own chip. */
+.find-empty span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 6px;
+}
+
+.find-empty button {
+  border: 1px solid rgba(255, 194, 58, 0.45);
+  border-radius: 3px;
+  padding: 3px 8px;
+  background: rgba(255, 194, 58, 0.08);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
