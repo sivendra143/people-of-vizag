@@ -24,6 +24,18 @@ import { LoaderLine } from '@/game/hud/LoaderLine'
  * a returning member lives in without loading the world's data, and a wrong name would be worse
  * than a plain one. The world's intro takes over with the real name.
  */
+/** The same test GameClient uses: a wire that cannot afford the world in the background. On that wire
+ *  the world only mounts when somebody presses, so this screen must offer a real button - and it must
+ *  say what pressing costs, because pressing is what downloads the city. */
+const SLOW_WIRE = (() => {
+  if (typeof navigator === 'undefined') return false
+  const c = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+  if (!c) return false
+  if (c.saveData) return true
+  const t = c.effectiveType ?? ''
+  return t === 'slow-2g' || t === '2g' || t === '3g'
+})()
+
 export default function BootIntro() {
   // Polled rather than subscribed. The subscription was written correctly and still did not
   // re-render this component: the flag read true on window, three subscribers were registered, and
@@ -81,21 +93,27 @@ export default function BootIntro() {
           <p className="intro-note">{INTRO_NOTE}</p>
       </div>
       <div className="intro-cta">
-        {enterRequested ? (
+        {SLOW_WIRE && !enterRequested ? (
           <>
-            <div className="loader slant" role="status">
-              <span className="loader-label">PREPARING THE CITY…</span>
-            </div>
-            <LoaderLine label="loading the city" />
-          </>
-        ) : (
-          <>
-            {/* One label for one door. The shell cannot know a returning member's district, so it
-                says nothing about which one and leaves that line to the world's intro. */}
+            {/* A slow wire gets a real door, because on a slow wire nothing else will open the city:
+                GameClient skips its auto-mount and waits for this press. It says what the press costs
+                rather than pretending the wait is the same as being stuck. */}
             <button className="btn-primary slant" onClick={requestEnter} autoFocus>
               <span className="unslant">ENTER ▸</span>
             </button>
+            <p className="intro-touch-line">
+              This connection looks slow, so the city is not downloaded until you ask. Pressing ENTER
+              brings it down — about 1.5 MB.
+            </p>
           </>
+        ) : (
+          /* On a wire that can carry the world, no button is painted before the city can be entered:
+             a door that appears, vanishes and comes back was the first thing two testers saw. What is
+             shown is the work, moving, in the same place the door will appear. */
+          <div className="loader slant" role="status" aria-live="polite">
+            <div className="loader-fill" style={{ width: '40%', animation: 'warp-load 1.2s cubic-bezier(0.6, 0, 0.4, 1) infinite' }} />
+            <span className="loader-label">PREPARING THE CITY…</span>
+          </div>
         )}
       </div>
       </div>
