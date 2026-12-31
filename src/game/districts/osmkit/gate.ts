@@ -162,7 +162,7 @@ function roadDistance(roads: { k: string; w?: number; p: V2[] }[], x: number, z:
  * be behind. That single sign is most of the sweep's thin-arrival list.
  */
 export function gatePose(
-  portal: { x: number; z: number },
+  portal: { x: number; z: number; face: number },
   footprints: { p?: V2[] }[],
   roads: { k: string; p: V2[] }[],
 ): GatePose {
@@ -175,11 +175,21 @@ export function gatePose(
   // once the lane penalty made every ring candidate expensive, the old pose won by default and the
   // visitor arrived looking away from the portal (Pedagantyada, Dayal Nagar). A visitor who can see
   // the gate is the point of this whole function, so nothing that faces away may win.
+  // The gate has a front. Its ring and its board face one way, and standing behind it shows a bare
+  // column - which is what Malkapuram and Pedagantyada looked like once the arrival stopped facing
+  // away: the portal was there all along, the visitor was on the wrong side of it. So candidates are
+  // taken only from the half-plane the gate faces, and "look at the gate" then means "look at its
+  // face", not "look at its back".
+  const nx = Math.sin(portal.face)
+  const nz = Math.cos(portal.face)
   const poses: GatePose[] = []
   for (const r of RING) {
     for (let i = 0; i < 24; i++) {
       const a = (i / 24) * Math.PI * 2
-      poses.push({ x: portal.x + Math.sin(a) * r, z: portal.z + Math.cos(a) * r, face: 0 })
+      const x = portal.x + Math.sin(a) * r
+      const z = portal.z + Math.cos(a) * r
+      if ((x - portal.x) * nx + (z - portal.z) * nz <= 0) continue
+      poses.push({ x, z, face: 0 })
     }
   }
   for (const pose of poses) {
