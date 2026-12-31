@@ -2,9 +2,8 @@
 
 import { IntroBackdrop } from '@/game/hud/IntroBackdrop'
 import { INTRO_NOTE, INTRO_TAGLINE } from '@/game/hud/introCopy'
-import { bootState, requestEnter } from '@/game/boot'
+import { bootState } from '@/game/boot'
 import { useEffect, useState } from 'react'
-import { LoaderLine } from '@/game/hud/LoaderLine'
 
 /**
  * The intro, in the first chunk.
@@ -36,7 +35,6 @@ export default function BootIntro() {
   // moment the real intro exists, so there is never a second copy underneath.
   const [taken, setTaken] = useState(false)
   const [worldReady, setWorldReady] = useState(() => bootState.worldReady)
-  const [enterRequested, setEnterRequested] = useState(() => bootState.enterRequested)
   useEffect(() => {
     // Handover, observed rather than polled: a MutationObserver runs before the browser paints the
     // mutation that added the real intro, so the two screens cannot both be painted in one frame.
@@ -56,7 +54,6 @@ export default function BootIntro() {
   useEffect(() => {
     const t = setInterval(() => {
       setWorldReady(bootState.worldReady)
-      setEnterRequested(bootState.enterRequested)
     }, 400)
     return () => clearInterval(t)
   }, [])
@@ -81,22 +78,13 @@ export default function BootIntro() {
           <p className="intro-note">{INTRO_NOTE}</p>
       </div>
       <div className="intro-cta">
-        {enterRequested ? (
-          <>
-            <div className="loader slant" role="status">
-              <span className="loader-label">PREPARING THE CITY…</span>
-            </div>
-            <LoaderLine label="loading the city" />
-          </>
-        ) : (
-          <>
-            {/* One label for one door. The shell cannot know a returning member's district, so it
-                says nothing about which one and leaves that line to the world's intro. */}
-            <button className="btn-primary slant" onClick={requestEnter} autoFocus>
-              <span className="unslant">ENTER ▸</span>
-            </button>
-          </>
-        )}
+        {/* No button here. This shell cannot know whether the city can be entered, so the button it
+            painted was a door that sometimes did nothing: on a phone it showed at one second, was
+            replaced by the world's own loader at four, and came back at twenty-six. The world's intro
+            owns the only door and shows it when it works. What this shell shows is the work itself. */}
+        <div className="loader slant" role="status" aria-live="polite">
+          <span className="loader-label">PREPARING THE CITY…</span>
+        </div>
       </div>
       </div>
     </div>
