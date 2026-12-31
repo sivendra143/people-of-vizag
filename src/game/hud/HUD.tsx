@@ -30,7 +30,11 @@ export function HUD() {
   const locked = useGame((s) => s.pointerLocked)
   const talking = useGame((s) => !!s.openId || s.searchOpen || s.paused || s.connectOpen || s.invitesOpen || s.profileOpen || s.cityOpen || !!s.business)
   const district = useGame((s) => s.district)
-  const info = districtInfo(district)
+  const travel = useGame((s) => s.travel)
+  // While a switch is in flight the header names the district being arrived at, not the one being
+  // left. For the length of a switch it used to keep the old name, which reads as if the tap had
+  // been ignored - the visitor had already chosen, and the page was still telling them the old place.
+  const info = districtInfo(travel?.to ?? district)
   // Vizag's time, the same clock the light runs on
   const hour = useClock((s) => s.hour)
   const wx = useWeather()
