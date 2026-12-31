@@ -210,6 +210,11 @@ function RenderProbe() {
       buffer: () => { const v = new THREE.Vector2(); gl.getDrawingBufferSize(v); return { w: v.x, h: v.y, dpr: gl.getPixelRatio() } },
       scale: (r: number) => { gl.setPixelRatio(r); const v = new THREE.Vector2(); gl.getDrawingBufferSize(v); return { w: v.x, h: v.y, dpr: gl.getPixelRatio() } },
       shadow: (on: boolean) => { gl.shadowMap.enabled = on; return gl.shadowMap.enabled },
+      // The namespace, the scene and the camera, behind a key nobody would type, so a material can
+      // be compiled in isolation and timed against a stock one. Off unless ?qakit=x9f2kd is present.
+      three: () => (new URLSearchParams(window.location.search).get('qakit') === 'x9f2kd' ? THREE : null),
+      scene: () => (new URLSearchParams(window.location.search).get('qakit') === 'x9f2kd' ? scene : null),
+      camera: () => (new URLSearchParams(window.location.search).get('qakit') === 'x9f2kd' ? camera : null),
     }
     return () => { delete (window as unknown as { __render?: unknown }).__render }
   }, [gl, scene, camera])
