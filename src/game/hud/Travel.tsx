@@ -92,6 +92,7 @@ export function Travel() {
           }, fail)
         }, SWAP)
       }, COVER)
+    }
     else if (travel.stage === 'card')
       // The card's exit is a timer and nothing else. It used to wait for two painted frames, and a
       // throttled or backgrounded tab never runs requestAnimationFrame, so the card sat at ARRIVING IN
