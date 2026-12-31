@@ -640,6 +640,14 @@ function CompileAhead() {
       // guaranteed to be current: a stale one would compile the wrong set, or nothing at all.
       camera.updateMatrixWorld()
       camera.matrixWorldInverse.copy(camera.matrixWorld).invert()
+      // HOW FAR OUT TO COMPILE. The frustum reaches kilometres, so compiling everything it can
+      // see drags in the whole far city: measured on the live build, 40 m from the spawn holds 9
+      // material families, 160 m holds 10, and 400 m holds 23. The 13 families past 160 m cost
+      // seconds of link at boot and are invisible from where the visitor starts. They still
+      // compile, lazily, as they come into view - which is the path the code was built for.
+      const COMPILE_RADIUS = 160
+      const camPos = new THREE.Vector3()
+      camera.getWorldPosition(camPos)
       const frustum = new THREE.Frustum().setFromProjectionMatrix(
         new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
       )
@@ -655,6 +663,7 @@ function CompileAhead() {
           if (bs) {
             sphere.copy(bs).applyMatrix4(o.matrixWorld)
             if (!frustum.intersectsSphere(sphere)) return
+            if (sphere.center.distanceTo(camPos) - sphere.radius > COMPILE_RADIUS) return
           }
         }
         const mat = m.material
@@ -664,6 +673,7 @@ function CompileAhead() {
         else near.add(new THREE.Mesh(m.geometry, mat as THREE.Material))
       })
       qa.compileNearMaterials = seen.size
+      qa.compileRadius = COMPILE_RADIUS
       // An empty frustum means the camera's matrices or the scene's bounds were not what we assumed.
       // Compiling nothing would hand the whole cost back to the first frame with no sign that it
       // happened, so say so and fall back to the old scope rather than pretend.
