@@ -175,3 +175,62 @@ export function Intro() {
     </div>
   )
 }
+
+/**
+ * The still, kept on screen until the district has drawn its first frame.
+ *
+ * The intro unmounts on enter(), and the canvas underneath is blank for as long as the district
+ * takes to compile: measured on 31 Dec, 9.18 s of shader compilation for 86 programs, after 11.5 s
+ * of parse and execute. A visitor who pressed the button looked at an empty canvas for that whole
+ * time. This keeps the same still the title used, fades it only once the district has finished
+ * building and a frame has been drawn, and never stays longer than twelve seconds.
+ */
+export function EnterCurtain() {
+  const phase = useGame((s) => s.phase)
+  const [state, setState] = useState<'off' | 'on' | 'out'>('off')
+  useEffect(() => {
+    if (phase === 'intro') {
+      setState('off')
+      return
+    }
+    setState('on')
+    const t0 = performance.now()
+    let raf = 0
+    let done = false
+    const finish = () => {
+      if (done) return
+      done = true
+      setState('out')
+      setTimeout(() => setState('off'), 500)
+    }
+    const tick = () => {
+      const t = ((window as unknown as Record<string, unknown>).__t as Record<string, number> | undefined) || {}
+      if ((t.districtEnd && t.districtEnd > t0) || performance.now() - t0 > 12000) {
+        requestAnimationFrame(() => requestAnimationFrame(finish))
+        return
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => {
+      done = true
+      cancelAnimationFrame(raf)
+    }
+  }, [phase])
+  if (state === 'off') return null
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 60,
+        pointerEvents: 'none',
+        opacity: state === 'out' ? 0 : 1,
+        transition: 'opacity 0.45s ease',
+      }}
+    >
+      <IntroBackdrop />
+    </div>
+  )
+}
