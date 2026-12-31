@@ -69,6 +69,12 @@ export function Pause() {
 
   const resume = () => {
     setPaused(false)
+    // The credits sheet is a <details> that CREDITS opens over the game. Leaving the pause menu used
+    // to leave it open, covering the joystick and the Places bar, with taps landing on the panel: a
+    // visitor who read the licence text could not walk and nothing said how to get back. Resume
+    // closes it, because resume means "let me play".
+    const credit = document.querySelector<HTMLDetailsElement>('.osm-credit')
+    if (credit) credit.open = false
     requestLook()
   }
 
