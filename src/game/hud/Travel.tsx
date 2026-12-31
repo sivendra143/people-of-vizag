@@ -12,7 +12,7 @@ const CARD = 1200 // on-screen time AFTER the new district has finished loading
 const REVEAL = 900
 /** However long the swap takes, the cover must come off by then. A modal card that never clears traps
  *  the visitor: no district list, no taps, nothing but a reload. */
-const STALL = 30000
+const STALL = 60000
 
 /**
  * Portal travel (design.md §14): slanted panels wipe in, the destination's
@@ -22,6 +22,28 @@ const STALL = 30000
 export function Travel() {
   const travel = useGame((s) => s.travel)
   const setTravelStage = useGame((s) => s.setTravelStage)
+
+  // The cover can be dismissed at any moment. It is a loading screen, not a gate: skipping it reveals
+  // the scene still loading behind it and leaves the swap to finish, so a slow district is slow rather
+  // than a wait the visitor cannot end. Cancelling the travel is not what this does - the switch in
+  // flight is untouched - so the only thing a skip can cost is the card.
+  const skip = () => {
+    if (useGame.getState().travel?.stage !== 'cover') return
+    setTravelStage(null)
+    requestLook()
+  }
+
+  useEffect(() => {
+    if (travel?.stage !== 'cover') return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (useGame.getState().travel?.stage !== 'cover') return
+      setTravelStage(null)
+      requestLook()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [travel?.stage])
 
   useEffect(() => {
     if (!travel) return
@@ -89,12 +111,16 @@ export function Travel() {
   const d = districtInfo(travel.to)
   const n = getPeople().filter((p) => districtOfLocation(p.location).id === d.id).length
   return (
-    <div className={`warp-overlay warp-overlay--${travel.stage}`} style={{ ['--accent' as string]: d.accent }}>
+    <div
+      className={`warp-overlay warp-overlay--${travel.stage}`}
+      style={{ ['--accent' as string]: d.accent }}
+      onClick={travel.stage === 'cover' ? skip : undefined}
+    >
       {[0, 1, 2, 3, 4].map((i) => (
         <div key={i} className="warp-panel" style={{ ['--i' as string]: i }} />
       ))}
       <div className="warp-card">
-        <div className="warp-card-kicker">ARRIVING IN</div>
+        <div className="warp-card-kicker">{travel.stage === 'cover' ? 'ARRIVING IN · TAP TO SKIP' : 'ARRIVING IN'}</div>
         <div className="warp-card-title">{d.title}</div>
         <div className="warp-card-kn">{d.kn}</div>
         <div className="warp-card-id">{d.identity}</div>
