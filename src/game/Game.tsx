@@ -81,6 +81,16 @@ function DrawIdPass() {
   const gl = useThree((s) => s.gl)
   const scene = useThree((s) => s.scene)
   const camera = useThree((s) => s.camera)
+  // QA: hand the live scene and camera to the console. The scene probe below can only describe what it
+  // walks, and a mesh that renders but is not found there needs naming another way: with these two a
+  // test can set scene.overrideMaterial for one frame or hide a root and see what survives. It reads
+  // and reports; it changes nothing on its own.
+  useEffect(() => {
+    ;(window as unknown as { __scene?: () => unknown }).__scene = () => ({ scene, camera })
+    return () => {
+      delete (window as unknown as { __scene?: unknown }).__scene
+    }
+  }, [scene, camera])
   const last = useRef(0)
   useFrame((state) => {
     if (typeof window === 'undefined' || !QA_DRAW) return
