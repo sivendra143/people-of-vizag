@@ -39,4 +39,15 @@
   body:has(.pp) .prompt {
     display: none;
   }
+
+  /* A thumb needs about 44 px. Measured on the live build, the FIND chip is 38 px tall and the keycaps
+     are 24 to 32; those are the controls a phone visitor actually presses. */
+  .hud-find {
+    min-height: 44px;
+  }
+
+  .keycap {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
