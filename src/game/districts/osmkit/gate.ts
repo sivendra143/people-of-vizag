@@ -169,10 +169,13 @@ export function gatePose(
   const legacy: GatePose = { x: portal.x, z: portal.z - 6.5, face: Math.PI }
   let best: GatePose = legacy
   let bestScore = -Infinity
-  // The pose every district used before this rule is a candidate too, and it only loses where it is
-  // beaten. That is what keeps this a fix rather than a reshuffle: a district whose arrival already
-  // shows a street keeps it, and only the ones standing in a wall or looking at nothing move.
-  const poses: GatePose[] = [legacy]
+  // Only the ring is scored. The pose every district used before this rule - six and a half metres
+  // south of the gate, looking away from it - is kept as a last resort and nothing else, because
+  // letting it compete on score is what put two districts back on the wrong side of their own gate:
+  // once the lane penalty made every ring candidate expensive, the old pose won by default and the
+  // visitor arrived looking away from the portal (Pedagantyada, Dayal Nagar). A visitor who can see
+  // the gate is the point of this whole function, so nothing that faces away may win.
+  const poses: GatePose[] = []
   for (const r of RING) {
     for (let i = 0; i < 24; i++) {
       const a = (i / 24) * Math.PI * 2
@@ -181,12 +184,9 @@ export function gatePose(
   }
   for (const pose of poses) {
     const on = roadDistance(roads, pose.x, pose.z)
-    // The legacy pose is where visitors already stand, so it is judged on what it sees and not on the
-    // road test: pedagantyada's own arrival is 27 m from a carriageway and still shows 919 m² of
-    // frontage, and moving it for the sake of the rule would be a regression, not a fix.
-    if (on > ON_ROAD && pose !== poses[0]) continue
-    // Every candidate looks at the gate; the legacy pose keeps its own heading.
-    const face = pose === poses[0] ? pose.face : Math.atan2(portal.x - pose.x, portal.z - pose.z)
+    if (on > ON_ROAD) continue
+    // Every candidate looks at the gate.
+    const face = Math.atan2(portal.x - pose.x, portal.z - pose.z)
     const fx = Math.sin(face)
     const fz = Math.cos(face)
     let seen = 0
@@ -228,10 +228,13 @@ export function gatePose(
     // primary and secondary roads. So a point inside the road's own width pays a price that no amount
     // of frontage can outweigh, and the kerb beside it wins.
     const lane = roadInfo(roads, pose.x, pose.z)
-    const inLane = pose !== poses[0] && lane.d < lane.half + 0.6
+    const inLane = lane.d < lane.half + 0.6
     // Area is what fills the frame; the count keeps a row of shops ahead of one big shed; the road
-    // term prefers a point that stands beside the carriageway over one that just clears a wall.
-    const score = seen + count * 10 - on * 2 - (inLane ? 400 : 0)
+    // term prefers a point that stands beside the carriageway over one that just clears a wall, and a
+    // point inside the lane pays a price it has to earn back with frontage rather than a wall of
+    // penalty that no street can beat. 400 was absolute: every ring candidate in a narrow lane lost,
+    // and the old pose won by default.
+    const score = seen + count * 10 - on * 2 - (inLane ? 150 : 0)
     if (score > bestScore) {
       bestScore = score
       best = { x: pose.x, z: pose.z, face }
