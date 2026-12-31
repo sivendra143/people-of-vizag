@@ -10,6 +10,9 @@ import { useGame } from '../store'
 const COVER = 900
 const CARD = 1200 // on-screen time AFTER the new district has finished loading
 const REVEAL = 900
+/** However long the swap takes, the cover must come off by then. A modal card that never clears traps
+ *  the visitor: no district list, no taps, nothing but a reload. */
+const STALL = 30000
 
 /**
  * Portal travel (design.md §14): slanted panels wipe in, the destination's
@@ -24,19 +27,42 @@ export function Travel() {
     if (!travel) return
     const g = useGame.getState()
     let id: ReturnType<typeof setTimeout>
-    if (travel.stage === 'cover')
+    if (travel.stage === 'cover') {
+      // The cover is a loading screen, and a loading screen that never ends is a trap: the overlay is
+      // modal, so a visitor whose district never finishes loading cannot open the district list, cannot
+      // tap anything, and has to reload. So the cover is cleared on every failure path. setDistrict
+      // resolves false when the world fails and is treated as a failure here; a rejected switch is
+      // handled the same way instead of being left as an unhandled rejection; and a stall timer clears
+      // the cover if nothing at all comes back, because a promise that never settles - a queued switch
+      // behind a fetch that never answers - is exactly the shape this fault took in Akkayyapalem.
+      const stall = setTimeout(() => {
+        if (useGame.getState().travel?.stage !== 'cover') return
+        setTravelStage(null)
+        useGame.getState().showToast('DISTRICT IS TAKING TOO LONG · TRY AGAIN', 'bad')
+      }, STALL)
       id = setTimeout(() => {
         // two frames so the closed panels are painted before the (heavy) world swap
         requestAnimationFrame(() =>
           requestAnimationFrame(() => {
+            const fail = () => {
+              if (useGame.getState().travel?.to !== travel.to) return
+              clearTimeout(stall)
+              setTravelStage(null)
+              useGame.getState().showToast('DISTRICT COULD NOT LOAD · TRY AGAIN', 'bad')
+            }
             void g.setDistrict(travel.to).then((ok) => {
               if (useGame.getState().travel?.to !== travel.to) return
-              if (ok) setTravelStage('card')
-              else { setTravelStage(null); g.showToast('DISTRICT COULD NOT LOAD · TRY AGAIN', 'bad') }
-            })
+              if (ok) { clearTimeout(stall); setTravelStage('card') }
+              else fail()
+            }, fail)
           }),
         )
       }, COVER)
+      return () => {
+        clearTimeout(id)
+        clearTimeout(stall)
+      }
+    }
     else if (travel.stage === 'card') {
       // the swap just committed (that's the heavy frame); count the card's time from the next painted frame
       let raf = requestAnimationFrame(() => {
