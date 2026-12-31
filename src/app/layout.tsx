@@ -3,6 +3,8 @@ import localFont from 'next/font/local'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { ANALYTICS_ON, GA_ID, IS_PRODUCTION, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/site'
 import './globals.css'
+// Phone-width fixes live in their own small file: globals.css is too big to edit in one pass.
+import './phone.css'
 import { InAppBrowser } from './InAppBrowser'
 
 // Self-hosted and subset, for the same reason as the Telugu face below: next/font/google ships the
