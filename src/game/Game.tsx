@@ -640,14 +640,6 @@ function CompileAhead() {
       // guaranteed to be current: a stale one would compile the wrong set, or nothing at all.
       camera.updateMatrixWorld()
       camera.matrixWorldInverse.copy(camera.matrixWorld).invert()
-      // HOW FAR OUT TO COMPILE. The frustum reaches kilometres, so compiling everything it can
-      // see drags in the whole far city: measured on the live build, 40 m from the spawn holds 9
-      // material families, 160 m holds 10, and 400 m holds 23. The 13 families past 160 m cost
-      // seconds of link at boot and are invisible from where the visitor starts. They still
-      // compile, lazily, as they come into view - which is the path the code was built for.
-      const COMPILE_RADIUS = 160
-      const camPos = new THREE.Vector3()
-      camera.getWorldPosition(camPos)
       const frustum = new THREE.Frustum().setFromProjectionMatrix(
         new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
       )
@@ -663,7 +655,6 @@ function CompileAhead() {
           if (bs) {
             sphere.copy(bs).applyMatrix4(o.matrixWorld)
             if (!frustum.intersectsSphere(sphere)) return
-            if (sphere.center.distanceTo(camPos) - sphere.radius > COMPILE_RADIUS) return
           }
         }
         const mat = m.material
@@ -673,7 +664,6 @@ function CompileAhead() {
         else near.add(new THREE.Mesh(m.geometry, mat as THREE.Material))
       })
       qa.compileNearMaterials = seen.size
-      qa.compileRadius = COMPILE_RADIUS
       // An empty frustum means the camera's matrices or the scene's bounds were not what we assumed.
       // Compiling nothing would hand the whole cost back to the first frame with no sign that it
       // happened, so say so and fall back to the old scope rather than pretend.
@@ -689,32 +679,7 @@ function CompileAhead() {
     })
     qa.compileTotalMaterials = total.size
     qa.compileScopeAll = all
-    // IN CHUNKS, WITH A FRAME BETWEEN THEM. three's compileAsync walks the materials it is handed and
-    // awaits each program in turn; with the parallel-compile extension the links go out together but
-    // the polling still runs as a chain of awaits, and on a machine without a GPU that chain can hold
-    // the main thread for half a minute. Everything the visitor sees at that moment - hydration
-    // finishing, the canvas being sized, the door painting, the next district's first frame - waits
-    // behind it. That is the shape of three separate reports: a tab that never hydrated, a canvas that
-    // sat unsized, and a grey canvas after a switch. So compile a dozen materials, give the browser a
-    // frame to do its own work, and carry on. Total work is the same; none of it blocks the page.
-    const CHUNK = 12
-    const compileInChunks = async (group: THREE.Group) => {
-      const kids = group.children.slice()
-      for (let i = 0; i < kids.length; i += CHUNK) {
-        if (cancelled) return
-        const slice = new THREE.Group()
-        for (const k of kids.slice(i, i + CHUNK)) slice.add(k)
-        if (gl.compileAsync) await gl.compileAsync(slice, camera, scene)
-        else gl.compile(slice, camera, scene)
-        qa.compileChunks = (typeof qa.compileChunks === 'number' ? qa.compileChunks : 0) + 1
-        await new Promise<void>((r) => requestAnimationFrame(() => r()))
-      }
-    }
-    const p = root !== scene
-      ? compileInChunks(root as THREE.Group)
-      : gl.compileAsync
-        ? gl.compileAsync(root, camera, scene)
-        : (gl.compile(root, camera, scene), Promise.resolve())
+    const p = gl.compileAsync ? gl.compileAsync(root, camera, scene) : (gl.compile(root, camera, scene), Promise.resolve())
     p.then(done, done)
     return () => {
       // Never leave the loop held: if this unmounts mid-compile the flag must come back down.
