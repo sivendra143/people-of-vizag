@@ -63,6 +63,44 @@
     min-height: 44px;
     min-width: 44px;
   }
+
+  /* The bottom of the screen is a set of rows, not five things each picking its own bottom offset.
+   *
+   * At 390 the VIEW pill was drawn over the end of "PLACES · 2,863 IN VISAKHAPATNAM" and the hint sat
+   * on the minimap; at 360 the same pair collided again, and the chip ran into the minimap's top edge.
+   * Three reports of one fault, so it is fixed once: every element of the strip gets a slot. Measured
+   * at both widths with the boxes read back from the live page, no pair overlapping.
+   *
+   * From the bottom edge up: the minimap bottom-left with the build stamp and credit bottom-right; the
+   * PLACES chip and the VIEW pill on one row above it, the chip capped so the pill always has its own
+   * space; the hint to the right of the minimap; the landmark prompt above the chip row. The chip's
+   * text wraps rather than being cut, because the district name on it is the only place the count is
+   * spelled out. */
+  .places-dock {
+    bottom: 172px;
+    max-width: calc(100vw - 160px);
+  }
+
+  .vz-bar {
+    bottom: 172px;
+  }
+
+  /* Right of the minimap, not on top of it. 146 px clears the 128 px radar plus its margin, and the
+     pill is 204 px wide, so at 360 it ends 10 px from the edge. */
+  .hud-hint {
+    left: 146px;
+    translate: none;
+    bottom: 120px;
+    white-space: normal;
+    text-align: left;
+  }
+
+  /* The landmark prompt is 59 px tall and used to land on the PLACES chip: 246 px puts its bottom
+     edge 12 px above the chip's top edge at both widths. */
+  .prompt,
+  .prompt--lm {
+    bottom: 246px;
+  }
 }
 
 /* The credits sheet owns the layer while it is open.
