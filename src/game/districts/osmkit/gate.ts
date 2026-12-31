@@ -124,9 +124,10 @@ function crosses(ax: number, ay: number, bx: number, by: number, cx: number, cy:
   return a !== b && c !== d
 }
 
-/** Distance to the nearest carriageway, skipping the ways a visitor cannot stand on. */
-function roadDistance(roads: { k: string; p: V2[] }[], x: number, z: number) {
+/** Distance to the nearest carriageway, and how wide it is there, skipping the ways a visitor cannot stand on. */
+function roadInfo(roads: { k: string; w?: number; p: V2[] }[], x: number, z: number) {
   let best = Infinity
+  let half = 3
   for (const r of roads) {
     if (r.k === 'footway' || r.k === 'steps' || r.k === 'cycleway' || r.k === 'path') continue
     const p = r.p
@@ -138,10 +139,18 @@ function roadDistance(roads: { k: string; p: V2[] }[], x: number, z: number) {
       const L2 = dx * dx + dz * dz || 1
       const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L2))
       const d = Math.hypot(x - (ax + dx * t), z - (az + dz * t))
-      if (d < best) best = d
+      if (d < best) {
+        best = d
+        half = (r.w ?? 6) / 2
+      }
     }
   }
-  return best
+  return { d: best, half }
+}
+
+/** Distance to the nearest carriageway. */
+function roadDistance(roads: { k: string; w?: number; p: V2[] }[], x: number, z: number) {
+  return roadInfo(roads, x, z).d
 }
 
 /**
@@ -214,9 +223,15 @@ export function gatePose(
     // The gate has to be in the picture: a candidate with a building between it and the gate is a
     // candidate that opens on a wall, whatever the score says.
     if (occluded(pose.x, pose.z, portal.x, portal.z, footprints)) continue
+    // Standing in the carriageway is where the traffic is, and arriving inside a passing bus is what
+    // the flat salmon slab in two districts turned out to be: the bus is a 10 m red box that runs the
+    // primary and secondary roads. So a point inside the road's own width pays a price that no amount
+    // of frontage can outweigh, and the kerb beside it wins.
+    const lane = roadInfo(roads, pose.x, pose.z)
+    const inLane = pose !== poses[0] && lane.d < lane.half + 0.6
     // Area is what fills the frame; the count keeps a row of shops ahead of one big shed; the road
-    // term prefers a point that stands on the carriageway over one that just clears a wall.
-    const score = seen + count * 10 - on * 2
+    // term prefers a point that stands beside the carriageway over one that just clears a wall.
+    const score = seen + count * 10 - on * 2 - (inLane ? 400 : 0)
     if (score > bestScore) {
       bestScore = score
       best = { x: pose.x, z: pose.z, face }
