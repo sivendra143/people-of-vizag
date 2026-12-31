@@ -118,3 +118,37 @@ body:has(.osm-credit[open]) .pause {
 .osm-credit[open] {
   z-index: 90;
 }
+
+/* The door says what it is waiting for while the shader compile runs.
+ *
+ * The compile holds the main thread for about ten seconds on a machine without a GPU, and the Intro's
+ * ENTER now stays disabled until it is done, so that pressing it cannot land a visitor in a live city
+ * with no controls. A disabled button that sits perfectly still reads as frozen; three dots stepping in
+ * turn read as work. Same seconds, opposite feeling. */
+@keyframes intro-wait {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.intro-wait-dots span {
+  animation: intro-wait 1.2s ease-in-out infinite;
+}
+
+.intro-wait-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.intro-wait-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* A disabled door is not a door: no pointer cursor, and the label dims just enough to read as waiting. */
+.btn-primary[disabled] {
+  cursor: default;
+  opacity: 0.75;
+}
