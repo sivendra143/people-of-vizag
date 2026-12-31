@@ -1482,8 +1482,8 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       {/* Traffic keeps clear of the arrival, and the arrival is derived from the gate: data.spawn is the
           raw extract's spawn, which sits a median 746 m from where the visitor actually appears, so the
           clearance has to be measured from the portal or it protects a point nobody stands on. */}
-      <Traffic data={data} at={[portal.x, portal.z]} />
-      <Suspense fallback={null}><TrafficCars data={data} at={[portal.x, portal.z]} /></Suspense>
+      <Traffic data={data} at={[portal.x, portal.z] as [number, number]} />
+      <Suspense fallback={null}><TrafficCars data={data} at={[portal.x, portal.z] as [number, number]} /></Suspense>
       {!zone && <Signs data={data} />}
       {zone?.detail === 'dwaraka' && (
         <Suspense fallback={null}>
