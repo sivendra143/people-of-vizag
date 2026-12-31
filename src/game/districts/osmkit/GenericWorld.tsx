@@ -107,14 +107,14 @@ function Trees({ list }: { list: { x: number; z: number; s: number }[] }) {
 }
 
 /** Moving traffic: buses, autos and bikes running up and down the bigger OSM roads (instanced, ~70 per district). */
-function Traffic({ data }: { data: DistrictData }) {
+function Traffic({ data, at }: { data: DistrictData; at: [number, number] }) {
   const ref = useRef<THREE.InstancedMesh>(null)
   const sim = useMemo(() => {
     const roads = data.roads.filter((r) => ['primary', 'secondary', 'tertiary'].includes(r.k) && r.p.length > 1).map((r) => {
       const cum = [0]
       for (let i = 1; i < r.p.length; i++) cum.push(cum[i - 1] + Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1]))
       return { p: r.p, w: r.w, cum, len: cum[cum.length - 1] }
-    }).filter((r) => r.len > 60 && r.p.some((q) => Math.hypot(q[0] - data.spawn[0], q[1] - data.spawn[1]) < 450))
+    }).filter((r) => r.len > 60 && r.p.some((q) => Math.hypot(q[0] - at[0], q[1] - at[1]) < 450))
     const kinds = [
       { l: 10, w: 2.5, h: 3.2, c: '#C8372D', sp: 6 }, // bus
       { l: 2.6, w: 1.4, h: 1.7, c: '#F2C230', sp: 7.5 }, // auto
@@ -141,13 +141,13 @@ function Traffic({ data }: { data: DistrictData }) {
       // street reading as empty.
       for (let n = 0; n < 80; n++) {
         const [px, pz] = at(r, s2)
-        if (Math.hypot(px - data.spawn[0], pz - data.spawn[1]) > 14) break
+        if (Math.hypot(px - at[0], pz - at[1]) > 14) break
         s2 = s2 + 12 <= r.len ? s2 + 12 : 0
       }
       return { r, k, s: s2, dir: i % 2 ? 1 : -1, speed: k.sp * (0.8 + ((i * 13) % 10) / 25) }
     }) : []
     return { v, geo: new THREE.BoxGeometry(1, 1, 1) }
-  }, [data])
+  }, [data, at])
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ roughness: 0.6 }), [])
   const d = useMemo(() => new THREE.Object3D(), [])
   const col = useMemo(() => new THREE.Color(), [])
@@ -206,7 +206,7 @@ function carGeometry(scene: THREE.Group) {
   merged.translate(0, -merged.boundingBox!.min.y + 0.02, 0)
   return merged
 }
-function TrafficCars({ data }: { data: DistrictData }) {
+function TrafficCars({ data, at }: { data: DistrictData; at: [number, number] }) {
   const gltfs = useGLTF(CAR_URLS)
   const refs = useRef<(THREE.InstancedMesh | null)[]>([])
   const sim = useMemo(() => {
@@ -214,20 +214,32 @@ function TrafficCars({ data }: { data: DistrictData }) {
       const cum = [0]
       for (let i = 1; i < r.p.length; i++) cum.push(cum[i - 1] + Math.hypot(r.p[i][0] - r.p[i - 1][0], r.p[i][1] - r.p[i - 1][1]))
       return { p: r.p, w: r.w, cum, len: cum[cum.length - 1] }
-    }).filter((r) => r.len > 60 && r.p.some((q) => Math.hypot(q[0] - data.spawn[0], q[1] - data.spawn[1]) < 450))
+    }).filter((r) => r.len > 60 && r.p.some((q) => Math.hypot(q[0] - at[0], q[1] - at[1]) < 450))
       .map((r) => {
         let bi = 0, bd = 1e9
-        r.p.forEach((q, k) => { const dd = Math.hypot(q[0] - data.spawn[0], q[1] - data.spawn[1]); if (dd < bd) { bd = dd; bi = k } })
+        r.p.forEach((q, k) => { const dd = Math.hypot(q[0] - at[0], q[1] - at[1]); if (dd < bd) { bd = dd; bi = k } })
         return { ...r, at: r.cum[bi], bd }
       }).sort((a, b) => a.bd - b.bd)
     const v = roads.length ? Array.from({ length: 34 }, (_, i) => {
       const close = i < 20
       const r = close ? roads[i % Math.min(roads.length, 4)] : roads[(i * 7 + 3) % roads.length]
-      const s0v = close ? Math.max(0, Math.min(r.len, r.at + ((i * 23) % 90) - 45)) : ((i * 37) % 1000) / 1000 * r.len
+      let s0v = close ? Math.max(0, Math.min(r.len, r.at + ((i * 23) % 90) - 45)) : ((i * 37) % 1000) / 1000 * r.len
+      // Same rule as the buses: no vehicle starts within 14 m of where the visitor appears, so the first
+      // frame of a district is a street rather than a car bonnet.
+      for (let n = 0; n < 80; n++) {
+        let j = 1
+        while (j < r.cum.length - 1 && r.cum[j] < s0v) j++
+        const [ax2, az2] = r.p[j - 1]
+        const [bx2, bz2] = r.p[j]
+        const L2 = r.cum[j] - r.cum[j - 1] || 1
+        const t2 = Math.max(0, Math.min(1, (s0v - r.cum[j - 1]) / L2))
+        if (Math.hypot(ax2 + (bx2 - ax2) * t2 - at[0], az2 + (bz2 - az2) * t2 - at[1]) > 14) break
+        s0v = s0v + 12 <= r.len ? s0v + 12 : 0
+      }
       return { r, m: i % CAR_MODELS.length, s: s0v, dir: i % 2 ? 1 : -1, speed: 8 * (0.8 + ((i * 13) % 10) / 25) }
     }) : []
     return { v }
-  }, [data])
+  }, [data, at])
   const models = useMemo(() => gltfs.map((g) => {
     const geo = carGeometry(g.scene)
     let mat: THREE.Material | undefined
@@ -1467,8 +1479,11 @@ export function GenericWorld({ data, portal, zone }: { data: DistrictData; porta
       <Trees list={g.trees} />
       <StreetKit data={data} />
       <Suspense fallback={null}><Walkers data={data} /></Suspense>
-      <Traffic data={data} />
-      <Suspense fallback={null}><TrafficCars data={data} /></Suspense>
+      {/* Traffic keeps clear of the arrival, and the arrival is derived from the gate: data.spawn is the
+          raw extract's spawn, which sits a median 746 m from where the visitor actually appears, so the
+          clearance has to be measured from the portal or it protects a point nobody stands on. */}
+      <Traffic data={data} at={[portal.x, portal.z]} />
+      <Suspense fallback={null}><TrafficCars data={data} at={[portal.x, portal.z]} /></Suspense>
       {!zone && <Signs data={data} />}
       {zone?.detail === 'dwaraka' && (
         <Suspense fallback={null}>
