@@ -64,3 +64,19 @@
     min-width: 44px;
   }
 }
+
+/* The credits sheet owns the layer while it is open.
+ *
+ * Pause sits at z-index 85 and the licence <details> lives in the page underneath it, so opening
+ * CREDITS drew the attribution text under PAUSED / RESUME / BECOME VISIBLE, and the menu covered the
+ * sheet's own summary - which is why the control that opened it could not close it. While the sheet is
+ * open the menu gets out of the way, and the sheet is lifted above everything else. Closing the sheet
+ * (its summary, or the CREDITS row again) puts the menu back exactly as it was.
+ */
+body:has(.osm-credit[open]) .pause {
+  display: none;
+}
+
+.osm-credit[open] {
+  z-index: 90;
+}
