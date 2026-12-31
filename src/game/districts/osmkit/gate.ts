@@ -180,18 +180,31 @@ export function gatePose(
   // away: the portal was there all along, the visitor was on the wrong side of it. So candidates are
   // taken only from the half-plane the gate faces, and "look at the gate" then means "look at its
   // face", not "look at its back".
+  // A half-plane is 180 degrees wide and its boundary runs straight through the gate along the
+  // gate's own face, so a candidate near that boundary looks along the plane of the gate: legally in
+  // front, visually beside it. That is the edge-on composition Dayal Nagar and PM Palem arrived in.
+  // The candidates are therefore taken from a cone around the gate's normal, not from the half-plane,
+  // and the cone is widened only if it is empty (never back to the pose behind the gate).
   const nx = Math.sin(portal.face)
   const nz = Math.cos(portal.face)
-  const poses: GatePose[] = []
-  for (const r of RING) {
-    for (let i = 0; i < 24; i++) {
-      const a = (i / 24) * Math.PI * 2
-      const x = portal.x + Math.sin(a) * r
-      const z = portal.z + Math.cos(a) * r
-      if ((x - portal.x) * nx + (z - portal.z) * nz <= 0) continue
-      poses.push({ x, z, face: 0 })
+  const buildPoses = (cone: number): GatePose[] => {
+    const out: GatePose[] = []
+    for (const r of RING) {
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2
+        const x = portal.x + Math.sin(a) * r
+        const z = portal.z + Math.cos(a) * r
+        const dot = (x - portal.x) * nx + (z - portal.z) * nz
+        if (dot <= 0) continue
+        if (dot < r * Math.cos(cone)) continue
+        out.push({ x, z, face: 0 })
+      }
     }
+    return out
   }
+  let poses = buildPoses(Math.PI / 4)
+  if (poses.length === 0) poses = buildPoses(Math.PI / 3)
+  if (poses.length === 0) poses = buildPoses((Math.PI * 5) / 12)
   for (const pose of poses) {
     const on = roadDistance(roads, pose.x, pose.z)
     if (on > ON_ROAD) continue
@@ -244,7 +257,11 @@ export function gatePose(
     // point inside the lane pays a price it has to earn back with frontage rather than a wall of
     // penalty that no street can beat. 400 was absolute: every ring candidate in a narrow lane lost,
     // and the old pose won by default.
-    const score = seen + count * 10 - on * 2 - (inLane ? 150 : 0)
+    // Within the cone, prefer the candidate that stands nearest the gate's own normal: at eight
+    // metres a point on the cone's edge still sees the gate at forty-five degrees.
+    const bearing = Math.hypot(pose.x - portal.x, pose.z - portal.z)
+    const align = bearing > 0 ? ((pose.x - portal.x) * nx + (pose.z - portal.z) * nz) / bearing : 1
+    const score = seen + count * 10 - on * 2 - (inLane ? 150 : 0) + align * 25
     if (score > bestScore) {
       bestScore = score
       best = { x: pose.x, z: pose.z, face }
