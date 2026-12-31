@@ -120,10 +120,31 @@ function Traffic({ data }: { data: DistrictData }) {
       { l: 2.6, w: 1.4, h: 1.7, c: '#F2C230', sp: 7.5 }, // auto
       { l: 2, w: 0.7, h: 1.3, c: '#2E4A7D', sp: 9 }, // bike
     ]
+    // Where a vehicle sits at a given distance along its road, before the lateral offset.
+    const at = (r: { p: [number, number][]; cum: number[] }, s2: number) => {
+      let j = 1
+      while (j < r.cum.length - 1 && r.cum[j] < s2) j++
+      const [ax, az] = r.p[j - 1]
+      const [bx, bz] = r.p[j]
+      const L = r.cum[j] - r.cum[j - 1] || 1
+      const t = Math.max(0, Math.min(1, (s2 - r.cum[j - 1]) / L))
+      return [ax + (bx - ax) * t, az + (bz - az) * t] as [number, number]
+    }
     const v = roads.length ? Array.from({ length: 68 }, (_, i) => {
       const r = roads[(i * 7) % roads.length]
       const k = kinds[i % 3 === 0 ? 0 : i % 3]
-      return { r, k, s: ((i * 97) % 1000) / 1000 * r.len, dir: i % 2 ? 1 : -1, speed: k.sp * (0.8 + ((i * 13) % 10) / 25) }
+      let s2 = ((i * 97) % 1000) / 1000 * r.len
+      // A bus standing in the lane where the visitor steps out is a wall they cannot walk through, and
+      // that is what the flat salmon slab in two districts turned out to be: the bus is the only red
+      // three-metre box in the world. Each vehicle walks up its road until it is 14 m clear of the
+      // arrival, so the first seconds are quiet and the traffic arrives on its own rather than the
+      // street reading as empty.
+      for (let n = 0; n < 80; n++) {
+        const [px, pz] = at(r, s2)
+        if (Math.hypot(px - data.spawn[0], pz - data.spawn[1]) > 14) break
+        s2 = s2 + 12 <= r.len ? s2 + 12 : 0
+      }
+      return { r, k, s: s2, dir: i % 2 ? 1 : -1, speed: k.sp * (0.8 + ((i * 13) % 10) / 25) }
     }) : []
     return { v, geo: new THREE.BoxGeometry(1, 1, 1) }
   }, [data])
