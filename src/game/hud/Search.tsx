@@ -49,6 +49,11 @@ const initials = (name: string) =>
 /** "Find someone in the city" — search as a game mechanic (CLAUDE.md §14). */
 export function Search() {
   const phase = useGame((s) => s.phase)
+  // The header named the city and the search only looked at the district the visitor is standing in, so
+  // "Sireesha" found her at RK Beach and nobody in Jodugullapalem. Until search is city-wide, the header
+  // names the place it actually searches: a small promise kept beats a big one broken.
+  const district = useGame((s) => s.district)
+  const title = districtInfo(district).title
   const open = useGame((s) => s.searchOpen)
   const setSearch = useGame((s) => s.setSearch)
   const track = useGame((s) => s.track)
@@ -141,7 +146,7 @@ export function Search() {
       <div className="find-card">
         <header className="find-bar">
           <span className="find-tag">
-            <span className="find-glass" /> FIND SOMEONE IN THE CITY
+            <span className="find-glass" /> FIND SOMEONE IN {title}
           </span>
           <span className="find-count">{people.length} PEOPLE ACROSS VIZAG</span>
           <button className="find-esc" onClick={() => setSearch(false)} aria-label="Close search">
