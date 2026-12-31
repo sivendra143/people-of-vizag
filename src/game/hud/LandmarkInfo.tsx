@@ -343,7 +343,15 @@ export function LandmarkInfo() {
         >
           <span className="unslant prompt-body">
             <span className="prompt-action">
-              <span className="keycap">E</span> ABOUT {near.n.toUpperCase().slice(0, 26)}
+              <span className="keycap">E</span> ABOUT {(() => {
+                const n = near.n.toUpperCase()
+                // Long names used to stop mid-word ("... TEMPLE (SRI VA"), which reads as a broken
+                // label rather than a shortened one. Cut on a word boundary and say that it is cut.
+                if (n.length <= 26) return n
+                const cut = n.slice(0, 26)
+                const space = cut.lastIndexOf(' ')
+                return (space > 12 ? cut.slice(0, space) : cut).trimEnd() + '…'
+              })()}
             </span>
           </span>
         </button>
