@@ -237,10 +237,16 @@ export function Pause() {
             className="pause-row"
             onClick={() => {
               const d = document.querySelector<HTMLDetailsElement>('.osm-credit')
-              if (d) {
-                d.open = true
-                d.scrollIntoView({ block: 'nearest' })
+              if (!d) return
+              // The control that opens it closes it. Before, pressing CREDITS a second time did
+              // nothing, so the only way out was Resume - which throws away the pause menu the
+              // visitor was in the middle of using.
+              if (d.open) {
+                d.open = false
+                return
               }
+              d.open = true
+              d.scrollIntoView({ block: 'nearest' })
             }}
           >
             <span className="pause-label">CREDITS</span>
