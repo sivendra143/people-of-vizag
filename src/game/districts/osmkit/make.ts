@@ -207,7 +207,7 @@ export function makeOsmDistrict(id: DistrictId, raw: unknown, label: string, zon
    * reading MISSING BUILDING, which reads as a fault in our build rather than as a note in someone's
    * survey. A name that says a building is missing is not a name for a landmark.
    */
-  const JUNK = /^(missing( building)?|misshing|missed|yes|no|unknown|n\/a|test|building|none)$/i
+  const JUNK = /(^|\s)(missing|misshing|missed|yes|no|unknown|n\/a|test|building|none|appartment|apartment)(\s|$)/i
   const named = [
     ...data.BUILDINGS.filter((b) => b.name && !JUNK.test(b.name.trim())).map((b) => ({ x: (b.bb[0] + b.bb[1]) / 2, z: (b.bb[2] + b.bb[3]) / 2, r: 22, label: clean(b.name) })),
     ...data.areas.filter((a) => a.n && a.p.length > 3).map((a) => ({ x: a.p.reduce((t, q) => t + q[0], 0) / a.p.length, z: a.p.reduce((t, q) => t + q[1], 0) / a.p.length, r: 40, label: clean(a.n) })),
