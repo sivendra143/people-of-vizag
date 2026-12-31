@@ -26,25 +26,7 @@ export function Intro() {
   // there is a street to stand on; anything still arriving pops in behind them.
   const fullReady = useGame((s) => s.ready)
   const streetReady = useGame((s) => s.streetReady)
-  // The button appears when it always did - as soon as there is a street - but it does not open the
-  // door until the shader compile has finished. Pressing ENTER in the middle of that compile is what
-  // produced a live city with no controls for twenty-four seconds on a slow wire: the press mounted the
-  // HUD and then the main thread went away to link programs, so nothing could paint it. The visitor
-  // waited at the title instead, where a button that says it is finishing reads as waiting rather than
-  // as broken. `compileWaited` is the belt: if the compile never reports back, the door opens anyway
-  // after fifteen seconds rather than keeping anyone out for good.
-  const compiling = useGame((s) => s.compiling)
-  const shown = fullReady || streetReady
-  const [compileWaited, setCompileWaited] = useState(false)
-  useEffect(() => {
-    if (!compiling) {
-      setCompileWaited(false)
-      return
-    }
-    const t = setTimeout(() => setCompileWaited(true), 15000)
-    return () => clearTimeout(t)
-  }, [compiling])
-  const ready = shown && (!compiling || compileWaited)
+  const ready = fullReady || streetReady
   const enter = useGame((s) => s.enter)
   const me = useDirectory((s) => s.me)
   const { active, loaded, total, progress } = useProgress()
@@ -154,23 +136,6 @@ export function Intro() {
         )}
         {entering ? (
           <div className="loader slant" role="status"><span className="loader-label">ENTERING {title}…</span></div>
-        ) : !ready && shown ? (
-          /* The street is up and the compile is running. The door is here, at the moment it has always
-             appeared, but it says what it is waiting for and the dots move, so ten seconds of compile
-             look like ten seconds of work instead of a frozen button. */
-          <>
-            <div className="intro-cta-district">{title}</div>
-            <button className="btn-primary slant" disabled aria-busy="true">
-              <span className="unslant">
-                FINISHING THE CITY
-                <span className="intro-wait-dots" aria-hidden>
-                  <span>.</span>
-                  <span>.</span>
-                  <span>.</span>
-                </span>
-              </span>
-            </button>
-          </>
         ) : ready ? (
           invited ? (
             <>
