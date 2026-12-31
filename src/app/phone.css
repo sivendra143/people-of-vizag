@@ -1,0 +1,42 @@
+/* Fixes for what a 390 px screen does with a layout designed at 1280.
+ *
+ * Kept in its own file because globals.css is 200 KB and a whole-file editor fill at that size fails.
+ * These are all one subject: the phone.
+ */
+
+@media (max-width: 640px) {
+  /* The three keyboard hints in the find footer did not fit on one line and printed on top of each
+     other. Let them wrap instead of colliding. */
+  .find-foot {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 10px 14px 14px;
+    font-size: 11px;
+  }
+
+  .find-foot .keycap {
+    min-width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+
+  .find-foot .keycap--wide {
+    min-width: 38px;
+  }
+
+  /* The build stamp is how a tester names the build they saw. At 9 px and 62% alpha it was barely
+     there on a phone. */
+  .build-stamp {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* A correct-looking tap doing the wrong thing is worse than a slow one. The yellow "ABOUT this
+     landmark" pill is z-index 40 and the Places sheet is below it, so on a phone the pill sat across
+     a place row and took the tap meant for the row: the visitor asked for a place and got the
+     district card. While any sheet is open, the pill is not there at all. */
+  body:has(.pp) .prompt--lm,
+  body:has(.pp) .prompt {
+    display: none;
+  }
+}
