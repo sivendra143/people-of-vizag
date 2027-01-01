@@ -192,3 +192,33 @@ body:has(.osm-credit[open]) .pause {
   font: inherit;
   cursor: pointer;
 }
+
+/* The bottom of a profile card must be reachable.
+ *
+ * At 64dvh a resident's card measured 540 px tall on an 844 px screen holding 577 px of content, so
+ * 83 px - the CONNECT button and the line under it - sat below the screen. The inner list is a
+ * scroller, but nothing on screen said so and the credit line sat flush at the bottom edge, so the
+ * card looked finished. The sheet now takes the height its content needs up to 82dvh, keeps its
+ * scroller for anything longer, and carries a fade at its foot so a card that does continue looks
+ * like it continues. */
+@media (max-width: 820px) and (min-height: 521px) {
+  .pp {
+    max-height: 82dvh;
+  }
+
+  .pp::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 26px;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--ink) 30%, rgba(12, 14, 22, 0));
+  }
+
+  .pp-inner {
+    max-height: 82dvh;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 30px);
+  }
+}
