@@ -84,6 +84,22 @@ export function handleWorldTap(cx: number, cy: number): void {
   if (el?.closest('.pp, .hud, .biz-prompt')) return
   // A person beats an open card: a tap that lands on somebody opens them rather than dismissing what
   // is already up. Only a tap on empty street closes the card.
+  // A tap on the prompt, or within a thumb of it, is the prompt. It is tested against the rect at the
+  // moment of the press, because the button follows the nameplate every frame: a rect measured when the
+  // walk started is already stale by the time a finger lands, which is how a real touch aimed at VIEW
+  // PROFILE ended up on the scene layer and stopped the walk instead of opening the person.
+  const promptEl = document.querySelector<HTMLElement>('.prompt--person')
+  if (promptEl) {
+    const q = promptEl.getBoundingClientRect()
+    const pad = 24
+    if (cx >= q.left - pad && cx <= q.right + pad && cy >= q.top - pad && cy <= q.bottom + pad) {
+      const id = g.focusId
+      if (id) {
+        g.openProfile(id)
+        return
+      }
+    }
+  }
   // A press that misses the prompt by a thumb still means the person it names. The prompt follows the
   // nameplate every frame, so on a phone the button has usually moved by the time the finger lands; the
   // tap then fell through to the street, which stops the walk and opens nothing - the dead VIEW PROFILE
