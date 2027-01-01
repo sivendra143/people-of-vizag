@@ -10,7 +10,13 @@ import { InvitesHud } from './Invites'
 import { Missions } from './Missions'
 import { Guide } from './Guide'
 import { Visible } from './Visible'
-import { Places } from './Places'
+import dynamic from 'next/dynamic'
+
+// The places table is the whole city's shop rows: six megabytes of JSON that used to be part of
+// the first load and is only needed once the visitor is walking and opens the panel. Loading the
+// panel itself lazily keeps that data out of the bundle the cover waits on; the panel arrives in
+// the background after ENTER, and nothing about the walk depends on it.
+const Places = dynamic(() => import('./Places').then((m) => m.Places), { ssr: false })
 import { Minimap } from './Minimap'
 import { useClock } from '../scene/time'
 import { useWeather, weatherLabel } from '../scene/weather'
