@@ -71,3 +71,25 @@ and a manual step nobody checks is how it happens again.
 The git connection was repaired on 2027-01-02: the Cloudflare Workers and Pages GitHub App had been
 restricted to one unrelated repository, so the project reported itself disconnected and builds stopped.
 The app now has access to this repository again and a push to `gh-pages` builds by itself.
+
+## Scene merge: parked, with the numbers
+
+Merging static scenery into shared buffers is implemented behind `?merge=1` and is **off by default**.
+It works and it is not worth having yet, and the measurements are here so nobody redoes the work blind.
+
+- Merged before the first frame: meshes 13,683 -> 1,177, draw calls 13,590 -> 1,692 on that run, but the
+  wait to ENTER went 53.6 s -> 70.3 s on the gate machine. Wrong trade, so it was moved off the boot path.
+- Merged in idle slices after the frame, grouped by material only: the off-screen rule blocked every
+  swap, because one group per material spans the whole district and is always in view. mergeGroups 0.
+- Grouped by material and by 60 m cell, in idle slices, measured standing at the spawn point looking at
+  the district: mergeGroups 3, meshes 13,683 -> 13,674, draw calls 1,451 -> 1,453. No effect where it
+  matters, because the geometry she is looking at is by definition the geometry that may not be swapped.
+
+What that means: idle off-screen merging cannot help the view in front of her, and the view in front of
+her is the frame she pays for. The version worth having is a **build-time join** (merged buffers shipped
+as data, grouped by material and region, with repeats instanced), which is a larger job in the world
+generator. Until that exists, leave the flag alone.
+
+Caution on draw-call numbers: they depend on where the camera points and when the reading is taken.
+Compare readings taken the same way, at the same spot, at the same moment after ENTER. Two earlier
+readings (13,590 and 1,692) were taken differently and are not a valid pair.
