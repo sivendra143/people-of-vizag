@@ -712,29 +712,46 @@ function CompileAhead() {
         if (list) list.push(m)
         else groups.set(k, [m])
       })
+      // NOT before the first frame. Joining twelve thousand geometries on the way in took the wait to
+      // ENTER from 53.6 s to 70.3 s on the gate machine: the scene got cheaper to draw and dearer to
+      // reach. So the merge happens after the frame instead, one group at a time in idle slices while
+      // she walks. Nothing she does depends on it, because a group is swapped in whole: the meshes it
+      // replaces are already on screen and the merged buffer takes their place between frames.
+      const queue = [...groups.values()].filter((l) => l.length >= 8)
       let merged = 0
       let removed = 0
-      for (const [, list] of groups) {
-        if (list.length < 8) continue
-        const geos: THREE.BufferGeometry[] = []
-        for (const m of list) {
-          const g = (m.geometry as THREE.BufferGeometry).clone()
-          g.applyMatrix4(m.matrixWorld)
-          geos.push(g)
+      const step = (deadline?: { timeRemaining: () => number }) => {
+        let budget = 8
+        while (queue.length && budget-- > 0) {
+          const list = queue.shift() as THREE.Mesh[]
+          const geos: THREE.BufferGeometry[] = []
+          for (const m of list) {
+            const g = (m.geometry as THREE.BufferGeometry).clone()
+            g.applyMatrix4(m.matrixWorld)
+            geos.push(g)
+          }
+          const joined = mergeGeometries(geos, false)
+          for (const g of geos) g.dispose()
+          if (!joined) continue
+          const out = new THREE.Mesh(joined, list[0].material as THREE.Material)
+          out.matrixAutoUpdate = false
+          out.frustumCulled = false
+          scene.add(out)
+          for (const m of list) m.removeFromParent()
+          merged += 1
+          removed += list.length
+          if (deadline && deadline.timeRemaining() < 4) break
         }
-        const joined = mergeGeometries(geos, false)
-        for (const g of geos) g.dispose()
-        if (!joined) continue
-        const out = new THREE.Mesh(joined, list[0].material as THREE.Material)
-        out.matrixAutoUpdate = false
-        out.frustumCulled = false
-        scene.add(out)
-        for (const m of list) m.removeFromParent()
-        merged += 1
-        removed += list.length
+        qa.mergeGroups = merged
+        qa.mergeRemovedMeshes = removed
+        if (queue.length) {
+          const next = () => step()
+          const idle = (window as unknown as { requestIdleCallback?: (f: () => void) => number }).requestIdleCallback
+          if (idle) idle(next)
+          else window.setTimeout(next, 32)
+        }
       }
-      qa.mergeGroups = merged
-      qa.mergeRemovedMeshes = removed
+      window.setTimeout(() => step(), 1200)
     }
     if (!parallel) console.warn('[compile] KHR_parallel_shader_compile missing: compiling blocking, cover held')
     const done = () => {
