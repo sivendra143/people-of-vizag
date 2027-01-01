@@ -114,6 +114,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <details className="osm-credit">
           <summary aria-label="Map and asset credits">© OpenStreetMap · Credits</summary>
           <div className="osm-credit-panel">
+            {/* A plain button with no handler: Pause.tsx owns the credits sheet's behaviour and closes it
+                on a click here, on a tap outside the panel, and on Escape. See CreditSheet in Pause.tsx. */}
+            <button type="button" className="osm-credit-close" aria-label="Close credits">CLOSE ×</button>
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Map data © OpenStreetMap contributors</a>
             <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noreferrer">Far-shore buildings: Overture Maps Foundation, ODbL 1.0 (OSM-derived)</a>
             <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/DATA-NOTICE.md`}>Data files: ODbL 1.0 notice</a>
