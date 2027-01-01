@@ -707,7 +707,16 @@ function CompileAhead() {
           p = p.parent
         }
         const layout = Object.keys(g.attributes).sort().join(',') + '|' + (g.index ? 1 : 0)
-        const k = mat.uuid + '|' + layout
+        // Grouped by material AND by where the thing stands. Material alone was the first attempt and
+        // it was wrong: one group per material spans the whole district, its box covers the whole
+        // view, and the off-screen rule then blocks every swap, so nothing ever merged. A cell of
+        // CELL metres is roughly what the camera sees at the promenade, so a district becomes a few
+        // dozen groups that can be swapped while she looks the other way, and each one still culls on
+        // its own instead of being drawn whole.
+        const CELL = 60
+        const cx = Math.floor(m.matrixWorld.elements[12] / CELL)
+        const cz = Math.floor(m.matrixWorld.elements[14] / CELL)
+        const k = mat.uuid + '|' + layout + '|' + cx + ',' + cz
         const list = groups.get(k)
         if (list) list.push(m)
         else groups.set(k, [m])
@@ -733,7 +742,7 @@ function CompileAhead() {
         }
         return box
       }
-      const queue = [...groups.values()].filter((l) => l.length >= 8).map((list) => ({ list, box: boxOf(list) }))
+      const queue = [...groups.values()].filter((l) => l.length >= 4).map((list) => ({ list, box: boxOf(list) }))
       let merged = 0
       let removed = 0
       const step = (deadline?: { timeRemaining: () => number }) => {
