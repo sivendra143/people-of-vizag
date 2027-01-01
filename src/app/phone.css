@@ -192,3 +192,32 @@ body:has(.osm-credit[open]) .pause {
   font: inherit;
   cursor: pointer;
 }
+
+/* The credits sheet needs an exit of its own.
+ *
+ * CREDITS opens a panel over the pause sheet. The panel had no close control, and a <details> does not
+ * close when you tap outside it, so on a phone the rows that opened it were covered and the only way
+ * back was a reload. The button sits at the top of the panel and is deliberately plain: it is the one
+ * control on that sheet a visitor may need in a hurry. */
+.osm-credit-close {
+  justify-self: end;
+  margin: 0 0 2px;
+  padding: 8px 14px;
+  background: var(--saffron);
+  color: var(--ink);
+  border: 0;
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.osm-credit-panel > .osm-credit-close::before {
+  content: none;
+}
+
+.osm-credit-close:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
