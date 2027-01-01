@@ -156,7 +156,11 @@ function Traffic({ data, at }: { data: DistrictData; at: [number, number] }) {
     if (!m) return
     sim.v.forEach((a, i) => {
       a.s += a.dir * a.speed * Math.min(dt, 0.1)
-      if (a.s > a.r.len) { a.s = a.r.len; a.dir = -1 } else if (a.s < 0) { a.s = 0; a.dir = 1 }
+      // Wrap, do not reverse. Reversing flipped the lane offset with the direction, so a vehicle that
+      // reached the end of its street jumped to the far side of the road and drove backwards down it.
+      // Wrapping keeps it on its own side and reads as traffic leaving one end and arriving at the other.
+      if (a.s > a.r.len) a.s -= a.r.len
+      else if (a.s < 0) a.s += a.r.len
       let j = 1
       while (j < a.r.cum.length - 1 && a.r.cum[j] < a.s) j++
       const [ax, az] = a.r.p[j - 1]
@@ -252,7 +256,11 @@ function TrafficCars({ data, at }: { data: DistrictData; at: [number, number] })
       const m = refs.current[a.m]
       if (!m) return
       a.s += a.dir * a.speed * Math.min(dt, 0.1)
-      if (a.s > a.r.len) { a.s = a.r.len; a.dir = -1 } else if (a.s < 0) { a.s = 0; a.dir = 1 }
+      // Wrap, do not reverse. Reversing flipped the lane offset with the direction, so a vehicle that
+      // reached the end of its street jumped to the far side of the road and drove backwards down it.
+      // Wrapping keeps it on its own side and reads as traffic leaving one end and arriving at the other.
+      if (a.s > a.r.len) a.s -= a.r.len
+      else if (a.s < 0) a.s += a.r.len
       let j = 1
       while (j < a.r.cum.length - 1 && a.r.cum[j] < a.s) j++
       const [ax, az] = a.r.p[j - 1]
