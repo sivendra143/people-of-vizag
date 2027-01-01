@@ -631,6 +631,49 @@ function CompileAhead() {
     const parallel = !!gl.getContext().getExtension('KHR_parallel_shader_compile')
     qa.compileParallel = parallel
     qa.compileStart = performance.now()
+    // MATERIAL DEDUPE. Attribution on the live build found 955 distinct materials resident in the
+    // opening view, and 671 of them textured MeshStandardMaterials sharing only 239 textures: the
+    // district builders clone a material per mesh, so near-identical objects each carry their own
+    // material setup. Sharing them by full visual signature (texture, colour, flags) is lossless for
+    // anything that does not mutate its material afterwards. This is the cheap half of the cost; the
+    // geometry merge that follows is the draw-call half, and they are measured separately.
+    const noDedupe = new URLSearchParams(window.location.search).has('nodedupe')
+    if (!noDedupe) {
+      const sig = (m: THREE.Material) => {
+        const x = m as unknown as Record<string, unknown>
+        const tex = (t: unknown) => (t as THREE.Texture | undefined)?.uuid ?? ''
+        const num = (n: unknown) => (typeof n === 'number' ? n.toFixed(3) : String(n))
+        const col = (c: unknown) => (c as THREE.Color | undefined)?.getHexString?.() ?? ''
+        return [
+          m.type, tex(x.map), tex(x.normalMap), tex(x.roughnessMap), tex(x.emissiveMap), tex(x.aoMap),
+          tex(x.alphaMap), tex(x.metalnessMap), col(x.color), col(x.emissive), num(x.roughness),
+          num(x.metalness), num(x.opacity), num(x.alphaTest), num(x.envMapIntensity),
+          m.transparent ? 1 : 0, m.vertexColors ? 1 : 0, m.side, m.depthWrite ? 1 : 0, m.blending,
+          m.toneMapped ? 1 : 0, (x.flatShading as boolean) ? 1 : 0, num(x.polygonOffsetFactor),
+        ].join('|')
+      }
+      const keep = new Map<string, THREE.Material>()
+      const unique = new Set<THREE.Material>()
+      let shared = 0
+      scene.traverse((o) => {
+        const mat = (o as THREE.Mesh).material
+        if (!mat || Array.isArray(mat)) return
+        unique.add(mat)
+        // Only the plain built-in materials: a ShaderMaterial or a patched one carries per-object
+        // state in its uniforms, and sharing it would change what the object looks like.
+        if (!/^(MeshStandard|MeshBasic|MeshLambert|MeshPhong|MeshPhysical)Material$/.test(mat.type)) return
+        if (Object.prototype.hasOwnProperty.call(mat, 'onBeforeCompile')) return
+        const k = sig(mat)
+        const hit = keep.get(k)
+        if (hit) {
+          ;(o as THREE.Mesh).material = hit
+          shared++
+        } else keep.set(k, mat)
+      })
+      qa.materialsBeforeDedupe = unique.size
+      qa.materialsAfterDedupe = unique.size - shared
+      qa.materialsShared = shared
+    }
     if (!parallel) console.warn('[compile] KHR_parallel_shader_compile missing: compiling blocking, cover held')
     const done = () => {
       qa.compileEnd = performance.now()
