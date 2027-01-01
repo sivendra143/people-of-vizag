@@ -55,11 +55,13 @@ them happens by itself.
    `gh-pages` branch. Nothing to do but wait for CI, then read the stamp cache-busted:
    `https://sivendra143.github.io/people-of-vizag/build-id.txt?cb=<random>`.
 2. **workers.dev** (`people-of-vizag.itprior-innovations.workers.dev`) builds from the `gh-pages`
-   branch in Cloudflare Workers Builds, but its dashboard shows *"This project is disconnected from
-   your Git account"* and it has not fired on a push since 2026-12-31. Until that connection is
-   repaired, each deploy is manual:
-   Workers & Pages -> people-of-vizag -> Production -> Deployments -> the newest row's
-   **More options (…)** -> **Retry build**. It queues a fresh build of `gh-pages`.
+   branch in Cloudflare Workers Builds and does so by itself, within seconds of `gh-pages` moving.
+   If it ever falls behind, the cause is almost always that the Cloudflare Workers and Pages GitHub
+   App has lost access to this repository: GitHub > Settings > Applications > Configure (Cloudflare
+   Workers and Pages) > Only select repositories, make sure `sivendra143/people-of-vizag` is listed,
+   and save. That happened on 2027-01-02 and it stopped every deploy for a day. A manual rebuild is
+   still possible from Workers & Pages > people-of-vizag > Production > Deployments > the newest
+   row's **More options (…)** > **Retry build**, and is the fallback, not the routine.
 
 **Never report "deployed" without reading both stamps.** Read
 `https://people-of-vizag.itprior-innovations.workers.dev/build-id.txt?cb=<random>` and compare it with
