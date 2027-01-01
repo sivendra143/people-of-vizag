@@ -1962,7 +1962,13 @@ function Vehicles() {
     const cnt = [0, 0, 0, 0, 0]
     for (const a of sim.current) {
       a.s += a.dir * a.sp * Math.min(dt, 0.1)
-      if (a.s > a.r.len) { a.s = a.r.len; a.dir = -1 } else if (a.s < 0) { a.s = 0; a.dir = 1 }
+      // A vehicle that reaches the end of its street reappears at the other end, still going the same
+      // way, instead of turning round. Reversing flipped the lane offset along with the direction, so
+      // the vehicle jumped to the far side of the road and then drove backwards down it: two faults in
+      // one frame, and the one the eye catches first. Wrapping reads as traffic leaving one end of the
+      // street and another arriving.
+      if (a.s > a.r.len) a.s -= a.r.len
+      else if (a.s < 0) a.s += a.r.len
       let j = 1
       while (j < a.r.cum.length - 1 && a.r.cum[j] < a.s) j++
       const [ax, az] = a.r.p[j - 1], [bx, bz] = a.r.p[j]
@@ -1970,7 +1976,10 @@ function Vehicles() {
       const t = (a.s - a.r.cum[j - 1]) / L
       const ux = (bx - ax) / L, uz = (bz - az) / L
       const off = (a.r.w / 4) * a.dir * (a.kind === 2 ? 0.9 : 1)
-      o.position.set(ax + (bx - ax) * t - uz * off, 0.02, az + (bz - az) * t + ux * off)
+      // The road ribbon is laid at 0.06 above the ground (see the roadG build above), and a vehicle's
+      // origin is at its wheels, so 0.02 put every car four centimetres into the tarmac. Wheels showed
+      // as sunk to the axle wherever the ribbon was the visible surface.
+      o.position.set(ax + (bx - ax) * t - uz * off, 0.08, az + (bz - az) * t + ux * off)
       o.rotation.set(0, Math.atan2(-uz * a.dir, ux * a.dir), 0); o.scale.setScalar(1); o.updateMatrix()
       if (a.kind === 0) carParts(cnt[0]++)
       else if (a.kind === 1) autoParts(cnt[1]++)
