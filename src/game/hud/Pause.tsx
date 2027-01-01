@@ -78,6 +78,41 @@ export function Pause() {
     requestLook()
   }
 
+  // The credits sheet has to be closable, and closing it must not depend on anything that can fail.
+  //
+  // On a phone CREDITS opens a 457 px panel over these rows. The panel had no close control of its own,
+  // only outbound links, and a <details> does not close when you tap outside it - so the rows that
+  // opened it were covered and the only way back to the scene was a page reload. That is the same
+  // fault as a modal arrival card with no exit.
+  //
+  // Three exits, all of them setting the element's own `open` property: the CLOSE button the panel now
+  // carries, a tap anywhere outside the panel, and Escape. None of them waits for a painted frame, a
+  // gesture layer or a React state round trip.
+  useEffect(() => {
+    const sheet = () => document.querySelector<HTMLDetailsElement>('.osm-credit')
+    const onDown = (e: PointerEvent) => {
+      const d = sheet()
+      if (!d || !d.open) return
+      const t = e.target as Node | null
+      const onClose = t instanceof Element && !!t.closest('.osm-credit-close')
+      if (t && d.contains(t) && !onClose) return
+      d.open = false
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      const d = sheet()
+      if (!d || !d.open) return
+      d.open = false
+      e.stopPropagation()
+    }
+    document.addEventListener('pointerdown', onDown, true)
+    window.addEventListener('keydown', onKey, true)
+    return () => {
+      document.removeEventListener('pointerdown', onDown, true)
+      window.removeEventListener('keydown', onKey, true)
+    }
+  }, [])
+
   useEffect(() => {
     // When a popup (portal menu, finder, profile) closes, the browser may still report
     // the mouse-lock drop or a repeated Esc a moment later. Those belong to the popup
