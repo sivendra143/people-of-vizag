@@ -254,3 +254,16 @@ body:has(.osm-credit[open]) .pause {
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 30px);
   }
 }
+
+/* A person prompt is a touch target before it is a label.
+ *
+ * Measured at 390x844 the VIEW PROFILE prompt was 105 by 29 px: two thirds of the 44 px minimum the
+ * rest of the HUD uses, on a control that also follows the nameplate every frame. A thumb that misses
+ * it lands on the scene layer, and the layer decides what that press meant - which is how a press
+ * aimed at the button ended the walk and opened nothing. The height cannot fix the movement, but a
+ * target a thumb can actually land on is the part that is ours to fix here. */
+.prompt {
+  min-height: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
