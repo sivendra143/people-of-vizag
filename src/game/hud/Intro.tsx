@@ -226,7 +226,7 @@ export function EnterCurtain() {
         transition: 'opacity 0.45s ease',
       }}
     >
-      <IntroBackdrop live={ready} />
+      <IntroBackdrop />
     </div>
   )
 }
