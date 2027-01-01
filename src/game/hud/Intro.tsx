@@ -103,7 +103,7 @@ export function Intro() {
   if (phase !== 'intro') return null
   return (
     <div className={`intro${ready ? ' intro--ready' : ''}`}>
-      <IntroBackdrop />
+      <IntroBackdrop live={ready} />
       <div className="intro-tag slant">
         <span className="unslant">CITY PREVIEW</span>
       </div>
@@ -163,7 +163,7 @@ export function Intro() {
         ) : (
           <div className="loader slant" role="progressbar" aria-label="Loading the city" aria-valuenow={active && total > 0 ? pct : undefined}>
             {active && total > 0 && <div className="loader-fill" style={{ width: `${pct}%` }} />}
-            <span className="loader-label">loading the city</span>
+            <span className="loader-label">BUILDING THE CITY… {pct}%</span>
           </div>
         )}
       </div>
@@ -226,7 +226,7 @@ export function EnterCurtain() {
         transition: 'opacity 0.45s ease',
       }}
     >
-      <IntroBackdrop />
+      <IntroBackdrop live={ready} />
     </div>
   )
 }
