@@ -2,6 +2,7 @@
 
 import './districts' // registers every built district (must load first)
 import * as THREE from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { Suspense, useEffect, useLayoutEffect, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useProgress } from '@react-three/drei'
@@ -673,6 +674,63 @@ function CompileAhead() {
       qa.materialsBeforeDedupe = unique.size
       qa.materialsAfterDedupe = unique.size - shared
       qa.materialsShared = shared
+    }
+    // STATIC MERGE (?merge=1). 13,700 meshes in the opening view is the real cost: three walks every
+    // one of them for matrices each frame, and every draw is a state change. This merges the static
+    // scenery that shares a material and a vertex layout into single buffers. It leaves alone the
+    // things that must stay individual: skinned characters, instanced repeats, transparent surfaces
+    // (their sort order matters), and anything with a name, because a component that looks its own
+    // mesh up must still find it. Off by default until picking is tested: a merged mesh cannot be
+    // picked on its own, and shops are clicked.
+    const mergeOn = new URLSearchParams(window.location.search).get('merge') === '1'
+    if (mergeOn) {
+      scene.updateMatrixWorld(true)
+      const groups = new Map<string, THREE.Mesh[]>()
+      scene.traverseVisible((o) => {
+        const m = o as THREE.Mesh
+        if (!m.isMesh || (m as unknown as THREE.SkinnedMesh).isSkinnedMesh) return
+        if ((m as unknown as THREE.InstancedMesh).isInstancedMesh) return
+        if (Array.isArray(m.material)) return
+        const mat = m.material as THREE.Material
+        if (!mat || mat.transparent) return
+        if (m.name) return
+        const g = m.geometry as THREE.BufferGeometry
+        if (!g || !g.getAttribute('position') || !g.getAttribute('normal')) return
+        if (g.getAttribute('skinIndex')) return
+        let p: THREE.Object3D | null = m.parent
+        while (p && p !== scene) {
+          if (p.name) return
+          p = p.parent
+        }
+        const layout = Object.keys(g.attributes).sort().join(',') + '|' + (g.index ? 1 : 0)
+        const k = mat.uuid + '|' + layout
+        const list = groups.get(k)
+        if (list) list.push(m)
+        else groups.set(k, [m])
+      })
+      let merged = 0
+      let removed = 0
+      for (const [, list] of groups) {
+        if (list.length < 8) continue
+        const geos: THREE.BufferGeometry[] = []
+        for (const m of list) {
+          const g = (m.geometry as THREE.BufferGeometry).clone()
+          g.applyMatrix4(m.matrixWorld)
+          geos.push(g)
+        }
+        const joined = mergeGeometries(geos, false)
+        for (const g of geos) g.dispose()
+        if (!joined) continue
+        const out = new THREE.Mesh(joined, list[0].material as THREE.Material)
+        out.matrixAutoUpdate = false
+        out.frustumCulled = false
+        scene.add(out)
+        for (const m of list) m.removeFromParent()
+        merged += 1
+        removed += list.length
+      }
+      qa.mergeGroups = merged
+      qa.mergeRemovedMeshes = removed
     }
     if (!parallel) console.warn('[compile] KHR_parallel_shader_compile missing: compiling blocking, cover held')
     const done = () => {
