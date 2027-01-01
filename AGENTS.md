@@ -65,3 +65,7 @@ them happens by itself.
 `https://people-of-vizag.itprior-innovations.workers.dev/build-id.txt?cb=<random>` and compare it with
 the commit you think you shipped. That comparison is what caught a full day of drift on 2027-01-01,
 and a manual step nobody checks is how it happens again.
+
+The git connection was repaired on 2027-01-02: the Cloudflare Workers and Pages GitHub App had been
+restricted to one unrelated repository, so the project reported itself disconnected and builds stopped.
+The app now has access to this repository again and a push to `gh-pages` builds by itself.
