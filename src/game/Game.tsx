@@ -629,6 +629,10 @@ function CompileAhead() {
     if (!compiling) return
     let cancelled = false
     const qa = (((window as unknown as Record<string, unknown>).__t as Record<string, number | boolean>) ||= {})
+    // QA: the renderer, so draw calls can be counted rather than guessed. The scene handle next to it
+    // says what is in the world; this says what the GPU is actually asked to do with it, and the two
+    // are different numbers. Read-only, and nothing in the app can depend on it.
+    ;(window as unknown as { __gl?: () => unknown }).__gl = () => gl
     const parallel = !!gl.getContext().getExtension('KHR_parallel_shader_compile')
     qa.compileParallel = parallel
     qa.compileStart = performance.now()
