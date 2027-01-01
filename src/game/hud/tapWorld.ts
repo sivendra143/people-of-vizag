@@ -19,6 +19,10 @@ export const TAP_MAX_MS = 500
 /** How far from a body's projected point a tap still counts as that person: a thumb, not a pixel. */
 export const TAP_PICK_PX = 44
 
+/** How far from the person's own projected point a press still counts while their prompt is up: the
+ *  prompt sits above the nameplate, so the gap between the button and the body is most of a thumb. */
+const PROMPT_TAP_PX = 120
+
 /** How far away a person can be and still be tapped, in metres. */
 const TAP_PERSON_M = 26
 
@@ -35,15 +39,20 @@ export function registerPlacePick(fn: PlacePick | null): void {
   placePick = fn
 }
 
-/** The nearest person whose body projects within TAP_PICK_PX of the point. */
-export function pickPerson(cx: number, cy: number): string | null {
+/**
+ * The nearest person whose body projects within `radius` of the point.
+ *
+ * `only` restricts the search to one person, which is what the focus fallback below needs.
+ */
+export function pickPerson(cx: number, cy: number, radius: number = TAP_PICK_PX, only?: string): string | null {
   const cam = camRef.current
   if (!cam) return null
   const v = new THREE.Vector3()
   let best: string | null = null
-  let bestD = TAP_PICK_PX
+  let bestD = radius
   for (const [id, b] of bodies) {
     if (id === 'portal') continue
+    if (only && id !== only) continue
     if (cam.position.distanceTo(b) > TAP_PERSON_M) continue
     v.set(b.x, b.y + 1.2, b.z).project(cam)
     if (v.z > 1) continue
@@ -75,7 +84,11 @@ export function handleWorldTap(cx: number, cy: number): void {
   if (el?.closest('.pp, .hud, .biz-prompt')) return
   // A person beats an open card: a tap that lands on somebody opens them rather than dismissing what
   // is already up. Only a tap on empty street closes the card.
-  const person = pickPerson(cx, cy)
+  // A press that misses the prompt by a thumb still means the person it names. The prompt follows the
+  // nameplate every frame, so on a phone the button has usually moved by the time the finger lands; the
+  // tap then fell through to the street, which stops the walk and opens nothing - the dead VIEW PROFILE
+  // a tester reported. So while somebody is focused, a tap near that person opens them.
+  const person = pickPerson(cx, cy) ?? (g.focusId ? pickPerson(cx, cy, PROMPT_TAP_PX, g.focusId) : null)
   if (person) {
     g.openProfile(person)
     return
