@@ -9,7 +9,27 @@ import { recordFor } from './records'
 import { active } from '../districts/active'
 import { isTyping } from '../player/input'
 import { withBasePath } from '../districts/city/basePath'
-import standsRaw from '../districts/osmkit/stands.json'
+/**
+ * The stand table is nine megabytes of JSON: every stand point in the city. It used to be imported
+ * here, which put the whole table in the bundle the cover waits on, for data that is only needed once
+ * a card is being placed. It is fetched after ENTER instead. Until it arrives the reach falls back to
+ * the flat 10 m this file used before stands existed, so a missing table shortens the reach rather
+ * than breaking the card.
+ */
+type StandRow = { x: number; z: number }
+let standsTable: Record<string, Record<string, StandRow>> = {}
+let standsAsked = false
+function askForStands() {
+  if (standsAsked) return
+  standsAsked = true
+  void import('../districts/osmkit/stands.json')
+    .then((m) => {
+      standsTable = m.default as unknown as Record<string, Record<string, StandRow>>
+    })
+    .catch(() => {
+      /* soft: reach stays at the 10 m floor and the card still opens */
+    })
+}
 import { districtStands } from './standTable'
 
 /** Landmark info panels: walk up to a landmark board, E reads about it.
@@ -129,7 +149,7 @@ function reachOf(l: Lm, district: string): number {
   // Loose match, the same rule the write-ups use: the registry says KALI TEMPLE, the stand table is
   // keyed kalitemple, and the card's name is "Kali Temple, RK Beach". An exact key match found no stand
   // at all, so the reach fell back to 10 m and nothing was near at the temple's own stand.
-  const table = districtStands(district, (standsRaw as unknown as Record<string, Record<string, { x: number; z: number }>>)[district]) as Record<string, { x?: number; z?: number }>
+  const table = districtStands(district, (standsTable as unknown as Record<string, Record<string, { x: number; z: number }>>)[district]) as Record<string, { x?: number; z?: number }>
   const k = standKey(l.n)
   const st = table[k] ?? Object.entries(table).find(([sk]) => sk.length >= 6 && (k.startsWith(sk) || sk.startsWith(k)))?.[1]
   const back = st && Number.isFinite(st.x) && Number.isFinite(st.z) ? Math.hypot((st.x as number) - l.x, (st.z as number) - l.z) : 0
@@ -168,6 +188,11 @@ export function LandmarkInfo() {
     load().then(setAll)
     loadPlots()
   }, [])
+
+  // After ENTER, not before: the stand table is fetched once the visitor is walking.
+  useEffect(() => {
+    if (phase === 'play') askForStands()
+  }, [phase])
 
   // A shop card opening takes the corner from the landmark card, immediately rather than on the next
   // tick: the tick would leave both on screen for up to 400 ms.
