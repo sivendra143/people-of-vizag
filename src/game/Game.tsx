@@ -717,13 +717,42 @@ function CompileAhead() {
       // reach. So the merge happens after the frame instead, one group at a time in idle slices while
       // she walks. Nothing she does depends on it, because a group is swapped in whole: the meshes it
       // replaces are already on screen and the merged buffer takes their place between frames.
-      const queue = [...groups.values()].filter((l) => l.length >= 8)
+      // Only groups that are off screen are swapped, because a group replaced while she is looking at
+      // it is a visible pop. A visible group goes back in the queue and waits for another idle slice,
+      // so on a crowded opening view the merge may not finish until she turns around, which is the
+      // right trade: no pop, and the work happens whenever the view allows it.
+      const boxOf = (list: THREE.Mesh[]) => {
+        const box = new THREE.Box3()
+        const one = new THREE.Box3()
+        for (const m of list) {
+          const g = m.geometry as THREE.BufferGeometry
+          if (!g.boundingBox) g.computeBoundingBox()
+          if (!g.boundingBox) continue
+          one.copy(g.boundingBox).applyMatrix4(m.matrixWorld)
+          box.union(one)
+        }
+        return box
+      }
+      const queue = [...groups.values()].filter((l) => l.length >= 8).map((list) => ({ list, box: boxOf(list) }))
       let merged = 0
       let removed = 0
       const step = (deadline?: { timeRemaining: () => number }) => {
         let budget = 8
+        let skipped = 0
+        camera.updateMatrixWorld()
+        const frustum = new THREE.Frustum().setFromProjectionMatrix(
+          new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+        )
         while (queue.length && budget-- > 0) {
-          const list = queue.shift() as THREE.Mesh[]
+          const item = queue.shift() as { list: THREE.Mesh[]; box: THREE.Box3 }
+          if (frustum.intersectsBox(item.box)) {
+            queue.push(item)
+            skipped += 1
+            if (skipped >= queue.length) break
+            continue
+          }
+          skipped = 0
+          const list = item.list
           const geos: THREE.BufferGeometry[] = []
           for (const m of list) {
             const g = (m.geometry as THREE.BufferGeometry).clone()
