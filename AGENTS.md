@@ -45,3 +45,23 @@ survives outside one agent's context.
 The full running history of this workstream, including the instructions above, is in the user's memory at
 `/memory/workstreams/active/people-of-vizag.md`. That file is not part of this repository, so a reader of
 the repo cannot see it: anything from it that matters to the build belongs here instead.
+
+## Deploy: two steps, and check the stamp
+
+The GitHub Pages site and the workers.dev site are separate deploys, and since 2027-01-01 only one of
+them happens by itself.
+
+1. **GitHub Pages** builds on every push to `feat/people-of-vizag-daily-story` and publishes to the
+   `gh-pages` branch. Nothing to do but wait for CI, then read the stamp cache-busted:
+   `https://sivendra143.github.io/people-of-vizag/build-id.txt?cb=<random>`.
+2. **workers.dev** (`people-of-vizag.itprior-innovations.workers.dev`) builds from the `gh-pages`
+   branch in Cloudflare Workers Builds, but its dashboard shows *"This project is disconnected from
+   your Git account"* and it has not fired on a push since 2026-12-31. Until that connection is
+   repaired, each deploy is manual:
+   Workers & Pages -> people-of-vizag -> Production -> Deployments -> the newest row's
+   **More options (…)** -> **Retry build**. It queues a fresh build of `gh-pages`.
+
+**Never report "deployed" without reading both stamps.** Read
+`https://people-of-vizag.itprior-innovations.workers.dev/build-id.txt?cb=<random>` and compare it with
+the commit you think you shipped. That comparison is what caught a full day of drift on 2027-01-01,
+and a manual step nobody checks is how it happens again.
