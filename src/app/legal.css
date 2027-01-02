@@ -17,3 +17,7 @@
 .legal .kicker { color: #ffc43c; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px; }
 .legal .back { display: inline-block; margin-top: 34px; font-weight: 700; text-decoration: none; }
 .legal .stamp { margin-top: 34px; color: #6d6d7a; font-size: 13px; }
+
+/* The city's floating credit pill belongs over the city. On these pages it sat on top of a line of
+   text, so it is hidden here and the same credit is written into the footer instead. */
+body:has(.legal) .osm-credit { display: none !important; }
