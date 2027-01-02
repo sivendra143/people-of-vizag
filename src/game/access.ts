@@ -303,7 +303,8 @@ export const useAccess = create<Access>((set, get) => ({
     await get().loadApplication()
   },
 
-  // Sign-in never creates an account: new people come in through the gate.
+  // Sign-in creates the account if it does not exist: anyone may join. The profile they fill in
+  // next is what puts them in the city (see the self_serve_profile function in Supabase).
   signIn: async (email) => {
     const e = email.trim()
     // each new code cancels the last: never send a second while one is on its way
@@ -317,7 +318,7 @@ export const useAccess = create<Access>((set, get) => ({
     if (!supabase) return set({ signin: 'error' })
     // a plain sign-in must not finish some half-done flow from an earlier visit
     useOnboarding.getState().patch({ pendingSubmit: false, pendingApply: false, pendingInvite: '' })
-    const { error } = await supabase.auth.signInWithOtp({ email: e, options: { shouldCreateUser: false } })
+    const { error } = await supabase.auth.signInWithOtp({ email: e, options: { shouldCreateUser: true } })
     if (error) {
       const unknown = error.code === 'otp_disabled' || /signups not allowed/i.test(error.message)
       return set({ signin: unknown ? 'unknown' : 'error' })
