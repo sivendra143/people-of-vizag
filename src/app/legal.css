@@ -1,0 +1,19 @@
+/* Plain pages that sit outside the city: terms, privacy, support. Same ink and saffron as the game
+   so a link from inside the city does not look like it left the site. */
+.legal {
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 22px 64px;
+  background: #12131a;
+  color: #e9e9ee;
+  font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.legal main { max-width: 640px; margin: 0 auto; }
+.legal h1 { font-size: 30px; letter-spacing: .02em; margin: 0 0 6px; text-transform: uppercase; }
+.legal h2 { font-size: 18px; margin: 28px 0 8px; color: #ffc43c; }
+.legal p, .legal li { color: #c9c9d2; }
+.legal ul { padding-left: 20px; }
+.legal a { color: #ffc43c; }
+.legal .kicker { color: #ffc43c; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 10px; }
+.legal .back { display: inline-block; margin-top: 34px; font-weight: 700; text-decoration: none; }
+.legal .stamp { margin-top: 34px; color: #6d6d7a; font-size: 13px; }
