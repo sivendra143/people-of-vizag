@@ -5,7 +5,7 @@ import { INTRO_NOTE, INTRO_TAGLINE } from '@/game/hud/introCopy'
 import { bootState, requestEnter } from '@/game/boot'
 import { useEffect, useState } from 'react'
 import { LoaderLine } from '@/game/hud/LoaderLine'
-import { PLACE_CARDS } from '@/game/hud/placeCards'
+import PlaceStrip from '@/game/hud/PlaceStrip'
 
 /**
  * The intro, in the first chunk.
@@ -93,29 +93,9 @@ export default function BootIntro() {
         <p>{INTRO_TAGLINE}</p>
           <p className="intro-note">{INTRO_NOTE}</p>
       </div>
-      {/* The city's own places, in type, not pictures: we hold no photographs of any of them and
-          will not borrow any. They cost a few kilobytes of HTML and no requests, which is the only
-          reason a landing that shows the city can still be the fast thing a door used to be. */}
-      <div className="intro-places" aria-label="Places in the city" style={{
-        display: 'flex', gap: 10, overflowX: 'auto', paddingBottom: 6, marginBottom: 14,
-        scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch',
-      }}>
-        {PLACE_CARDS.map((c) => (
-          <div key={c.name} style={{
-            flex: '0 0 auto', minWidth: 132, maxWidth: 168, padding: '10px 12px',
-            borderRadius: 10, background: 'rgba(12,13,20,.72)',
-            border: '1px solid rgba(255,196,60,.35)',
-          }}>
-            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: '.02em', color: '#fff', lineHeight: 1.25 }}>
-              {c.name}
-            </div>
-            <div style={{ fontSize: 10, letterSpacing: '.14em', textTransform: 'uppercase', color: '#ffc43c', marginTop: 4 }}>
-              {c.kind}
-            </div>
-            <div style={{ fontSize: 10, color: '#9a9aa6', marginTop: 2 }}>{c.area}</div>
-          </div>
-        ))}
-      </div>
+      {/* The city's own places, in type, not pictures: one component with the world's intro, so the
+          strip is the same strip before and after the handover. */}
+      <PlaceStrip />
 
       <div className="intro-cta">
         {SLOW_WIRE && !enterRequested ? (
