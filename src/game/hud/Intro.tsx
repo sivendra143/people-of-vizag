@@ -6,6 +6,7 @@ import { IntroBackdrop } from './IntroBackdrop'
 import { ENTRY_DISTRICT, QA_DISTRICT } from '../districts'
 import { useEffect, useState } from 'react'
 import { INTRO_NOTE, INTRO_TAGLINE } from './introCopy'
+import PlaceStrip from './PlaceStrip'
 import { entryTitle } from '../districts/entry'
 import { requestLook } from '../player/input'
 import { useProgress } from '@react-three/drei'
@@ -125,6 +126,8 @@ export function Intro() {
           <p className="intro-note">{INTRO_NOTE}</p>
         </div>
       )}
+      {/* An invited visitor came for a person, not for the city's landmarks. */}
+      {!invited && <PlaceStrip />}
       <div className="intro-cta">
         {entryError && (
           <p role="alert">
