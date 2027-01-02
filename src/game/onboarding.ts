@@ -282,10 +282,11 @@ export async function submitProfile(): Promise<{ ok: boolean; error?: string }> 
   if (!user) return { ok: false, error: 'Sign in first.' }
   useOnboarding.setState({ saving: true, error: null })
   const body = payload(useOnboarding.getState().draft)
-  const exists = useDirectory.getState().me
-  const { error } = exists
-    ? await supabase.from('profiles').update(body).eq('id', user.id)
-    : await supabase.from('profiles').insert({ id: user.id, ...body })
+  // One way in: the database function writes your own row and marks it approved, so anyone who
+  // signs in is in the city. The table itself stays closed to direct writes, because the
+  // publishable key is public and a policy that accepted 'approved' would let a script post
+  // residents with no code at all.
+  const { error } = await supabase.rpc('self_serve_profile', { p: body })
   useOnboarding.setState({ saving: false })
   if (error) {
     const msg = error.code === 'PGRST205' ? 'The profiles table isn’t set up yet.' : error.message
