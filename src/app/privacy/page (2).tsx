@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import '../legal.css'
 
 export const metadata: Metadata = {
-  title: 'Privacy · People of Vizag',
+  title: 'Privacy',
   description: 'What People of Vizag collects and who can see it.',
 }
 
@@ -40,7 +40,7 @@ export default function Privacy() {
         <p>For anything to do with your data, use the <a href="/support">support page</a>.</p>
 
         <a className="back" href="/">← Back to the city</a>
-        <div className="stamp">Draft for review · People of Vizag</div>
+        <div className="stamp">Map data © OpenStreetMap contributors · Draft for review · People of Vizag</div>
       </main>
     </div>
   )
