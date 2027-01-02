@@ -1,0 +1,102 @@
+name: preview (dispatch only)
+
+# /preview/ DISAPPEARS ON THE NEXT ORDINARY DEPLOY. deploy.yml force-pushes a fresh out/ to
+# gh-pages, so nothing published here survives it. Its absence a week from now is not a regression.
+#
+# Why this file exists: to put a known-bad build in front of a real browser at one URL, without
+# touching the live root. It publishes the current tip as the root (byte for byte what deploy.yml
+# would publish) and the requested commit under /preview/, with one patch: that commit's base path,
+# so its absolute asset URLs resolve under /preview/ instead of /people-of-vizag/.
+#
+# IT MUST NEVER GET A push TRIGGER. On a push it would rebuild a second, patched copy of the site and
+# republish gh-pages underneath the real deploy, on every commit. workflow_dispatch is the whole
+# trigger, deliberately.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: commit to publish under /preview/
+        required: true
+        default: e462a21
+
+permissions:
+  contents: write
+
+# Same group as deploy.yml, so a preview can never publish at the same time as a deploy.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: feat/people-of-vizag-daily-story
+
+      - name: refuse unless the published root is this tip
+        run: |
+          tip=$(git rev-parse --short HEAD)
+          live=$(curl -sS --max-time 30 "https://sivendra143.github.io/people-of-vizag/build-id.txt?cb=$(date +%s%N)" | tr -d '[:space:]')
+          echo "tip=$tip live=$live"
+          if [ "$live" != "$tip" ]; then
+            echo "refusing: the published root says '$live' and this workflow is on '$tip'. A preview must never be published alongside a stale root." >&2
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: install
+        run: npm ci
+
+      - name: build the root, exactly as the deploy does
+        run: sh scripts/build.sh || (echo "---- build log ----"; cat /tmp/build-last.log; exit 1)
+
+      - name: hold back what is not published (same list as deploy.yml)
+        run: |
+          rm -rf out/bangalore out/people/shortlist
+          rm -f out/people/README.md out/people/reference.md out/people/share-bangalore.png
+          rm -f out/maptest.html out/svtest.html
+          mkdir -p out/.github/workflows
+          cp .github/workflows/deploy.yml out/.github/workflows/deploy.yml
+          # This file has to come across too. The first run of this workflow published gh-pages
+          # without it, and the workflow disappeared from the Actions list until the next deploy put
+          # it back - a preview that deletes itself is not a preview.
+          cp .github/workflows/preview.yml out/.github/workflows/preview.yml
+
+      - name: build the requested commit under /preview/
+        run: |
+          ref="${{ inputs.ref }}"
+          git worktree add -f old "$ref"
+          # The only difference from that commit: its base path. Its asset URLs are absolute, so
+          # without this the preview would ask for /people-of-vizag/_next/... and get the live root's.
+          sed -i "s#'/people-of-vizag'#'/people-of-vizag/preview'#" old/next.config.ts
+          grep -n "const BASE" old/next.config.ts
+          cd old
+          npm ci
+          # --allow-dirty: the base-path patch is a local edit, so the stamp reads <sha>-dirty,
+          # which is the honest marker for a patched build.
+          sh scripts/build.sh --allow-dirty || (echo "---- build log ----"; cat /tmp/build-last.log; exit 1)
+          cd ..
+          mkdir -p out/preview
+          cp -r old/out/. out/preview/
+          echo "preview build stamp: $(cat out/preview/build-id.txt)"
+
+      - name: publish root and /preview/
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          git init -q
+          git checkout -q -b gh-pages
+          git config user.name "People of Vizag build"
+          git config user.email "build@users.noreply.github.com"
+          git add -A
+          git commit -qm "preview ${{ inputs.ref }} under /preview, root $(git -C .. rev-parse --short HEAD)"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
+          echo "published; /preview/ will vanish on the next ordinary deploy"

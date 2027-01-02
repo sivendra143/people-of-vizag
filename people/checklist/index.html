@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>On a visit — People of Vizag</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1c1f2b" />
+<link rel="stylesheet" href="../theme.css" />
+<style>
+  /* one screen, thumb-height rows, nothing to scroll past twice */
+  .head{padding:22px 0 0}
+  .head h1{font-size:clamp(34px,10vw,48px);margin:10px 0 6px}
+  .sub{font-size:15px;color:rgba(255,246,229,.6)}
+  .card{margin-top:22px;background:var(--ink-soft);border:2px solid rgba(255,246,229,.12);
+        box-shadow:var(--hard);padding:16px 14px}
+  .card h2{font-size:22px;margin-bottom:10px}
+  .ask{font-size:16px;line-height:1.55;color:rgba(255,246,229,.9);border-left:4px solid var(--saffron);
+       padding:10px 12px;background:rgba(255,246,229,.05)}
+  ol.q{list-style:none;counter-reset:q}
+  ol.q li{counter-increment:q;display:flex;gap:10px;align-items:flex-start;
+          padding:11px 0;border-bottom:1px solid rgba(255,246,229,.10);font-size:16px;line-height:1.45}
+  ol.q li:last-child{border-bottom:0}
+  ol.q li::before{content:counter(q);flex:0 0 22px;font-family:'Barlow Condensed';font-weight:800;
+          font-size:15px;color:var(--saffron);line-height:1.6}
+  .tick{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:16px;
+        border-bottom:1px solid rgba(255,246,229,.10)}
+  .tick:last-child{border-bottom:0}
+  .tick input{width:22px;height:22px;flex:0 0 22px;accent-color:#ffb020;margin:0}
+  .tick label{font-family:'Barlow';font-weight:500;font-size:16px;letter-spacing:0;
+        text-transform:none;color:var(--cream);margin:0}
+  .tick input:checked + label{color:rgba(255,246,229,.45);text-decoration:line-through}
+  .perm{font-size:16px;line-height:1.55;color:var(--cream);background:rgba(255,176,32,.08);
+        border:1px solid rgba(255,176,32,.4);padding:12px}
+  .copy{width:100%;margin-top:10px;background:var(--saffron);color:#1c1f2b;border:0;cursor:pointer;
+        font-family:'Barlow Condensed';font-weight:800;font-size:16px;letter-spacing:.14em;
+        text-transform:uppercase;padding:13px;transform:skewX(var(--skew));box-shadow:var(--hard)}
+  .note{margin-top:10px;font-size:13px;line-height:1.45;color:rgba(255,246,229,.45)}
+  .back{display:inline-block;margin-top:26px;font-family:'Barlow Condensed';font-weight:700;
+        font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);
+        text-decoration:none}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="wordmark"><span class="dot" aria-hidden="true"></span>On a visit</div>
+    <a class="walk" href="../">The page &rarr;</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div class="kicker"><span>People of Vizag</span><span class="line"></span><span>20 minutes</span></div>
+    <h1>Before you knock</h1>
+    <p class="sub">Everything on this screen, in order. Tick as you go; it stays ticked.</p>
+  </div>
+
+  <section class="card">
+    <h2>The ask</h2>
+    <p class="ask">Namaste, I'm Sarswathi from Vizag Updates. We're starting a page called People of Vizag, one person from the city every day. We'd like to sit with you for twenty minutes, take two photos, and write your story. You read it before it goes up. Would this week suit?</p>
+  </section>
+
+  <section class="card">
+    <h2>The eight questions</h2>
+    <ol class="q">
+      <li>What do you do, and how long have you been doing it here?</li>
+      <li>How did you start? Who taught you?</li>
+      <li>What does a normal day look like, from waking up?</li>
+      <li>What is the hardest part that people never see?</li>
+      <li>What has changed in this street since you began?</li>
+      <li>What do you want for whoever takes over from you?</li>
+      <li>Who else in Vizag should we meet?</li>
+      <li>May we use your name, photo and words, and call you if we get something wrong?</li>
+    </ol>
+    <p class="note">Write their words, not yours. One good line from them beats two paragraphs from us.</p>
+  </section>
+
+  <section class="card">
+    <h2>The two photos</h2>
+    <div class="tick"><input type="checkbox" id="p1" data-k="p1"><label for="p1">Back camera, landscape, waist-up, one arm's length, at their eye level</label></div>
+    <div class="tick"><input type="checkbox" id="p2" data-k="p2"><label for="p2">Open shade or a window. No flash, no filter, no zoom</label></div>
+    <div class="tick"><input type="checkbox" id="p3" data-k="p3"><label for="p3">One looking at the lens</label></div>
+    <div class="tick"><input type="checkbox" id="p4" data-k="p4"><label for="p4">One where they go back to work and ignore us</label></div>
+    <p class="note">Keep the originals. Do not crop in the phone; the page crops to 16:10.</p>
+  </section>
+
+  <section class="card">
+    <h2>The permission line</h2>
+    <p class="perm" id="perm">May we use your name, these photos and these words on People of Vizag, and on our Instagram and WhatsApp? You can ask us to take it down any time and we will.</p>
+    <button class="copy" id="copy" type="button">Copy the line</button>
+    <p class="note">Say it out loud, then send it on WhatsApp so there is a record. Write the yes and its date into the story's consent field. If they say no to the photo, the story still runs.</p>
+  </section>
+
+  <section class="card">
+    <h2>Before you leave</h2>
+    <div class="tick"><input type="checkbox" id="c1" data-k="c1"><label for="c1">Name spelled by them, not by us</label></div>
+    <div class="tick"><input type="checkbox" id="c2" data-k="c2"><label for="c2">Their number, saved</label></div>
+    <div class="tick"><input type="checkbox" id="c3" data-k="c3"><label for="c3">Area, and the exact spot</label></div>
+    <div class="tick"><input type="checkbox" id="c4" data-k="c4"><label for="c4">Consent said, sent, dated</label></div>
+    <div class="tick"><input type="checkbox" id="c5" data-k="c5"><label for="c5">Both photos in the album</label></div>
+    <div class="tick"><input type="checkbox" id="c6" data-k="c6"><label for="c6">One more name from them</label></div>
+  </section>
+
+  <a class="back" href="../">&larr; Back to the page</a>
+</main>
+
+<script>
+(function () {
+  var KEY = "pov-visit-ticks";
+  var boxes = [].slice.call(document.querySelectorAll('input[type="checkbox"][data-k]'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  boxes.forEach(function (b) {
+    if (saved[b.getAttribute("data-k")]) b.checked = true;
+    b.addEventListener("change", function () {
+      saved[b.getAttribute("data-k")] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = document.getElementById("perm").textContent;
+    var btn = this;
+    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy the line"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(t);
+    }
+  });
+})();
+</script>
+</body>
+</html>

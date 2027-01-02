@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,24464,e=>{"use strict";let s=null;e.s(["ensureTile",0,(e,l)=>s&&(!s.applies||s.applies())?s.ensure(e,l):Promise.resolve(!0),"registerTileSource",0,e=>{s=e}])}]);
