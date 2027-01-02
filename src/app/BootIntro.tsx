@@ -102,8 +102,7 @@ export default function BootIntro() {
               <span className="unslant">ENTER ▸</span>
             </button>
             <p className="intro-touch-line">
-              This connection looks slow, so the city is not downloaded until you ask. Pressing ENTER
-              brings it down — about 1.5 MB.
+              Tap ENTER to step onto RK Beach.
             </p>
           </>
         ) : (
