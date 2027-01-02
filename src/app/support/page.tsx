@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import '../legal.css'
 
 export const metadata: Metadata = {
-  title: 'Support · People of Vizag',
+  title: 'Support',
   description: 'Get help, report a problem, or ask for your account to be removed.',
 }
 
@@ -30,7 +30,7 @@ export default function Support() {
         <p><a href="mailto:hello@itprior.com">hello@itprior.com</a></p>
 
         <a className="back" href="/">← Back to the city</a>
-        <div className="stamp">Draft for review · People of Vizag</div>
+        <div className="stamp">Map data © OpenStreetMap contributors · Draft for review · People of Vizag</div>
       </main>
     </div>
   )
