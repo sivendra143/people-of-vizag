@@ -1,4 +1,6 @@
-export const INTRO_TAGLINE = 'Walk the beach. Meet the people who make the city.'
+/* Says what the thing is, in one line. The previous line promised people - "meet the people who
+ * make the city" - and the city has no real people in it yet. */
+export const INTRO_TAGLINE = 'A walkable Vizag, built from its real streets and landmarks.'
 
 /** Counted from public/places/*.json on 2027-01-02: 12,154 places, 11 areas with places.
  *  The landing screen says the number because it is the most interesting true thing about the
